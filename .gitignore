@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.astro/
+.env
+.env.*
+
+# Converted baseline data stays local until reuse terms are checked.
+data/

@@ -1,0 +1,26 @@
+{
+  "name": "baselinecompare",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.23.4"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "check": "astro check",
+    "build": "astro check && astro build",
+    "preview": "astro preview",
+    "test": "node --test \"tests/**/*.test.ts\"",
+    "convert": "node tools/convert-csv.ts",
+    "compare": "node tools/compare-baselines.ts"
+  },
+  "dependencies": {
+    "astro": "^7.4.14"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@types/node": "^26.6.11",
+    "typescript": "^6.0.3"
+  }
+}

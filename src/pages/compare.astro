@@ -1,0 +1,169 @@
+---
+import { existsSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import type { BaselineFile } from '../lib/baseline.ts';
+import type { Catalog } from '../lib/catalog.ts';
+import { compareBaselines, type Status } from '../lib/compare.ts';
+import { toViewRows, type ViewRow } from '../lib/view.ts';
+
+// data/ is not in git, so a fresh clone builds this page with instructions instead of results.
+const paths = {
+  left: 'data/baselines/msft-win11/26H2.json',
+  right: 'data/baselines/ncsc-win11/2025.json',
+  catalog: 'data/catalog/settings.json',
+};
+const missing = Object.values(paths).filter((path) => !existsSync(join(process.cwd(), path)));
+const read = <T,>(path: string): T => JSON.parse(readFileSync(join(process.cwd(), path), 'utf8')) as T;
+
+const names = { left: 'Microsoft', right: 'NCSC' };
+let heading = 'Compare baselines';
+let rows: ViewRow[] = [];
+if (missing.length === 0) {
+  const left = read<BaselineFile>(paths.left);
+  const right = read<BaselineFile>(paths.right);
+  heading = `${names.left} ${left.baseline.version} compared with ${names.right} ${right.baseline.version}`;
+  rows = toViewRows(compareBaselines(left, right), read<Catalog>(paths.catalog));
+}
+
+const labels: Record<Status, string> = {
+  conflict: 'Conflict',
+  needsReview: 'Needs review',
+  compatible: 'Compatible',
+  same: 'Same',
+  onlyLeft: `${names.left} only`,
+  onlyRight: `${names.right} only`,
+};
+const statuses = Object.keys(labels) as Status[];
+const count = (status: Status) => rows.filter((row) => row.status === status).length;
+
+const groups = new Map<string, ViewRow[]>();
+for (const row of [...rows].sort((a, b) => a.category.localeCompare(b.category) || a.id.localeCompare(b.id))) {
+  const group = groups.get(row.category) ?? [];
+  group.push(row);
+  groups.set(row.category, group);
+}
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{heading} - BaselineCompare</title>
+  </head>
+  <body>
+    <main>
+      <p><a href="/">BaselineCompare</a></p>
+      <h1>{heading}</h1>
+      {
+        missing.length > 0 ? (
+          <p>No data to compare. Missing: {missing.join(', ')}. See the README.</p>
+        ) : (
+          <>
+            <div class="filters" role="group" aria-label="Filter by result">
+              {statuses.map((status) => (
+                <button type="button" data-filter={status} aria-pressed={status === 'conflict' ? 'true' : 'false'}>
+                  {labels[status]} <strong>{count(status)}</strong>
+                </button>
+              ))}
+              <button type="button" data-filter="all" aria-pressed="false">
+                All <strong>{rows.length}</strong>
+              </button>
+            </div>
+            <label>
+              Search settings
+              <input type="search" id="search" autocomplete="off" />
+            </label>
+            <p id="shown" role="status" />
+            <table>
+              <caption class="hidden-text">Settings by category, with what each baseline requires</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Setting</th>
+                  <th scope="col">Result</th>
+                  <th scope="col">{names.left}</th>
+                  <th scope="col">{names.right}</th>
+                </tr>
+              </thead>
+              {[...groups].map(([category, group]) => (
+                <tbody>
+                  <tr class="category">
+                    <th colspan="4" scope="colgroup">{category}</th>
+                  </tr>
+                  {group.map((row) => (
+                    <tr
+                      data-status={row.status}
+                      data-text={`${row.name} ${row.parent ?? ''} ${category} ${row.id}`.toLowerCase()}
+                    >
+                      <th scope="row">
+                        {row.parent && <span class="parent">{row.parent}</span>}
+                        <span title={row.id}>{row.name}</span>
+                      </th>
+                      <td><span class={`badge ${row.status}`}>{labels[row.status]}</span></td>
+                      <td>{row.left ?? 'Not set'}</td>
+                      <td>{row.right ?? 'Not set'}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              ))}
+            </table>
+          </>
+        )
+      }
+    </main>
+  </body>
+</html>
+
+<script>
+  const buttons = [...document.querySelectorAll<HTMLButtonElement>('button[data-filter]')];
+  const search = document.querySelector<HTMLInputElement>('#search');
+  const shown = document.querySelector<HTMLElement>('#shown');
+
+  function apply() {
+    const filter = buttons.find((b) => b.getAttribute('aria-pressed') === 'true')?.dataset.filter ?? 'all';
+    const text = search?.value.trim().toLowerCase() ?? '';
+    let total = 0;
+    for (const body of document.querySelectorAll<HTMLTableSectionElement>('tbody')) {
+      let visible = 0;
+      for (const row of body.querySelectorAll<HTMLTableRowElement>('tr[data-status]')) {
+        const match = (filter === 'all' || row.dataset.status === filter) && (row.dataset.text ?? '').includes(text);
+        row.hidden = !match;
+        if (match) visible++;
+      }
+      body.hidden = visible === 0;
+      total += visible;
+    }
+    if (shown) shown.textContent = total === 1 ? '1 setting shown' : `${total} settings shown`;
+  }
+
+  for (const button of buttons) {
+    button.addEventListener('click', () => {
+      for (const other of buttons) other.setAttribute('aria-pressed', String(other === button));
+      apply();
+    });
+  }
+  search?.addEventListener('input', apply);
+  apply();
+</script>
+
+<style>
+  :root { color-scheme: light dark; }
+  body { font-family: system-ui, sans-serif; margin: 0 auto; max-width: 75rem; padding: 1rem; line-height: 1.4; }
+  .filters { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1rem; }
+  button { font: inherit; padding: 0.4rem 0.8rem; border: 1px solid #888; border-radius: 0.4rem; background: transparent; color: inherit; cursor: pointer; }
+  button[aria-pressed='true'] { background: CanvasText; color: Canvas; }
+  input { font: inherit; margin-left: 0.5rem; padding: 0.3rem; width: min(24rem, 100%); }
+  table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+  th, td { text-align: left; vertical-align: top; padding: 0.5rem; border-bottom: 1px solid #8885; overflow-wrap: anywhere; }
+  thead th:first-child { width: 40%; }
+  thead th:nth-child(2) { width: 9rem; }
+  tbody th { font-weight: 500; }
+  .category th { background: #8882; font-weight: 700; }
+  .parent { display: block; font-size: 0.8rem; opacity: 0.75; }
+  .badge { display: inline-block; padding: 0.1rem 0.45rem; border-radius: 0.3rem; border: 1px solid; font-size: 0.85rem; }
+  .conflict { color: light-dark(#a40000, #ff9c9c); }
+  .needsReview { color: light-dark(#7a4b00, #ffc966); }
+  .compatible { color: light-dark(#004f9e, #9cc9ff); }
+  .same { color: light-dark(#1b6b1b, #8fd88f); }
+  .hidden-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+</style>
