@@ -1,46 +1,43 @@
 # BaselineCompare
 
-A static website for browsing Windows policy settings and comparing what different security baselines recommend. Early days: there is one placeholder page and no baseline data yet.
+A static website that compares security baselines setting by setting, and compares your own Intune policy against them. Imported files are read in the browser and are not uploaded.
 
 ## Run it
 
 ```sh
 npm install
+npm run data
 npm run dev
 ```
 
-`npm run build` type-checks and writes the site to `dist/`.
-
 Needs Node.js 22.23.4 or later.
 
-## Baseline data
+## Data
 
-The format is in [src/lib/baseline.ts](src/lib/baseline.ts). To convert a JLMaesterTools test CSV:
-
-```sh
-npm run convert -- --csv path/to/baseline.csv --info tools/baselines/msft-win11-26h2.json --out data/baselines/msft-win11/26H2.json
-```
-
-Severity and recommendation numbers are not carried over. `data/` is ignored by git until each publisher's reuse terms are checked.
-
-To compare two converted baselines:
-
-```sh
-npm run compare -- data/baselines/msft-win11/26H2.json data/baselines/ncsc-win11/2025.json
-```
-
-Each setting comes out as `same`, `compatible` (different rules that one configuration satisfies), `conflict`, `needsReview` (the tool can't tell), `onlyLeft` or `onlyRight`.
-
-## Setting catalog
-
-Setting names and options come from Microsoft Graph. From PowerShell 7, with the `Microsoft.Graph.Authentication` module:
+`npm run data` reads the publishers' own Intune policy JSON listed in [tools/baselines.json](tools/baselines.json), relative to your user folder (`-- --root <folder>` to change it). Baselines with no files are left out. It needs the setting catalog first:
 
 ```powershell
 ./tools/Export-SettingCatalog.ps1 -TenantId <your test tenant>
 ```
 
-It only reads, needs `DeviceManagementConfiguration.Read.All`, and writes `data/catalog/settings.json`.
+That only reads, needs `DeviceManagementConfiguration.Read.All`, and writes `data/catalog/settings.json`.
 
-## Compare page
+The Microsoft and ASD baselines come from policies in a tenant, matched by name (`W11_D_MSFT*`, `W11_D_ASD*`), so they reflect any changes made to those policies:
 
-With both baselines converted and the catalog exported, `npm run dev` serves the comparison at `/compare`. The page is built from `data/`, so without it you get a list of the missing files.
+```powershell
+./tools/Export-TenantBaseline.ps1 -TenantId <tenant>
+```
+
+Source and generated data (`data/`, `public/data/`) is not in git. `npm run build` copies `public/data` into `dist/`, so check what is in it before publishing.
+
+## Highlighting
+
+- Green: every ticked baseline that sets it requires the same thing.
+- Yellow: at least two of them conflict.
+- Red: that baseline does not set it.
+- No highlight: only one sets it, or the values differ without clearly conflicting.
+
+## Known limitations
+
+- Policy JSON holds exact values, so a recommendation such as "14 or more" compares as exactly 14.
+- Only settings catalog policies are read. Older endpoint security, administrative template, OMA-URI and script profiles are skipped.

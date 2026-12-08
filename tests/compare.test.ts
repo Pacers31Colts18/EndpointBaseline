@@ -9,7 +9,16 @@ const has = (...values: string[]): Rule => ({ op: 'includes', values });
 const min = (value: number): Rule => ({ op: 'atLeast', value });
 const max = (value: number): Rule => ({ op: 'atMost', value });
 
+const exact = (...values: string[]): Rule => ({ op: 'exactly', values });
+
 const cases: [Rule, Rule, Verdict][] = [
+  [exact('x', 'y'), exact('Y', 'X'), 'same'],
+  [exact('x'), eq('x'), 'same'],
+  [exact('x', 'y'), exact('x'), 'conflict'],
+  [exact('x', 'y'), eq('x'), 'conflict'],
+  [exact('x', 'y'), only('x', 'y', 'z'), 'compatible'],
+  [exact('x', 'y'), has('x'), 'compatible'],
+  [exact('x', 'y'), has('z'), 'conflict'],
   [eq('A'), eq('a'), 'same'],
   [eq('a'), eq('b'), 'conflict'],
   [only('x', 'y'), only('Y', 'X'), 'same'],
@@ -30,7 +39,9 @@ const cases: [Rule, Rule, Verdict][] = [
   [eq('8'), min(14), 'conflict'],
   [eq('abc'), min(14), 'needsReview'],
   [min(1), has('x'), 'needsReview'],
-  [only('*S-1-5-32-544', '*S-1-5-19'), only('Administrators', 'Local Service'), 'needsReview'],
+  [only('*S-1-5-32-544', '*S-1-5-19'), only('Administrators', 'NT AUTHORITY\\Local Service'), 'same'],
+  [exact('*S-1-5-32-546'), exact('Guests', 'ADD YOUR DOMAIN ADMINS'), 'needsReview'],
+  [exact('*S-1-5-32-544', '*S-1-5-99'), exact('Administrators'), 'conflict'],
 ];
 
 test('judges rule pairs the same in both directions', () => {
@@ -49,23 +60,36 @@ test('takes the worse half of a name/value rule', () => {
   assert.equal(compareRules(entries(null, eq('1')), eq('1')), 'needsReview');
 });
 
-test('reports settings and children found on one side only', () => {
-  const file = (...recommendations: Recommendation[]): BaselineFile => ({
-    schemaVersion: 1,
-    baseline: { id: 't', name: 't', version: '1', sourceUrl: null, license: null, retrieved: null },
-    recommendations,
-  });
-  const setting = (id: string, children?: Recommendation['children']): Recommendation => ({
-    ref: null,
-    target: { type: 'settingsCatalog', id },
-    rule: eq('1'),
-    ...(children ? { children } : {}),
-  });
+const file = (...recommendations: Recommendation[]): BaselineFile => ({
+  schemaVersion: 1,
+  baseline: { id: 't', name: 't', version: '1', sourceUrl: null, license: null, retrieved: null },
+  recommendations,
+});
+const setting = (id: string, value = '1', children?: Recommendation['children']): Recommendation => ({
+  ref: null,
+  target: { type: 'settingsCatalog', id },
+  rule: eq(value),
+  ...(children ? { children } : {}),
+});
 
-  const rows = compareBaselines(file(setting('a', [{ id: 'a_c', rule: eq('2') }])), file(setting('A'), setting('b')));
+test('lines up settings and children across any number of baselines', () => {
+  const rows = compareBaselines([
+    file(setting('a', '1', [{ id: 'a_c', rule: eq('2') }])),
+    file(setting('A'), setting('b')),
+    file(setting('b', '0')),
+  ]);
   assert.deepEqual(
-    rows.map((row) => [row.childId ?? row.target.type, row.status]),
-    [['settingsCatalog', 'same'], ['a_c', 'onlyLeft'], ['settingsCatalog', 'onlyRight']],
+    rows.map((row) => [row.childId ?? row.target.type, row.status, row.rules.map((r) => r !== null)]),
+    [
+      ['settingsCatalog', 'same', [true, true, false]],
+      ['a_c', 'single', [true, false, false]],
+      ['settingsCatalog', 'conflict', [false, true, true]],
+    ],
   );
-  assert.throws(() => compareBaselines(file(setting('a'), setting('a')), file()), /twice/);
+  assert.throws(() => compareBaselines([file(setting('a'), setting('a'))]), /twice/);
+});
+
+test('reports a conflict when any two disagree', () => {
+  const [row] = compareBaselines([file(setting('a')), file(setting('a')), file(setting('a', '0'))]);
+  assert.equal(row?.status, 'conflict');
 });

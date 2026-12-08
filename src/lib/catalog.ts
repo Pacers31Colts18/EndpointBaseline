@@ -16,3 +16,10 @@ export interface CatalogSetting {
   platform: string | null;
   options: { id: string; name: string }[];
 }
+
+/** The parts of the catalog the page needs. */
+export type NamedSetting = Pick<CatalogSetting, 'id' | 'name' | 'categoryId' | 'options'>;
+export interface NameCatalog {
+  categories: Catalog['categories'];
+  settings: NamedSetting[];
+}

@@ -18,20 +18,20 @@ const catalog: Catalog = {
 
 test('names rows and values from the catalog', () => {
   const [row] = toViewRows(
-    [{ target: { type: 'settingsCatalog', id: 'a' }, childId: 'a_c', status: 'onlyLeft', left: { op: 'equals', value: 'A_C_1' }, right: null }],
+    [{ target: { type: 'settingsCatalog', id: 'a' }, childId: 'a_c', status: 'single', rules: [{ op: 'equals', value: 'A_C_1' }, null] }],
     catalog,
   );
   assert.deepEqual(row, {
-    status: 'onlyLeft', id: 'a_c', name: 'Child', parent: 'Parent', category: 'Top > Sub', left: 'Enabled', right: null,
+    status: 'single', id: 'a_c', name: 'Child', parent: 'Parent', category: 'Top > Sub', values: ['Enabled', null],
   });
 });
 
 test('falls back to IDs for settings the catalog does not have', () => {
   const [row] = toViewRows(
-    [{ target: { type: 'settingsCatalog', id: 'zz' }, childId: null, status: 'onlyRight', left: null, right: { op: 'atLeast', value: 14 } }],
+    [{ target: { type: 'settingsCatalog', id: 'zz' }, childId: null, status: 'single', rules: [null, { op: 'atLeast', value: 14 }] }],
     catalog,
   );
   assert.equal(row?.name, 'zz');
   assert.equal(row?.category, 'Uncategorized');
-  assert.equal(row?.right, '14 or more');
+  assert.equal(row?.values[1], '14 or more');
 });

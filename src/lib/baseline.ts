@@ -18,6 +18,8 @@ export interface BaselineInfo {
 export type Rule =
   | { op: 'equals'; value: string }
   | { op: 'atLeast' | 'atMost'; value: number }
+  /** This list, no more and no less. */
+  | { op: 'exactly'; values: string[] }
   /** Nothing outside this list may be configured. */
   | { op: 'onlyFrom'; values: string[] }
   /** All of these must be configured. Extras are fine. */
@@ -33,6 +35,8 @@ export interface EntriesRule {
 export interface ChildRecommendation {
   id: string;
   rule: Rule | EntriesRule;
+  /** The source files set this more than one way. rule holds the first. */
+  mixed?: true;
 }
 
 export type Target =
@@ -43,6 +47,8 @@ export interface Recommendation {
   /** The publisher's own identifier. null when they publish none. */
   ref: string | null;
   target: Target;
-  rule: Rule;
+  /** null for a group that only holds other settings. */
+  rule: Rule | null;
   children?: ChildRecommendation[];
+  mixed?: true;
 }

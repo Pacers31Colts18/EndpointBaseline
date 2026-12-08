@@ -1,0 +1,14 @@
+import type { BaselineInfo } from './baseline.ts';
+
+export const operatingSystems = [
+  { id: 'windows', name: 'Windows', products: ['Windows 11', 'Edge'] },
+  { id: 'macos', name: 'macOS', products: ['macOS'] },
+  { id: 'ios', name: 'iOS', products: ['iOS and iPadOS'] },
+  { id: 'android', name: 'Android', products: ['Android'] },
+] as const;
+
+export interface IndexEntry extends Pick<BaselineInfo, 'id' | 'version'> {
+  os: string;
+  product: string;
+  label: string;
+}

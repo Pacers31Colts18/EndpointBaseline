@@ -1,5 +1,5 @@
 import type { EntriesRule, Rule } from './baseline.ts';
-import type { Catalog, CatalogSetting } from './catalog.ts';
+import type { NameCatalog, NamedSetting } from './catalog.ts';
 import type { ComparisonRow, Status } from './compare.ts';
 
 export interface ViewRow {
@@ -9,12 +9,11 @@ export interface ViewRow {
   parent: string | null;
   id: string;
   category: string;
-  left: string | null;
-  right: string | null;
+  values: (string | null)[];
 }
 
 /** Turns a rule into words, using the catalog's option names where there are any. */
-export function describeRule(rule: Rule | EntriesRule, setting: CatalogSetting | undefined): string {
+export function describeRule(rule: Rule | EntriesRule, setting: NamedSetting | undefined): string {
   if (rule.op === 'entries') {
     const parts = [
       rule.keys && `Names: ${describeRule(rule.keys, undefined)}`,
@@ -35,10 +34,12 @@ export function describeRule(rule: Rule | EntriesRule, setting: CatalogSetting |
       return rule.values.length === 1 ? label(rule.values[0]!) : `Only from: ${rule.values.map(label).join(', ')}`;
     case 'includes':
       return `Must include: ${rule.values.map(label).join(', ')}`;
+    case 'exactly':
+      return rule.values.map(label).join(', ') || 'Empty list';
   }
 }
 
-export function toViewRows(rows: ComparisonRow[], catalog: Catalog): ViewRow[] {
+export function toViewRows(rows: ComparisonRow[], catalog: NameCatalog): ViewRow[] {
   const settings = new Map(catalog.settings.map((s) => [s.id.toLowerCase(), s]));
   const categories = new Map(catalog.categories.map((c) => [c.id, c]));
 
@@ -53,7 +54,7 @@ export function toViewRows(rows: ComparisonRow[], catalog: Catalog): ViewRow[] {
     return names.join(' > ') || 'Uncategorized';
   };
 
-  return rows.map(({ target, childId, status, left, right }) => {
+  return rows.map(({ target, childId, status, rules }) => {
     const parentId = target.type === 'settingsCatalog' ? target.id : target.property;
     const id = childId ?? parentId;
     const parent = settings.get(parentId.toLowerCase());
@@ -65,8 +66,7 @@ export function toViewRows(rows: ComparisonRow[], catalog: Catalog): ViewRow[] {
       parent: childId ? parent?.name || parentId : null,
       category:
         target.type === 'deviceConfiguration' ? 'Device configuration profile' : categoryPath(parent?.categoryId),
-      left: left && describeRule(left, setting),
-      right: right && describeRule(right, setting),
+      values: rules.map((rule) => rule && describeRule(rule, setting)),
     };
   });
 }

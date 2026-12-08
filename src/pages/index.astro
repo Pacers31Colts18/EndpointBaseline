@@ -1,5 +1,5 @@
 ---
-const title = 'BaselineCompare';
+import { operatingSystems } from '../lib/index.ts';
 ---
 
 <!doctype html>
@@ -7,13 +7,76 @@ const title = 'BaselineCompare';
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{title}</title>
+    <title>BaselineCompare</title>
   </head>
   <body>
     <main>
-      <h1>{title}</h1>
+      <h1>BaselineCompare</h1>
       <p>Compare security baselines, setting by setting.</p>
-      <p><a href="/compare">Compare Microsoft and NCSC</a></p>
+
+      <div class="pickers">
+        <label>Operating system
+          <select id="os">{operatingSystems.map((os) => <option value={os.id}>{os.name}</option>)}</select>
+        </label>
+        <label>Product <select id="product"></select></label>
+      </div>
+      <fieldset>
+        <legend>Baselines</legend>
+        <div id="baselines" class="baselines"></div>
+      </fieldset>
+      <label class="import">Import your own policy JSON (settings catalog export; you can pick several)
+        <input type="file" id="import" accept=".json,application/json" multiple />
+      </label>
+      <p class="note">Imported files are read in your browser and are not uploaded.</p>
+      <p id="message" role="status"></p>
+
+      <section id="results" hidden>
+        <ul class="legend">
+          <li class="match">✓ Match</li>
+          <li class="differs">≠ Conflict</li>
+          <li class="unset">Not set</li>
+        </ul>
+        <label>Search settings <input type="search" id="search" autocomplete="off" /></label>
+        <p id="shown" role="status"></p>
+        <table>
+            <caption class="hidden-text">Settings by category, with what each baseline requires</caption>
+            <thead><tr id="headings"></tr></thead>
+          </table>
+      </section>
     </main>
   </body>
 </html>
+
+<script>
+  import '../scripts/app.ts';
+</script>
+
+<style is:global>
+  :root { color-scheme: light dark; }
+  body { font-family: system-ui, sans-serif; margin: 0 auto; padding: 1rem; line-height: 1.4; }
+  .pickers { display: flex; flex-wrap: wrap; gap: 1rem; margin-bottom: 1rem; }
+  .pickers label, .import { display: grid; gap: 0.25rem; }
+  .note { font-size: 0.85rem; opacity: 0.75; }
+  select, input { font: inherit; }
+  select { padding: 0.3rem; }
+  input[type='search'] { margin-left: 0.5rem; padding: 0.3rem; width: min(24rem, 100%); }
+  fieldset { border: 1px solid #8885; border-radius: 0.4rem; margin: 0 0 1rem; }
+  .baselines { display: flex; flex-wrap: wrap; gap: 0.4rem 1.25rem; }
+  table { width: 100%; border-collapse: separate; border-spacing: 0; }
+  thead th { position: sticky; top: 0; background: Canvas; z-index: 2; }
+  th:first-child { position: sticky; left: 0; background: Canvas; width: 20rem; min-width: 14rem; max-width: 24rem; z-index: 1; }
+  thead th:first-child { z-index: 3; }
+  td { min-width: 10rem; position: relative; }
+  th, td { text-align: left; vertical-align: top; padding: 0.5rem; border-bottom: 1px solid #8885; overflow-wrap: anywhere; }
+  tbody th { font-weight: 500; }
+  tbody .category th { max-width: none; }
+  .category th { background: color-mix(in srgb, CanvasText 10%, Canvas); font-weight: 700; text-align: left; }
+  .category span { position: sticky; left: 0.5rem; }
+  .parent { display: block; font-size: 0.8rem; opacity: 0.75; }
+  .legend { display: flex; gap: 0.5rem; list-style: none; padding: 0; }
+  .legend li { padding: 0.2rem 0.6rem; border-radius: 0.3rem; }
+  .match { background: light-dark(#cdeccd, #1d4a24); }
+  .differs { background: light-dark(#ffeb99, #574800); }
+  .unset { background: light-dark(#f8d0d0, #52191c); }
+  .hidden-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+</style>

@@ -1,0 +1,35 @@
+[
+  { "id": "cis-win11-l1", "os": "windows", "product": "Windows 11", "label": "CIS Level 1", "version": "5.0.0",
+    "files": ["Downloads/IntuneWindows11v5.0.0/Settings Catalog/Level 1"] },
+  { "id": "cis-win11-l2", "os": "windows", "product": "Windows 11", "label": "CIS Level 1 + 2", "version": "5.0.0",
+    "files": ["Downloads/IntuneWindows11v5.0.0/Settings Catalog/Level 1", "Downloads/IntuneWindows11v5.0.0/Settings Catalog/Level 2"] },
+  { "id": "cis-win11-bl", "os": "windows", "product": "Windows 11", "label": "CIS BitLocker", "version": "5.0.0",
+    "files": ["Downloads/IntuneWindows11v5.0.0/Settings Catalog/Bitlocker"] },
+  { "id": "dod-win11", "os": "windows", "product": "Windows 11", "label": "DoD STIG", "version": "v2r11",
+    "files": [
+      "Documents/Baselines/DOD/U_Intune_Policy_Package_October_2026/Intune Policies/Settings Catalog/DoD Windows 11 STIG v2r11 Settings Catalog.json",
+      "Documents/Baselines/DOD/U_Intune_Policy_Package_October_2026/Intune Policies/Settings Catalog/DoD Microsoft Defender Antivirus STIG v2r10 Computer Settings Catalog.json",
+      "Documents/Baselines/DOD/U_Intune_Policy_Package_October_2026/Intune Policies/Settings Catalog/DoD Microsoft Defender Antivirus STIG v2r10 Attack Surface Reduction (ASR) Settings Catalog.json",
+      "Documents/Baselines/DOD/U_Intune_Policy_Package_October_2026/Intune Policies/Settings Catalog/DoD Windows Defender Firewall STIG v2r2 Settings Catalog.json"
+    ] },
+  { "id": "ncsc-win11", "os": "windows", "product": "Windows 11", "label": "NCSC", "version": "2025",
+    "files": [
+      "Documents/Baselines/NCSC/Device-Security-Guidance-Configuration-Packs-main/Device-Security-Guidance-Configuration-Packs-main/Microsoft/Windows/MDM/Configurations/SettingsCatalog"
+    ], "exclude": ["2025-NCSC-Edge.json"] },
+  { "id": "msft-win11", "os": "windows", "product": "Windows 11", "label": "Microsoft", "version": "26H2",
+    "files": ["data/tenant/msft-win11.json"] },
+  { "id": "asd-win11", "os": "windows", "product": "Windows 11", "label": "ASD", "version": "2025",
+    "files": ["data/tenant/asd-win11.json"] },
+  { "id": "cis-edge-l1", "os": "windows", "product": "Edge", "label": "CIS Level 1", "version": "1.0.0",
+    "files": ["Downloads/MicrosoftIntuneEdgev1.0.0/MicrosoftIntuneEdgev1.0.0/Settings Catalog/Level 1"] },
+  { "id": "cis-edge-l2", "os": "windows", "product": "Edge", "label": "CIS Level 1 + 2", "version": "1.0.0",
+    "files": ["Downloads/MicrosoftIntuneEdgev1.0.0/MicrosoftIntuneEdgev1.0.0/Settings Catalog/Level 1", "Downloads/MicrosoftIntuneEdgev1.0.0/MicrosoftIntuneEdgev1.0.0/Settings Catalog/Level 2"] },
+  { "id": "dod-edge", "os": "windows", "product": "Edge", "label": "DoD STIG", "version": "v2r5",
+    "files": ["Documents/Baselines/DOD/U_Intune_Policy_Package_October_2026/Intune Policies/Settings Catalog/DoD Microsoft Edge STIG v2r5 Settings Catalog.json"] },
+  { "id": "ncsc-edge", "os": "windows", "product": "Edge", "label": "NCSC", "version": "2025",
+    "files": ["Documents/Baselines/NCSC/Device-Security-Guidance-Configuration-Packs-main/Device-Security-Guidance-Configuration-Packs-main/Microsoft/Windows/MDM/Configurations/SettingsCatalog/2025-NCSC-Edge.json"] },
+  { "id": "cis-macos-l1", "os": "macos", "product": "macOS", "label": "CIS Level 1", "version": "1.0.0",
+    "files": ["Downloads/macOS 26 v1.0.0/macOS 26 v1.0.0/CIS Apple MacOS 26 Tahoe Intune Benchmark L1 v1.0.0.json"] },
+  { "id": "cis-macos-l2", "os": "macos", "product": "macOS", "label": "CIS Level 1 + 2", "version": "1.0.0",
+    "files": ["Downloads/macOS 26 v1.0.0/macOS 26 v1.0.0/CIS Apple MacOS 26 Tahoe Intune Benchmark L1+L2 v1.0.0.json"] }
+]
