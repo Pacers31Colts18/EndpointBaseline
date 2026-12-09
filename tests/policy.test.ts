@@ -164,3 +164,14 @@ test('readManual names the file and entry when something is wrong', () => {
   const twice = { category: 'A', name: 'B', value: 'C' };
   assert.throws(() => readManual(JSON.stringify({ settings: [twice, { ...twice, name: 'b' }] }), 'm.json'), /m\.json.*twice/);
 });
+
+test('one file can hold settings catalog policies and a compliance policy', () => {
+  const text = JSON.stringify([
+    { settings: [{ settingInstance: choice('a_b', 'a_b_1') }] },
+    { '@odata.type': '#microsoft.graph.windows10CompliancePolicy', lastModifiedDateTime: '2026-09-01T00:00:00Z', bitLockerEnabled: true },
+  ]);
+  const { recommendations, count } = readPolicies([{ name: 'm.json', text }]);
+  assert.equal(count, 2);
+  assert.deepEqual(recommendations.map((r) => r.target.type), ['settingsCatalog', 'deviceConfiguration']);
+  assert.equal(latestModified([{ name: 'm.json', text }]), '2026-09-01');
+});

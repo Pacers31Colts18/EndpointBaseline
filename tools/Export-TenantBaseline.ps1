@@ -15,6 +15,11 @@
     one file named for the baseline id. A pattern that matches nothing is a warning; a baseline that matches nothing
     at all is an error.
 
+    A baseline may also list "compliancePolicies": name patterns for device compliance policies (such as the CIS
+    device health checks). A compliance policy returns every property, with the ones nobody configured as false, null,
+    zero or a placeholder such as notConfigured, so only properties that carry a real value are saved. A requirement
+    of false cannot be told apart from not set.
+
     Only the settings and each policy's last modified date are written: no policy names, IDs, descriptions,
     assignments or tenant ID. Profile properties with password or secret in the name are blanked. Secret values are removed. Anything you customized for your organization (account
     names, URLs, paths) is still a setting value, so check the files before the site built from them is shared.
@@ -111,6 +116,25 @@ function Clear-SecretValue {
 $definitions = @(Get-Content -LiteralPath $ConfigPath -Raw -ErrorAction Stop | ConvertFrom-Json)
 if ($Id) { $definitions = @($definitions | Where-Object { $_.id -in $Id }) }
 
+# Compliance policies list every property, set or not. This keeps the ones someone set.
+function Test-ConfiguredValue {
+    [CmdletBinding()]
+    [OutputType([bool])]
+    param(
+        [Parameter()]
+        [AllowNull()]
+        [object]$Value
+    )
+
+    if ($null -eq $Value) { return $false }
+    if ($Value -is [bool]) { return $Value }
+    if ($Value -is [string]) { return $Value -ne '' -and $Value -notin 'notConfigured', 'deviceDefault', 'unavailable' }
+    if ($Value -is [System.Collections.IDictionary]) { return $false }
+    if ($Value -is [System.Collections.IList]) { return $Value.Count -gt 0 }
+    # Numbers: zero is how an unset one comes back.
+    return $Value -ne 0
+}
+
 $connectParams = @{
     TenantId     = $TenantId
     Scopes       = 'DeviceManagementConfiguration.Read.All'
@@ -125,6 +149,7 @@ $base = "$root/configurationPolicies"
 $policies = @(Get-GraphCollection -Uri "$base`?`$select=id,name,lastModifiedDateTime")
 # Loaded the first time a baseline needs it. Profiles carry their settings in the list itself.
 $profiles = $null
+$compliance = $null
 # Identity and housekeeping, which say nothing about the settings.
 $profileIdentity = 'id', 'displayName', 'description', 'createdDateTime', 'version', 'roleScopeTagIds', 'supportsScopeTags'
 
@@ -135,6 +160,11 @@ foreach ($definition in $definitions) {
     }
     $pool = if ($isProfile) { $profiles } else { $policies }
     $nameKey = if ($isProfile) { 'displayName' } else { 'name' }
+    # @() around the whole expression: a one-item result would otherwise unroll to a plain string.
+    $compliancePatterns = @(if ($definition.PSObject.Properties['compliancePolicies']) { $definition.compliancePolicies })
+    if ($compliancePatterns.Count -gt 0 -and $null -eq $compliance) {
+        $compliance = @(Get-GraphCollection -Uri "$root/deviceCompliancePolicies")
+    }
 
     $matched = [System.Collections.Generic.List[object]]::new()
     foreach ($pattern in $definition.policies) {
@@ -145,11 +175,19 @@ foreach ($definition in $definitions) {
             if (-not ($matched | Where-Object { $_['id'] -eq $hit['id'] })) { $matched.Add($hit) }
         }
     }
-    if ($matched.Count -eq 0) {
+    $matchedCompliance = [System.Collections.Generic.List[object]]::new()
+    foreach ($pattern in $compliancePatterns) {
+        $hits = @($compliance | Where-Object { $_['displayName'] -like $pattern })
+        if ($hits.Count -eq 0) { Write-Warning -Message "$($definition.id): no compliance policy matches '$pattern'." }
+        foreach ($hit in $hits) {
+            if (-not ($matchedCompliance | Where-Object { $_['id'] -eq $hit['id'] })) { $matchedCompliance.Add($hit) }
+        }
+    }
+    if ($matched.Count -eq 0 -and $matchedCompliance.Count -eq 0) {
         Write-Error -Message "No policies match for '$($definition.id)'." -Category ObjectNotFound -TargetObject $definition.id
         continue
     }
-    Write-Information -MessageData "$($definition.id): $(($matched | ForEach-Object { $_[$nameKey] }) -join ', ')" -InformationAction Continue
+    Write-Information -MessageData "$($definition.id): $((@($matched | ForEach-Object { $_[$nameKey] }) + @($matchedCompliance | ForEach-Object { $_['displayName'] })) -join ', ')" -InformationAction Continue
 
     $content = @(
         foreach ($policy in $matched) {
@@ -170,10 +208,21 @@ foreach ($definition in $definitions) {
             )
             @{ lastModifiedDateTime = $policy['lastModifiedDateTime']; settings = $settings }
         }
+        foreach ($policy in $matchedCompliance) {
+            $copy = @{}
+            foreach ($key in $policy.Keys) {
+                if ($key -in $profileIdentity) { continue }
+                # Keep the type and date, and any requirement that has a real value.
+                if ($key -in '@odata.type', 'lastModifiedDateTime' -or (Test-ConfiguredValue -Value $policy[$key])) {
+                    $copy[$key] = $policy[$key]
+                }
+            }
+            $copy
+        }
     )
 
     $path = Join-Path -Path $Destination -ChildPath "$($definition.id).json"
-    if ($PSCmdlet.ShouldProcess($path, "Write settings from $($matched.Count) policies")) {
+    if ($PSCmdlet.ShouldProcess($path, "Write settings from $($matched.Count + $matchedCompliance.Count) policies")) {
         $null = New-Item -ItemType Directory -Path $Destination -Force -ErrorAction Stop
         ConvertTo-Json -InputObject $content -Depth 100 | Set-Content -LiteralPath $path -Encoding utf8 -ErrorAction Stop
         Get-Item -LiteralPath $path

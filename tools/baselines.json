@@ -8,7 +8,7 @@
   { "id": "ncsc-win11", "os": "windows", "product": "Windows", "label": "NCSC Device Security Guidance - Windows", "version": "2.1",
     "policies": ["W11_D_NCSC*"] },
   { "id": "cis-win11-l1", "os": "windows", "product": "Windows", "label": "CIS Microsoft Intune for Windows 11 Benchmark", "version": "5.0.0",
-    "policies": ["W11_D_CISL1_*", "W11_U_CISL1_*"] },
+    "policies": ["W11_D_CISL1_*", "W11_U_CISL1_*"], "compliancePolicies": ["W11_D_CISL1*"] },
   { "id": "cis-win11-bl", "os": "windows", "product": "Windows", "label": "CIS BitLocker", "version": "5.0.0",
     "policies": ["W11_D_CISBL*"] },
   { "id": "cis-edge-l1", "os": "windows", "product": "Windows", "label": "CIS Microsoft Intune for Edge Benchmark", "version": "1.0.0",
@@ -20,5 +20,5 @@
   { "id": "cis-macos-l1", "os": "macos", "product": "macOS", "label": "CIS Level 1", "version": "1.0.0",
     "policies": ["MAC_D_CISL1_*"] },
   { "id": "cis-ios-l1", "os": "ios", "product": "iOS and iPadOS", "label": "CIS Level 1", "version": "1.0.0",
-    "source": "deviceConfigurations", "policies": ["IOS26_D_CISL1_*"] }
+    "source": "deviceConfigurations", "policies": ["IOS26_D_CISL1_*"], "compliancePolicies": ["IOS26_D_CISL1_Compliance_PROD"] }
 ]

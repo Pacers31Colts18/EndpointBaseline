@@ -1,0 +1,124 @@
+{
+  "settings": [
+    {
+      "ref": "82.3",
+      "category": "System Services",
+      "name": "Computer Browser (Browser)",
+      "value": "Disabled or Not Installed"
+    },
+    {
+      "ref": "82.7",
+      "category": "System Services",
+      "name": "IIS Admin Service (IISADMIN)",
+      "value": "Disabled or Not Installed"
+    },
+    {
+      "ref": "82.8",
+      "category": "System Services",
+      "name": "Infrared monitor service (irmon)",
+      "value": "Disabled or Not Installed"
+    },
+    {
+      "ref": "82.10",
+      "category": "System Services",
+      "name": "LxssManager (LxssManager)",
+      "value": "Disabled or Not Installed"
+    },
+    {
+      "ref": "82.11",
+      "category": "System Services",
+      "name": "Microsoft FTP Service (FTPSVC)",
+      "value": "Disabled or Not Installed"
+    },
+    {
+      "ref": "82.13",
+      "category": "System Services",
+      "name": "OpenSSH SSH Server (sshd)",
+      "value": "Disabled or Not Installed"
+    },
+    {
+      "ref": "82.20",
+      "category": "System Services",
+      "name": "Remote Procedure Call (RPC) Locator (RpcLocator)",
+      "value": "Disabled"
+    },
+    {
+      "ref": "82.22",
+      "category": "System Services",
+      "name": "Routing and Remote Access (RemoteAccess)",
+      "value": "Disabled"
+    },
+    {
+      "ref": "82.24",
+      "category": "System Services",
+      "name": "Simple TCP/IP Services (simptcp)",
+      "value": "Disabled or Not Installed"
+    },
+    {
+      "ref": "82.26",
+      "category": "System Services",
+      "name": "Special Administration Console Helper (sacsvr)",
+      "value": "Disabled or Not Installed"
+    },
+    {
+      "ref": "82.27",
+      "category": "System Services",
+      "name": "SSDP Discovery (SSDPSRV)",
+      "value": "Disabled"
+    },
+    {
+      "ref": "82.28",
+      "category": "System Services",
+      "name": "UPnP Device Host (upnphost)",
+      "value": "Disabled"
+    },
+    {
+      "ref": "82.29",
+      "category": "System Services",
+      "name": "Web Management Service (WMSvc)",
+      "value": "Disabled or Not Installed"
+    },
+    {
+      "ref": "82.32",
+      "category": "System Services",
+      "name": "Windows Media Player Network Sharing Service (WMPNetworkSvc)",
+      "value": "Disabled or Not Installed"
+    },
+    {
+      "ref": "82.33",
+      "category": "System Services",
+      "name": "Windows Mobile Hotspot Service (icssvc)",
+      "value": "Disabled"
+    },
+    {
+      "ref": "82.36",
+      "category": "System Services",
+      "name": "World Wide Web Publishing Service (W3SVC)",
+      "value": "Disabled or Not Installed"
+    },
+    {
+      "ref": "82.37",
+      "category": "System Services",
+      "name": "Xbox Accessory Management Service (XboxGipSvc)",
+      "value": "Disabled"
+    },
+    {
+      "ref": "82.38",
+      "category": "System Services",
+      "name": "Xbox Live Auth Manager (XblAuthManager)",
+      "value": "Disabled"
+    },
+    {
+      "ref": "82.39",
+      "category": "System Services",
+      "name": "Xbox Live Game Save (XblGameSave)",
+      "value": "Disabled"
+    },
+    {
+      "ref": "82.40",
+      "category": "System Services",
+      "name": "Xbox Live Networking Service (XboxNetApiSvc)",
+      "value": "Disabled"
+    }
+  ]
+}
