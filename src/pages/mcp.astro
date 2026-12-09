@@ -1,0 +1,143 @@
+---
+import '@fontsource/ibm-plex-sans/400.css';
+import '@fontsource/ibm-plex-sans/500.css';
+import '@fontsource/ibm-plex-sans/700.css';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const address = 'https://mcp.endpointbaseline.com/mcp';
+const tools = [
+  ['list_baselines', 'Which baselines are there, and for which products?'],
+  ['list_sections', 'What sections does the DoD STIG baseline for Windows 11 have?'],
+  ['find_setting', 'Which baselines set Allow Cortana Above Lock, and to what?'],
+  ['list_settings', 'List every setting in CIS Level 1 for Windows 11, or only the Printers section.'],
+  ['compare_baselines', 'What are the differences between CIS Level 1 and the DoD STIG for Windows 11?'],
+  ['unique_settings', 'Which Windows 11 settings does NCSC set that no other baseline does?'],
+];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Ask an AI assistant about Intune security baselines with the EndpointBaseline MCP server." />
+    <title>MCP server · EndpointBaseline</title>
+    <link rel="icon" type="image/svg+xml" href={`${base}/favicon.svg`} />
+  </head>
+  <body>
+    <header>
+      <a class="brand" href={`${base}/`}>
+        <svg width="36" height="36" viewBox="0 0 48 48" aria-hidden="true">
+          <rect class="tile" width="48" height="48" rx="9" />
+          <path class="bars" d="M11 19h26M11 29h26" />
+          <path class="slash" d="M31 9 17 39" />
+        </svg>
+        EndpointBaseline
+      </a>
+      <a class="back" href={`${base}/`}>← Back to the comparison</a>
+    </header>
+
+    <main>
+      <h1>Ask about baselines from your AI assistant</h1>
+      <p class="lead">
+        The MCP server lets an assistant that supports MCP look up the same baselines you see on this site: which
+        baselines set a setting, what a baseline contains, how two of them differ. It is free, read-only and needs no sign-in.
+      </p>
+
+      <h2>Connect</h2>
+      <p>The server's address is:</p>
+      <pre><code>{address}</code></pre>
+      <p>In Claude Code, add it with:</p>
+      <pre><code>claude mcp add --transport http endpointbaseline {address}</code></pre>
+      <p>
+        Any other client that supports remote MCP servers over HTTP can use the same address. Enter it where the client asks
+        for a server URL. There is nothing to sign in to.
+      </p>
+
+      <h2>What you can ask</h2>
+      <p>Ask in plain words. The assistant picks the right tool.</p>
+      <table>
+        <caption class="hidden-text">The tools, with an example question for each</caption>
+        <thead>
+          <tr><th scope="col">Tool</th><th scope="col">Example question</th></tr>
+        </thead>
+        <tbody>
+          {tools.map(([name, question]) => (
+            <tr><th scope="row"><code>{name}</code></th><td>{question}</td></tr>
+          ))}
+        </tbody>
+      </table>
+
+      <h2>Good to know</h2>
+      <ul>
+        <li>
+          Name a baseline by its id (the assistant gets ids from <code>list_baselines</code>) or by its label and product,
+          such as "CIS Level 1 Windows 11". If a name fits more than one baseline, you get an error that lists the ids to choose from.
+        </li>
+        <li>Long answers come in pages of 50 rows, up to 200. The assistant asks for the next page when it needs it.</li>
+        <li>Answers match the comparison on this site, because both use the same data and the same comparison code.</li>
+      </ul>
+
+      <h2>Limits</h2>
+      <ul>
+        <li>It is read-only and covers only the baselines published here. It can't import your own policy; use the site for that.</li>
+        <li>
+          It is a community project, provided as is, with no warranty. Check each publisher's guidance before you change any device.
+        </li>
+        <li>The source is on <a href="https://github.com/Pacers31Colts18/EndpointBaseline/tree/main/mcp">GitHub</a>.</li>
+      </ul>
+    </main>
+  </body>
+</html>
+
+<style is:global>
+  :root {
+    color-scheme: light dark;
+    --ink: light-dark(#14213d, #e6eaf5);
+    --paper: light-dark(#ffffff, #0f1626);
+    --mist: light-dark(#eef1f7, #18213a);
+    --line: light-dark(#d6dbe8, #2c3858);
+    --soft: light-dark(#59627a, #a9b4d0);
+    --blue: #3b6cf6;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; color: var(--ink); background: var(--paper);
+    font: 16px/1.55 'IBM Plex Sans', system-ui, sans-serif;
+  }
+  a { color: inherit; }
+  :focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+
+  header {
+    display: flex; gap: 16px; align-items: center; justify-content: space-between; flex-wrap: wrap;
+    padding: 14px 24px; background: var(--mist); border-bottom: 1px solid var(--line);
+  }
+  .brand { display: flex; gap: 10px; align-items: center; font-size: 18px; font-weight: 700; text-decoration: none; }
+  .brand .tile { fill: light-dark(#14213d, #ffffff); }
+  .brand path { stroke-width: 5; stroke-linecap: round; fill: none; }
+  .brand .bars { stroke: light-dark(#ffffff, #14213d); }
+  .brand .slash { stroke: var(--blue); }
+  .back { font-size: 14px; color: var(--soft); }
+
+  main { max-width: 46rem; margin: 0 auto; padding: 32px 24px 64px; }
+  h1 { margin: 0 0 12px; font-size: 28px; line-height: 1.2; }
+  h2 { margin: 36px 0 8px; font-size: 20px; }
+  .lead { font-size: 18px; color: var(--soft); }
+  pre {
+    margin: 8px 0 16px; padding: 12px 14px; white-space: pre-wrap; overflow-wrap: anywhere; background: var(--mist);
+    border: 1px solid var(--line); border-radius: 6px; font-size: 14px;
+  }
+  code { font-family: ui-monospace, 'Cascadia Code', Consolas, monospace; font-size: 0.92em; }
+  table { width: 100%; margin-top: 12px; border-collapse: collapse; }
+  th, td { padding: 9px 12px 9px 0; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
+  thead th { font-size: 14px; border-bottom: 2px solid var(--ink); }
+  tbody th { font-weight: 500; white-space: nowrap; }
+  li { margin: 6px 0; }
+  .hidden-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+  @media (max-width: 560px) {
+    main { padding: 24px 16px 48px; }
+    h1 { font-size: 24px; }
+    tbody th { white-space: normal; }
+  }
+</style>
