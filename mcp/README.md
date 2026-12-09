@@ -54,5 +54,5 @@ The first deploy creates the `mcp.endpointbaseline.com` DNS record and certifica
 
 ## Limits
 
-- On Cloudflare's free plan a request gets 10 ms of CPU, the script can be 3 MB compressed, and the account gets 100,000 requests a day. The bundle is about 340 KB compressed. Whether 10 ms is enough for a large comparison is checked by the live smoke test; if it is not, the Workers Paid plan lifts it.
+- On Cloudflare's free plan a request gets 10 ms of CPU, the script can be 3 MB compressed, and the account gets 100,000 requests a day. The bundle is about 390 KB compressed. Whether 10 ms is enough for a large comparison is checked by the live smoke test; if it is not, the Workers Paid plan lifts it.
 - Only the baselines the site publishes. Your own policy can't be imported here; use the site for that.
