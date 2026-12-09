@@ -2,7 +2,7 @@
 
 A static website that compares security baselines setting by setting, and compares your own Intune policy against them. Imported files are read in the browser and are not uploaded.
 
-The site's address will be endpointbaseline.com. It isn't live yet.
+The site is live at https://endpointbaseline.com.
 
 ## Run it
 
