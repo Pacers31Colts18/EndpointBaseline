@@ -1,18 +1,22 @@
 import type { BaselineFile } from '../lib/baseline.ts';
 import type { NameCatalog } from '../lib/catalog.ts';
 import { compareBaselines, type Status } from '../lib/compare.ts';
+import { toCsv } from '../lib/csv.ts';
 import { operatingSystems, type IndexEntry } from '../lib/index.ts';
 import { decode, readPolicies } from '../lib/policy.ts';
 import { toViewRows, type ViewRow } from '../lib/view.ts';
 
 const IMPORTED = 'imported';
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
-const os = $<HTMLSelectElement>('os');
-const product = $<HTMLSelectElement>('product');
+const products = $<HTMLDivElement>('products');
+const chosen = (name: string) => document.querySelector<HTMLInputElement>(`input[name="${name}"]:checked`)!.value;
 const baselines = $<HTMLDivElement>('baselines');
 const search = $<HTMLInputElement>('search');
+const exportButton = $<HTMLButtonElement>('export');
 
 let index: IndexEntry[] = [];
+/** What the table last drew, kept so Export CSV can write the same thing. */
+let current: { rows: ViewRow[]; sources: { label: string; version: string }[]; name: string } | null = null;
 let imported: BaselineFile | null = null;
 let latest = 0;
 /** Unticked baselines, remembered while you switch around. */
@@ -39,33 +43,45 @@ function element<K extends keyof HTMLElementTagNameMap>(tag: K, text = '', class
   return node;
 }
 
-const nameOf = (id: string) => {
-  const entry = index.find((e) => e.id === id);
-  return entry ? `${entry.label} ${entry.version}` : 'Your policy';
-};
+const describe = (id: string) => index.find((e) => e.id === id) ?? { label: 'Your policy', version: '' };
+
+/** A label wrapping a radio button or tick box, with optional small print. */
+function choice(type: 'radio' | 'checkbox', value: string, text: string, checked: boolean, detail = '') {
+  const input = element('input');
+  input.type = type;
+  input.value = value;
+  input.checked = checked;
+  const label = element('label');
+  label.append(input, text);
+  if (detail) label.append(element('small', detail));
+  return { label, input };
+}
 
 function fillProducts() {
-  const system = operatingSystems.find((s) => s.id === os.value)!;
-  product.replaceChildren(...system.products.map((p) => new Option(p, p)));
+  const system = operatingSystems.find((s) => s.id === chosen('os'))!;
+  products.replaceChildren(
+    ...system.products.map((name, i) => {
+      const { label, input } = choice('radio', name, name, i === 0);
+      input.name = 'product';
+      input.addEventListener('change', fillBaselines);
+      return label;
+    }),
+  );
   fillBaselines();
 }
 
 function fillBaselines() {
-  const ids = index.filter((e) => e.os === os.value && e.product === product.value).map((e) => e.id);
+  const ids = index.filter((e) => e.os === chosen('os') && e.product === chosen('product')).map((e) => e.id);
   if (imported) ids.push(IMPORTED);
   baselines.replaceChildren(
     ...ids.map((id) => {
-      const box = element('input');
-      box.type = 'checkbox';
-      box.value = id;
-      box.checked = !hidden.has(id);
-      box.addEventListener('change', () => {
-        if (box.checked) hidden.delete(id);
+      const { label: text, version } = describe(id);
+      const { label, input } = choice('checkbox', id, text, !hidden.has(id), version);
+      input.addEventListener('change', () => {
+        if (input.checked) hidden.delete(id);
         else hidden.add(id);
         void show();
       });
-      const label = element('label');
-      label.append(box, ` ${nameOf(id)}`);
       return label;
     }),
   );
@@ -80,23 +96,26 @@ async function show() {
   const ids = boxes.filter((box) => box.checked).map((box) => box.value);
   if (ids.length === 0) {
     results.hidden = true;
+    exportButton.disabled = true;
+    $('shown').textContent = '';
     message.textContent = boxes.length ? 'Tick at least one baseline.' : 'No baselines for this yet.';
     return;
   }
   message.textContent = 'Loading...';
   try {
     const [catalog, ...files] = await Promise.all([
-      load<NameCatalog>(`catalog-${os.value}.json`),
+      load<NameCatalog>(`catalog-${chosen('os')}.json`),
       ...ids.map((id) => (id === IMPORTED ? Promise.resolve(imported!) : load<BaselineFile>(`baselines/${id}.json`))),
     ]);
     // A slower, older request must not overwrite a newer choice.
     if (request !== latest) return;
-    render(toViewRows(compareBaselines(files as BaselineFile[]), catalog as NameCatalog), ids.map(nameOf));
+    render(toViewRows(compareBaselines(files as BaselineFile[]), catalog as NameCatalog), ids.map(describe));
     message.textContent = '';
     results.hidden = false;
   } catch (error) {
     if (request !== latest) return;
     results.hidden = true;
+    exportButton.disabled = true;
     message.textContent = (error as Error).message;
   }
 }
@@ -118,12 +137,16 @@ function valueCell(value: string | null, status: Status) {
   return cell;
 }
 
-function render(rows: ViewRow[], names: string[]) {
-  const columns = ['Setting', ...names];
+/** The words the search box looks in, for both the table and the CSV. */
+const searchText = (row: ViewRow) => `${row.name} ${row.parent ?? ''} ${row.category} ${row.id}`.toLowerCase();
+
+function render(rows: ViewRow[], sources: { label: string; version: string }[]) {
+  const columns = [{ label: 'Setting', version: '' }, ...sources];
   $('headings').replaceChildren(
-    ...columns.map((text) => {
-      const th = element('th', text);
+    ...columns.map(({ label, version }) => {
+      const th = element('th', label);
       th.scope = 'col';
+      if (version) th.append(element('small', version));
       return th;
     }),
   );
@@ -131,6 +154,8 @@ function render(rows: ViewRow[], names: string[]) {
   const table = document.querySelector('table')!;
   for (const body of table.querySelectorAll('tbody')) body.remove();
   const sorted = [...rows].sort((a, b) => a.category.localeCompare(b.category) || a.id.localeCompare(b.id));
+  current = { rows: sorted, sources, name: chosen('product') };
+  exportButton.disabled = false;
   let body: HTMLTableSectionElement | null = null;
   let category = '';
   for (const row of sorted) {
@@ -146,7 +171,7 @@ function render(rows: ViewRow[], names: string[]) {
       headingRow.append(heading);
     }
     const tr = body.insertRow();
-    tr.dataset.text = `${row.name} ${row.parent ?? ''} ${category} ${row.id}`.toLowerCase();
+    tr.dataset.text = searchText(row);
     const setting = element('th');
     setting.scope = 'row';
     if (row.parent) setting.append(element('span', row.parent, 'parent'));
@@ -175,8 +200,11 @@ function apply() {
 }
 
 $<HTMLInputElement>('import').addEventListener('change', async (event) => {
-  const picked = [...((event.target as HTMLInputElement).files ?? [])];
+  const input = event.target as HTMLInputElement;
+  const picked = [...(input.files ?? [])];
   if (picked.length === 0) return;
+  // Cleared so that choosing the same file again still counts as a change.
+  input.value = '';
   try {
     const files = await Promise.all(picked.map(async (f) => ({ name: f.name, text: decode(await f.arrayBuffer()) })));
     imported = {
@@ -192,12 +220,37 @@ $<HTMLInputElement>('import').addEventListener('change', async (event) => {
     // fillBaselines starts a new comparison, so cancel it to keep this error on screen.
     latest++;
     $('results').hidden = true;
+    exportButton.disabled = true;
     $('message').textContent = (error as Error).message;
+    window.scrollTo(0, 0);
   }
 });
 
-os.addEventListener('change', fillProducts);
-product.addEventListener('change', fillBaselines);
+const resultNames = { same: 'Match', conflict: 'Conflict' } as Partial<Record<Status, string>>;
+
+/** Downloads the rows the search leaves showing, in the same columns as the table. */
+exportButton.addEventListener('click', () => {
+  if (!current) return;
+  const text = search.value.trim().toLowerCase();
+  const heading = ['Category', 'Setting', 'Parent setting', 'Setting ID'];
+  const rows = [
+    [...heading, ...current.sources.map((s) => (s.version ? `${s.label} ${s.version}` : s.label)), 'Result'],
+    ...current.rows
+      .filter((row) => searchText(row).includes(text))
+      .map((row) => [
+        row.category, row.name, row.parent ?? '', row.id,
+        ...row.values.map((value) => value ?? 'Not set'),
+        resultNames[row.status] ?? '',
+      ]),
+  ];
+  const link = document.createElement('a');
+  link.href = URL.createObjectURL(new Blob([toCsv(rows)], { type: 'text/csv;charset=utf-8' }));
+  link.download = `endpointbaseline-${current.name.toLowerCase().replace(/[^a-z0-9]+/g, '-')}-${new Date().toLocaleDateString('en-CA')}.csv`;
+  link.click();
+  URL.revokeObjectURL(link.href);
+});
+
+for (const radio of document.querySelectorAll('input[name="os"]')) radio.addEventListener('change', fillProducts);
 search.addEventListener('input', apply);
 
 load<IndexEntry[]>('index.json')

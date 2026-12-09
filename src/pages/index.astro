@@ -1,5 +1,10 @@
 ---
+import '@fontsource/ibm-plex-sans/400.css';
+import '@fontsource/ibm-plex-sans/500.css';
+import '@fontsource/ibm-plex-sans/700.css';
 import { operatingSystems } from '../lib/index.ts';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 ---
 
 <!doctype html>
@@ -7,42 +12,88 @@ import { operatingSystems } from '../lib/index.ts';
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>BaselineCompare</title>
+    <meta name="description" content="Compare Intune security baselines setting by setting." />
+    <title>EndpointBaseline</title>
+    <link rel="icon" type="image/svg+xml" href={`${base}/favicon.svg`} />
   </head>
   <body>
-    <main>
-      <h1>BaselineCompare</h1>
-      <p>Compare security baselines, setting by setting.</p>
+    <aside>
+      <h1>
+        <svg width="40" height="40" viewBox="0 0 48 48" aria-hidden="true">
+          <rect class="tile" width="48" height="48" rx="9" />
+          <path class="bars" d="M11 19h26M11 29h26" />
+          <path class="slash" d="M31 9 17 39" />
+        </svg>
+        EndpointBaseline
+      </h1>
 
-      <div class="pickers">
-        <label>Operating system
-          <select id="os">{operatingSystems.map((os) => <option value={os.id}>{os.name}</option>)}</select>
-        </label>
-        <label>Product <select id="product"></select></label>
-      </div>
+      <fieldset>
+        <legend>Operating system</legend>
+        <div class="segments">
+          {operatingSystems.map((os, i) => (
+            <label><input type="radio" name="os" value={os.id} checked={i === 0} />{os.name}</label>
+          ))}
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>Product</legend>
+        <div id="products"></div>
+      </fieldset>
       <fieldset>
         <legend>Baselines</legend>
-        <div id="baselines" class="baselines"></div>
+        <div id="baselines"></div>
       </fieldset>
-      <label class="import">Import your own policy JSON (settings catalog export; you can pick several)
-        <input type="file" id="import" accept=".json,application/json" multiple />
-      </label>
-      <p class="note">Imported files are read in your browser and are not uploaded.</p>
-      <p id="message" role="status"></p>
+      <fieldset>
+        <legend>Your policy</legend>
+        <label class="import">
+          Import JSON
+          <input type="file" id="import" class="hidden-text" accept=".json,application/json" multiple />
+        </label>
+        <p class="note">Settings catalog exports. Read in your browser; nothing is uploaded.</p>
+      </fieldset>
+      <p class="note"><a href="#about">Sources and disclaimer</a></p>
+    </aside>
 
-      <section id="results" hidden>
+    <main>
+      <div class="top">
+        <input type="search" id="search" placeholder="Search settings" aria-label="Search settings" autocomplete="off" />
+        <span id="shown" role="status"></span>
+        <button type="button" id="export" disabled>Export CSV</button>
         <ul class="legend">
           <li class="match">✓ Match</li>
           <li class="differs">≠ Conflict</li>
           <li class="unset">Not set</li>
         </ul>
-        <label>Search settings <input type="search" id="search" autocomplete="off" /></label>
-        <p id="shown" role="status"></p>
+      </div>
+      <p id="message" role="status"></p>
+
+      <section id="results" hidden>
         <table>
-            <caption class="hidden-text">Settings by category, with what each baseline requires</caption>
-            <thead><tr id="headings"></tr></thead>
-          </table>
+          <caption class="hidden-text">Settings by category, with what each baseline requires</caption>
+          <thead><tr id="headings"></tr></thead>
+        </table>
       </section>
+
+      <footer id="about">
+        <div>
+          <h2>Where the data comes from</h2>
+          <ul>
+            <li>CIS: policy files published by <a href="https://www.cisecurity.org/cis-benchmarks">CIS</a></li>
+            <li>DoD: Intune package from <a href="https://www.cyber.mil/stigs/gpo/">DoD Cyber Exchange</a></li>
+            <li>NCSC: <a href="https://github.com/ukncsc/Device-Security-Guidance-Configuration-Packs">configuration packs on GitHub</a></li>
+            <li>Microsoft: <a href="https://learn.microsoft.com/en-us/intune/device-security/security-baselines/overview">Intune security baseline</a>, exported from Intune</li>
+            <li>ASD: policies in Intune following the <a href="https://blueprint.asd.gov.au/">Blueprint for Secure Cloud</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>As is, no warranty</h2>
+          <p>
+            EndpointBaseline is a community project. It is not affiliated with or endorsed by Microsoft, CIS, DISA,
+            NCSC or ASD. All information is provided as is, with no warranty. Check the publisher's guidance before you
+            change any device.
+          </p>
+        </div>
+      </footer>
     </main>
   </body>
 </html>
@@ -52,31 +103,106 @@ import { operatingSystems } from '../lib/index.ts';
 </script>
 
 <style is:global>
-  :root { color-scheme: light dark; }
-  body { font-family: system-ui, sans-serif; margin: 0 auto; padding: 1rem; line-height: 1.4; }
-  .pickers { display: flex; flex-wrap: wrap; gap: 1rem; margin-bottom: 1rem; }
-  .pickers label, .import { display: grid; gap: 0.25rem; }
-  .note { font-size: 0.85rem; opacity: 0.75; }
-  select, input { font: inherit; }
-  select { padding: 0.3rem; }
-  input[type='search'] { margin-left: 0.5rem; padding: 0.3rem; width: min(24rem, 100%); }
-  fieldset { border: 1px solid #8885; border-radius: 0.4rem; margin: 0 0 1rem; }
-  .baselines { display: flex; flex-wrap: wrap; gap: 0.4rem 1.25rem; }
+  :root {
+    color-scheme: light dark;
+    --ink: light-dark(#14213d, #e6eaf5);
+    --paper: light-dark(#ffffff, #0f1626);
+    --mist: light-dark(#eef1f7, #18213a);
+    --line: light-dark(#d6dbe8, #2c3858);
+    --soft: light-dark(#59627a, #a9b4d0);
+    --blue: #3b6cf6;
+    --rail: 250px;
+    --bar: 4rem;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-padding-top: var(--bar); }
+  body {
+    margin: 0; min-height: 100vh; display: grid; grid-template-columns: var(--rail) 1fr;
+    font: 15px/1.45 'IBM Plex Sans', system-ui, sans-serif; color: var(--ink); background: var(--paper);
+  }
+  a { color: inherit; }
+  input { font: inherit; accent-color: var(--blue); }
+  :focus-visible, .import:focus-within, .segments label:focus-within { outline: 2px solid var(--blue); outline-offset: 2px; }
+
+  aside {
+    position: sticky; top: 0; left: 0; height: 100vh; overflow-y: auto; z-index: 5;
+    padding: 20px 18px; background: var(--mist); border-right: 1px solid var(--line);
+  }
+  h1 { display: flex; gap: 10px; align-items: center; margin: 0 0 20px; font-size: 18px; }
+  h1 .tile { fill: light-dark(#14213d, #ffffff); }
+  h1 path { stroke-width: 5; stroke-linecap: round; fill: none; }
+  h1 .bars { stroke: light-dark(#ffffff, #14213d); }
+  h1 .slash { stroke: var(--blue); }
+  fieldset { border: 0; margin: 0 0 18px; padding: 0; }
+  legend { padding: 0; margin-bottom: 6px; font-size: 13px; font-weight: 500; color: var(--soft); }
+  aside label { display: flex; gap: 9px; align-items: center; margin: 5px 0; cursor: pointer; }
+  aside label small { margin-left: auto; font-size: 12px; color: var(--soft); }
+  .segments { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+  aside .segments label { justify-content: center; margin: 0; padding: 6px; border: 1px solid var(--line); border-radius: 4px; }
+  .segments input { position: absolute; opacity: 0; pointer-events: none; }
+  aside .segments label:has(:checked) { background: var(--ink); border-color: var(--ink); color: var(--paper); font-weight: 500; }
+  aside .import { justify-content: center; padding: 8px; border: 1px dashed var(--soft); border-radius: 4px; }
+  .note { margin: 6px 0; font-size: 12px; color: var(--soft); }
+
+  main { display: flex; flex-direction: column; min-width: 0; }
+  .top {
+    position: sticky; top: 0; z-index: 4; height: var(--bar);
+    display: flex; gap: 14px; align-items: center; padding: 0 22px; background: var(--mist);
+  }
+  #search {
+    width: min(26rem, 100%); padding: 8px 12px; color: var(--ink); background: var(--paper);
+    border: 1px solid var(--soft); border-radius: 4px;
+  }
+  #shown { font-size: 13px; color: var(--soft); white-space: nowrap; }
+  #export {
+    padding: 7px 12px; font: inherit; font-size: 13px; color: var(--ink); background: var(--paper);
+    border: 1px solid var(--soft); border-radius: 4px; cursor: pointer; white-space: nowrap;
+  }
+  #export:disabled { opacity: 0.5; cursor: default; }
+  .legend { display: flex; gap: 8px; margin: 0 0 0 auto; padding: 0; list-style: none; font-size: 13px; white-space: nowrap; }
+  .legend li { padding: 3px 9px; border-radius: 4px; }
+  #message { margin: 0; padding: 12px 22px; }
+  #message:empty { display: none; }
+  #results { flex: 1; }
+
   table { width: 100%; border-collapse: separate; border-spacing: 0; }
-  thead th { position: sticky; top: 0; background: Canvas; z-index: 2; }
-  th:first-child { position: sticky; left: 0; background: Canvas; width: 20rem; min-width: 14rem; max-width: 24rem; z-index: 1; }
+  th, td { text-align: left; vertical-align: top; padding: 9px 10px; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; }
+  td { min-width: 9rem; position: relative; }
+  thead th { position: sticky; top: var(--bar); z-index: 2; background: var(--paper); border-bottom: 2px solid var(--ink); font-size: 14px; }
+  thead small { display: block; font-weight: 400; color: var(--soft); }
+  th:first-child { position: sticky; left: var(--rail); z-index: 1; min-width: 15rem; width: 24%; background: var(--paper); }
   thead th:first-child { z-index: 3; }
-  td { min-width: 10rem; position: relative; }
-  th, td { text-align: left; vertical-align: top; padding: 0.5rem; border-bottom: 1px solid #8885; overflow-wrap: anywhere; }
-  tbody th { font-weight: 500; }
-  tbody .category th { max-width: none; }
-  .category th { background: color-mix(in srgb, CanvasText 10%, Canvas); font-weight: 700; text-align: left; }
-  .category span { position: sticky; left: 0.5rem; }
-  .parent { display: block; font-size: 0.8rem; opacity: 0.75; }
-  .legend { display: flex; gap: 0.5rem; list-style: none; padding: 0; }
-  .legend li { padding: 0.2rem 0.6rem; border-radius: 0.3rem; }
-  .match { background: light-dark(#cdeccd, #1d4a24); }
-  .differs { background: light-dark(#ffeb99, #574800); }
-  .unset { background: light-dark(#f8d0d0, #52191c); }
+  tbody th { font-weight: 400; }
+  .category th { background: var(--mist); font-weight: 500; }
+  .category span { position: sticky; left: calc(var(--rail) + 10px); }
+  .parent { display: block; font-size: 12px; color: var(--soft); }
+  .match { background: light-dark(#d3efd5, #1d4a2c); }
+  .differs { background: light-dark(#ffe9a3, #564500); }
+  .unset { background: light-dark(#f9d9d9, #4c1d24); }
   .hidden-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+  footer {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 24px; padding: 16px 22px 24px;
+    border-top: 1px solid var(--line); font-size: 13px;
+  }
+  footer h2 { margin: 0 0 4px; font-size: 14px; }
+  footer ul { margin: 0; padding: 0; list-style: none; }
+  footer p { margin: 0; max-width: 60ch; }
+
+  /* On wider windows, share the width equally so seven baselines fit without sideways scrolling. */
+  @media (min-width: 1366px) {
+    table { table-layout: fixed; }
+    th, td { padding-left: 8px; padding-right: 8px; }
+    td { min-width: 0; }
+    th:first-child { width: 20%; min-width: 0; }
+  }
+
+  @media (max-width: 800px) {
+    :root { --rail: 0px; --bar: 0px; }
+    body { grid-template-columns: 1fr; }
+    aside { position: static; height: auto; border-right: 0; }
+    .top { position: static; height: auto; flex-wrap: wrap; padding: 12px; }
+    th:first-child { min-width: 11rem; }
+    footer { grid-template-columns: 1fr; }
+  }
 </style>
