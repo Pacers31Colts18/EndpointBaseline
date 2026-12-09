@@ -1,0 +1,28 @@
+name: Test the MCP server
+
+on:
+  pull_request:
+    paths:
+      - 'mcp/**'
+      - 'src/lib/**'
+      - 'public/data/**'
+      - '.github/workflows/mcp-test.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm ci
+      - run: npm ci
+        working-directory: mcp
+      - run: npm run build:dataset
+        working-directory: mcp
+      - run: npm test
+        working-directory: mcp

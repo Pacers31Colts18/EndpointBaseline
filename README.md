@@ -43,3 +43,7 @@ Source and generated data (`data/`, `public/data/`) is not in git. `npm run buil
 
 - Policy JSON holds exact values, so a recommendation such as "14 or more" compares as exactly 14.
 - Only settings catalog policies are read. Older endpoint security, administrative template, OMA-URI and script profiles are skipped.
+
+## MCP server
+
+A read-only MCP server answers questions about the baselines (which baselines set a setting, what a baseline contains, how two differ). See [mcp/README.md](mcp/README.md).

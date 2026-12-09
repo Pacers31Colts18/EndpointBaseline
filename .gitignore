@@ -7,3 +7,10 @@ dist/
 # Raw exports and downloaded policy files stay local. Only the converted setting IDs and values
 # in public/data are published.
 /data/
+
+# MCP server
+mcp/src/dataset.generated.json
+.wrangler/
+
+# Local plan-execution scratch
+.superpowers/
