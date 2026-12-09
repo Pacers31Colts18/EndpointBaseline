@@ -6,8 +6,7 @@ import { gzipSync } from 'node:zlib';
 import type { BaselineFile } from '../../src/lib/baseline.ts';
 import type { NameCatalog, NamedSetting } from '../../src/lib/catalog.ts';
 import type { IndexEntry } from '../../src/lib/index.ts';
-
-type Entry = IndexEntry & { file: BaselineFile };
+import type { BaselineEntry } from '../src/dataset.ts';
 
 const read = <T>(path: string) => JSON.parse(readFileSync(path, 'utf8')) as T;
 
@@ -23,7 +22,7 @@ function referencedIds(files: BaselineFile[]): Set<string> {
   return ids;
 }
 
-export function buildDataset(publicData: string): { baselines: Entry[]; catalog: NameCatalog } {
+export function buildDataset(publicData: string): { baselines: BaselineEntry[]; catalog: NameCatalog } {
   const index = read<IndexEntry[]>(join(publicData, 'index.json'));
   const baselines = index.map((entry) => ({ ...entry, file: read<BaselineFile>(join(publicData, 'baselines', `${entry.id}.json`)) }));
   const wanted = referencedIds(baselines.map((b) => b.file));
