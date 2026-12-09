@@ -5,9 +5,10 @@ import type { BaselineFile } from '../src/lib/baseline.ts';
 import type { Catalog } from '../src/lib/catalog.ts';
 import type { IndexEntry } from '../src/lib/index.ts';
 import { decode, latestModified, readManual, readPolicies } from '../src/lib/policy.ts';
+import { complianceSection, isCompliancePolicy } from '../src/lib/view.ts';
 
 /** The policy name patterns are only used by the export; the build needs the rest. */
-type Source = IndexEntry & { policies: string[]; source?: string };
+type Source = IndexEntry & { policies: string[]; compliancePolicies?: string[]; source?: string };
 
 const tenant = 'data/tenant';
 const manual = 'tools/manual';
@@ -31,7 +32,7 @@ function manualFor(id: string) {
 }
 
 const index: IndexEntry[] = [];
-for (const { policies: _patterns, source: _source, ...entry } of sources) {
+for (const { policies: _patterns, compliancePolicies: _compliance, source: _source, ...entry } of sources) {
   const path = join(tenant, `${entry.id}.json`);
   if (!existsSync(path)) {
     console.warn(`${entry.id}: no file in ${tenant}, left out. Run tools/Export-TenantBaseline.ps1.`);
@@ -44,6 +45,13 @@ for (const { policies: _patterns, source: _source, ...entry } of sources) {
   } catch (error) {
     console.warn(`${entry.id}: skipped. ${(error as Error).message}`);
     continue;
+  }
+
+  // A compliance property Microsoft's documentation does not place shows under plain "Device Compliance".
+  for (const { target } of result.recommendations) {
+    if (target.type === 'deviceConfiguration' && isCompliancePolicy(target.odataType) && !complianceSection(target.odataType, target.property)) {
+      console.warn(`  ${entry.id}: no documented section for ${target.odataType} ${target.property}`);
+    }
   }
 
   const baseline: BaselineFile = {

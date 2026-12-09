@@ -34,6 +34,8 @@ npm run data
 
 A baseline can be built from device configuration profiles (Device Restrictions, Device Features) instead of settings catalog policies by setting `"source": "deviceConfigurations"` in `tools/baselines.json`. Each profile property becomes one row, named from the property. Properties that hold nested objects are skipped, and `npm run data` says how many.
 
+A baseline can also list `"compliancePolicies"`: name patterns for device compliance policies, such as the CIS device health checks. Only properties with a real value are kept (true, non-zero numbers, text other than `notConfigured`), because a compliance policy returns every unconfigured property as false, null or zero. Check the exported file for placeholder values this misses.
+
 Recommendations Intune cannot set, such as Services, go in `tools/manual/<baseline id>.json`. They are committed to git and show as ordinary rows:
 
 ```json
