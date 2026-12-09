@@ -4,5 +4,6 @@ dist/
 .env
 .env.*
 
-# Converted baseline data stays local until reuse terms are checked.
-data/
+# Raw exports and downloaded policy files stay local. Only the converted setting IDs and values
+# in public/data are published.
+/data/
