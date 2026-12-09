@@ -35,3 +35,21 @@ test('falls back to IDs for settings the catalog does not have', () => {
   assert.equal(row?.category, 'Uncategorized');
   assert.equal(row?.values[1], '14 or more');
 });
+
+test('device configuration properties are shown as words; manual rows use their category and reference', () => {
+  const rows = toViewRows(
+    [
+      { target: { type: 'deviceConfiguration', odataType: 'x', property: 'passcodeMinimumLength' }, childId: null, status: 'single', rules: [{ op: 'equals', value: '6' }] },
+      { target: { type: 'deviceConfiguration', odataType: 'x', property: 'blockMDMEnrollment' }, childId: null, status: 'single', rules: [{ op: 'equals', value: 'true' }] },
+      { target: { type: 'manual', category: 'System Services', name: 'BTAGService', ref: '5.1' }, childId: null, status: 'single', rules: [{ op: 'equals', value: 'Disabled' }] },
+      { target: { type: 'manual', category: 'System Services', name: 'Other', ref: null }, childId: null, status: 'single', rules: [{ op: 'equals', value: 'Manual' }] },
+    ],
+    catalog,
+  );
+  assert.deepEqual(rows.map((r) => [r.name, r.category, r.id]), [
+    ['Passcode minimum length', 'Device configuration profile', 'passcodeMinimumLength'],
+    ['Block MDM enrollment', 'Device configuration profile', 'blockMDMEnrollment'],
+    ['BTAGService', 'System Services', '5.1'],
+    ['Other', 'System Services', 'Other'],
+  ]);
+});

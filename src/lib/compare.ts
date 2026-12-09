@@ -152,7 +152,10 @@ interface Leaf {
 function leaves(file: BaselineFile): Map<string, Leaf> {
   const result = new Map<string, Leaf>();
   const add = (target: Target, childId: string | null, rule: AnyRule, mixed = false) => {
-    const setting = target.type === 'settingsCatalog' ? target.id : `${target.odataType}/${target.property}`;
+    const setting =
+      target.type === 'settingsCatalog' ? target.id
+      : target.type === 'manual' ? `${target.category}/${target.name}`
+      : `${target.odataType}/${target.property}`;
     const key = `${target.type}|${setting}|${childId ?? ''}`.toLowerCase();
     if (result.has(key)) throw new Error(`${file.baseline.id} lists '${childId ?? setting}' twice.`);
     result.set(key, { target, childId, rule, mixed });

@@ -19,11 +19,11 @@ Other MCP clients that support remote (Streamable HTTP) servers take the same UR
 | `list_baselines` | Which baselines are there, and for which products? |
 | `list_sections` | What sections does the DoD STIG baseline for Windows 11 have? |
 | `find_setting` | Which baselines set Allow Cortana Above Lock, and to what? |
-| `list_settings` | List every setting in CIS Level 1 for Windows 11, or only the Printers section. |
-| `compare_baselines` | What are the differences between CIS Level 1 and the DoD STIG? |
+| `list_settings` | List every setting in the CIS Microsoft Intune for Windows 11 Benchmark, or only the Printers section. |
+| `compare_baselines` | What are the differences between the CIS Windows 11 benchmark and the DoD STIG? |
 | `unique_settings` | Which settings does NCSC set that no other Windows 11 baseline does? |
 
-A baseline can be named by its id (from `list_baselines`) or by its label plus product, such as "CIS Level 1 Windows 11". A label that matches more than one baseline returns an error that lists the candidate ids.
+A baseline can be named by its id (from `list_baselines`) or by its label plus product, such as "CIS Level 1 macOS". A label that matches more than one baseline returns an error that lists the candidate ids.
 
 Long results are paged. Each page holds 50 rows by default, up to 200 with `limit`. Pass the `nextCursor` from one page as `cursor` to get the next.
 

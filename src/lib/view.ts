@@ -39,6 +39,13 @@ export function describeRule(rule: Rule | EntriesRule, setting: NamedSetting | u
   }
 }
 
+/** "passcodeMinimumLength" becomes "Passcode minimum length". Runs of capitals such as MDM stay together. */
+export function humanize(property: string): string {
+  const words = property.replace(/([a-z0-9])([A-Z])/g, '$1 $2').replace(/([A-Z]+)([A-Z][a-z])/g, '$1 $2').split(' ');
+  const text = words.map((w, i) => (i === 0 || w === w.toUpperCase() ? w : w.toLowerCase())).join(' ');
+  return text.charAt(0).toUpperCase() + text.slice(1);
+}
+
 export function toViewRows(rows: ComparisonRow[], catalog: NameCatalog): ViewRow[] {
   const settings = new Map(catalog.settings.map((s) => [s.id.toLowerCase(), s]));
   const categories = new Map(catalog.categories.map((c) => [c.id, c]));
@@ -55,6 +62,16 @@ export function toViewRows(rows: ComparisonRow[], catalog: NameCatalog): ViewRow
   };
 
   return rows.map(({ target, childId, status, rules }) => {
+    if (target.type === 'manual') {
+      return {
+        status,
+        id: target.ref ?? target.name,
+        name: target.name,
+        parent: null,
+        category: target.category,
+        values: rules.map((rule) => rule && describeRule(rule, undefined)),
+      };
+    }
     const parentId = target.type === 'settingsCatalog' ? target.id : target.property;
     const id = childId ?? parentId;
     const parent = settings.get(parentId.toLowerCase());
@@ -62,7 +79,7 @@ export function toViewRows(rows: ComparisonRow[], catalog: NameCatalog): ViewRow
     return {
       status,
       id,
-      name: setting?.name || id,
+      name: setting?.name || (target.type === 'deviceConfiguration' ? humanize(id) : id),
       parent: childId ? parent?.name || parentId : null,
       category:
         target.type === 'deviceConfiguration' ? 'Device configuration profile' : categoryPath(parent?.categoryId),

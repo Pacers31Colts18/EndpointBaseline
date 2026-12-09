@@ -1,0 +1,37 @@
+---
+// Shared by the landing page and the compare page.
+---
+
+<footer id="about">
+  <div>
+    <h2>Where the data comes from</h2>
+    <ul>
+      <li>CIS: policy files published by <a href="https://www.cisecurity.org/cis-benchmarks">CIS</a></li>
+      <li>DoD: Intune package from <a href="https://www.cyber.mil/stigs/gpo/">DoD Cyber Exchange</a></li>
+      <li>NCSC: <a href="https://github.com/ukncsc/Device-Security-Guidance-Configuration-Packs">configuration packs on GitHub</a></li>
+      <li>Microsoft: <a href="https://learn.microsoft.com/en-us/intune/device-security/security-baselines/overview">Intune security baseline</a>, exported from Intune</li>
+      <li>ASD: policies in Intune following the <a href="https://blueprint.asd.gov.au/">Blueprint for Secure Cloud</a></li>
+    </ul>
+  </div>
+  <div>
+    <h2>As is, no warranty</h2>
+    <p>
+      EndpointBaseline is a community project. It is not affiliated with or endorsed by Microsoft, CIS, DISA,
+      NCSC or ASD. All information is provided as is, with no warranty. Check the publisher's guidance before you
+      change any device.
+    </p>
+  </div>
+</footer>
+
+<style>
+  footer {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 24px; padding: 16px 22px 24px;
+    border-top: 1px solid var(--line); font-size: 13px;
+  }
+  h2 { margin: 0 0 4px; font-size: 14px; }
+  ul { margin: 0; padding: 0; list-style: none; }
+  p { margin: 0; max-width: 60ch; }
+  @media (max-width: 800px) {
+    footer { grid-template-columns: 1fr; }
+  }
+</style>
