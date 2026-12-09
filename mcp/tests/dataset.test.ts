@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { groupRows, paginate, resolveBaseline } from '../src/dataset.ts';
+import { groupRows, paginate, pairRows, resolveBaseline, type Dataset } from '../src/dataset.ts';
+import type { ViewRow } from '../../src/lib/view.ts';
 import { fixture } from './fixture.ts';
 
 const numbers = Array.from({ length: 120 }, (_, i) => i);
@@ -55,4 +56,18 @@ test('groupRows compares the baselines of one product in order', () => {
 
 test('groupRows returns the same object when asked twice', () => {
   assert.equal(groupRows(fixture, 'windows', 'Windows 11'), groupRows(fixture, 'windows', 'Windows 11'));
+});
+
+test('groupRows uses rows that were worked out ahead of time when the dataset has them', () => {
+  const sentinel = { status: 'same', name: 'Ready made', parent: null, id: 'x', category: 'C', values: ['v', 'v'] } as ViewRow;
+  const ahead: Dataset = { ...fixture, groups: [{ os: 'windows', product: 'Windows 11', rows: [sentinel] }] };
+  const group = groupRows(ahead, 'windows', 'Windows 11');
+  assert.equal(group.rows[0], sentinel);
+  assert.deepEqual(group.entries.map((e) => e.id), ['fx-1', 'fx-2']);
+});
+
+test('pairRows returns the same rows when asked for the same two baselines twice', () => {
+  const [a, b] = [fixture.baselines[0]!, fixture.baselines[1]!];
+  assert.equal(pairRows(fixture, a, b), pairRows(fixture, a, b));
+  assert.equal(pairRows(fixture, a, b).length, 4);
 });

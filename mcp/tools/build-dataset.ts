@@ -6,7 +6,7 @@ import { gzipSync } from 'node:zlib';
 import type { BaselineFile } from '../../src/lib/baseline.ts';
 import type { NameCatalog, NamedSetting } from '../../src/lib/catalog.ts';
 import type { IndexEntry } from '../../src/lib/index.ts';
-import type { BaselineEntry } from '../src/dataset.ts';
+import { groupRows, type BaselineEntry, type Dataset } from '../src/dataset.ts';
 
 const read = <T>(path: string) => JSON.parse(readFileSync(path, 'utf8')) as T;
 
@@ -22,7 +22,7 @@ function referencedIds(files: BaselineFile[]): Set<string> {
   return ids;
 }
 
-export function buildDataset(publicData: string): { baselines: BaselineEntry[]; catalog: NameCatalog } {
+export function buildDataset(publicData: string): Required<Dataset> {
   const index = read<IndexEntry[]>(join(publicData, 'index.json'));
   const baselines = index.map((entry) => ({ ...entry, file: read<BaselineFile>(join(publicData, 'baselines', `${entry.id}.json`)) }));
   const wanted = referencedIds(baselines.map((b) => b.file));
@@ -43,10 +43,15 @@ export function buildDataset(publicData: string): { baselines: BaselineEntry[]; 
   for (const { categoryId } of settings.values()) {
     for (let id = categoryId; id && !kept.has(id); id = categories.get(id)?.parentId ?? null) kept.add(id);
   }
-  return {
-    baselines,
-    catalog: { categories: [...categories.values()].filter((c) => kept.has(c.id)), settings: [...settings.values()] },
+  const catalog: NameCatalog = {
+    categories: [...categories.values()].filter((c) => kept.has(c.id)),
+    settings: [...settings.values()],
   };
+  const groups = [...new Set(baselines.map((b) => `${b.os}|${b.product}`))].map((key) => {
+    const [os, product] = key.split('|') as [string, string];
+    return { os, product, rows: groupRows({ baselines, catalog }, os, product).rows };
+  });
+  return { baselines, catalog, groups };
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

@@ -69,3 +69,9 @@ test('keeps the full category chain of every kept setting and drops the rest', (
   const { catalog } = buildDataset(makeFolder());
   assert.deepEqual(catalog.categories.map((c) => c.id).sort(), ['c1', 'c2']);
 });
+
+test("works out each product's comparison ahead of time", () => {
+  const { groups } = buildDataset(makeFolder());
+  assert.deepEqual(groups.map((g) => `${g.os}|${g.product}`).sort(), ['macos|macOS', 'windows|Windows 11']);
+  assert.equal(groups.find((g) => g.os === 'windows')!.rows.length, 2);
+});

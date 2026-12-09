@@ -1,6 +1,6 @@
-import { compareBaselines } from '../../src/lib/compare.ts';
-import { toViewRows, type ViewRow } from '../../src/lib/view.ts';
-import { groupRows, paginate, resolveBaseline, type BaselineEntry, type Dataset, type Page, type PageOpts } from './dataset.ts';
+import type { Status } from '../../src/lib/compare.ts';
+import type { ViewRow } from '../../src/lib/view.ts';
+import { groupRows, paginate, pairRows, resolveBaseline, type BaselineEntry, type Dataset, type Page, type PageOpts } from './dataset.ts';
 
 export interface SettingRef {
   id: string;
@@ -94,8 +94,10 @@ export function compareTwo(
   { show = 'differences', ...opts }: PageOpts & { show?: 'differences' | 'same' },
 ): { counts: Record<Kind, number>; page: Page<SettingRef & { kind: Kind; a: string | null; b: string | null }> } {
   const [a, b] = [resolveBaseline(d, refA), resolveBaseline(d, refB)];
-  const rows = toViewRows(compareBaselines([a.file, b.file]), d.catalog).map((row) => {
-    const kind: Kind = row.status === 'single' ? (row.values[0] === null ? 'onlyB' : 'onlyA') : row.status;
+  const rows = pairRows(d, a, b).map((row) => {
+    // Presence decides first: a setting only one baseline sets can still carry a needsReview status when its source marks it mixed.
+    const kind: Kind =
+      row.values[1] === null ? 'onlyA' : row.values[0] === null ? 'onlyB' : (row.status as Exclude<Status, 'single'>);
     return { ...refOf(row), kind, a: row.values[0] ?? null, b: row.values[1] ?? null };
   });
   const counts: Record<Kind, number> = { conflict: 0, compatible: 0, needsReview: 0, onlyA: 0, onlyB: 0, same: 0 };

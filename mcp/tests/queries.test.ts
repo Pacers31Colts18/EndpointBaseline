@@ -97,3 +97,13 @@ test('uniqueSettings returns what no other baseline of the same product sets', (
 test('uniqueSettings treats a baseline that is alone in its product as all unique', () => {
   assert.deepEqual(uniqueSettings(fixture, 'fx-3', {}).items.map((i) => i.id), ['s_a']);
 });
+
+test('compareTwo reports a setting only one baseline sets as onlyA even when its source marks it mixed', () => {
+  const mixed = structuredClone(fixture);
+  const rec = mixed.baselines[0]!.file.recommendations.find((r) => r.target.type === 'settingsCatalog' && r.target.id === 's_c')!;
+  rec.mixed = true;
+  const { counts, page } = compareTwo(mixed, 'fx-1', 'fx-2', {});
+  assert.equal(counts.needsReview, 0);
+  assert.equal(counts.onlyA, 1);
+  assert.equal(page.items.find((i) => i.id === 's_c')!.kind, 'onlyA');
+});

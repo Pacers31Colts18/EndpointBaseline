@@ -11,6 +11,8 @@ export interface BaselineEntry extends IndexEntry {
 export interface Dataset {
   baselines: BaselineEntry[];
   catalog: NameCatalog;
+  /** Each product's comparison, worked out when the dataset is built so a cold request does not have to. */
+  groups?: { os: string; product: string; rows: ViewRow[] }[];
 }
 
 export interface PageOpts {
@@ -68,8 +70,24 @@ export function groupRows(d: Dataset, os: string, product: string): GroupRows {
   let group = cache.get(key);
   if (!group) {
     const entries = d.baselines.filter((b) => b.os === os && b.product === product);
-    group = { entries, rows: toViewRows(compareBaselines(entries.map((e) => e.file)), d.catalog) };
+    const ready = d.groups?.find((g) => g.os === os && g.product === product);
+    group = { entries, rows: ready?.rows ?? toViewRows(compareBaselines(entries.map((e) => e.file)), d.catalog) };
     cache.set(key, group);
   }
   return group;
+}
+
+const pairs = new WeakMap<Dataset, Map<string, ViewRow[]>>();
+
+/** Two baselines compared with each other, worked out once per dataset. */
+export function pairRows(d: Dataset, a: BaselineEntry, b: BaselineEntry): ViewRow[] {
+  const cache = pairs.get(d) ?? new Map<string, ViewRow[]>();
+  pairs.set(d, cache);
+  const key = `${a.id}|${b.id}`;
+  let rows = cache.get(key);
+  if (!rows) {
+    rows = toViewRows(compareBaselines([a.file, b.file]), d.catalog);
+    cache.set(key, rows);
+  }
+  return rows;
 }
