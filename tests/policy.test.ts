@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { decode, readPolicies } from '../src/lib/policy.ts';
+import { decode, latestModified, readPolicies } from '../src/lib/policy.ts';
 
 const choice = (id: string, value: string, children: unknown[] = []) => ({
   settingDefinitionId: id,
@@ -65,4 +65,102 @@ test('decodes UTF-16 and UTF-8 by byte order mark', () => {
     const bytes = new Uint8Array(Buffer.from('﻿{"a":1}', encoding));
     assert.equal(decode(bytes.buffer), '{"a":1}');
   }
+});
+
+const dated = (value: unknown, name = 'p.json') => ({ name, text: JSON.stringify({ lastModifiedDateTime: value, settings: [] }) });
+
+test('latestModified reads an ISO date', () => {
+  assert.equal(latestModified([dated('2026-06-15T10:30:00Z')]), '2026-06-15');
+});
+
+test('latestModified reads the older /Date(milliseconds)/ form', () => {
+  assert.equal(latestModified([dated('/Date(1694131200000)/')]), '2023-09-08');
+});
+
+test('latestModified takes the newest date across files', () => {
+  assert.equal(latestModified([dated('2026-06-15T00:00:00Z'), dated('2026-10-06T00:00:00Z', 'b.json')]), '2026-10-06');
+});
+
+test('latestModified reads policies inside an array and inside a value wrapper', () => {
+  const inArray = { name: 'a.json', text: JSON.stringify([{ lastModifiedDateTime: '2025-01-02T00:00:00Z', settings: [] }]) };
+  const wrapped = { name: 'b.json', text: JSON.stringify({ value: [{ lastModifiedDateTime: '2025-03-04T00:00:00Z', settings: [] }] }) };
+  assert.equal(latestModified([inArray, wrapped]), '2025-03-04');
+});
+
+test('latestModified gives the UTC date, so a late evening in a western zone moves to the next day', () => {
+  assert.equal(latestModified([dated('2026-06-15T23:59:59-05:00')]), '2026-06-16');
+});
+
+test('latestModified ignores values that are not dates and returns null when none remain', () => {
+  assert.equal(latestModified([dated('not a date')]), null);
+  assert.equal(latestModified([dated('')]), null);
+  assert.equal(latestModified([{ name: 'a.json', text: JSON.stringify({ settings: [] }) }]), null);
+});
+
+test('latestModified skips a file that is not JSON and still reads the others', () => {
+  assert.equal(latestModified([{ name: 'bad.json', text: 'not json' }, dated('2026-01-01T00:00:00Z')]), '2026-01-01');
+});
+
+test('latestModified reads a file that starts with a byte order mark', () => {
+  assert.equal(latestModified([{ name: 'a.json', text: `﻿${JSON.stringify({ lastModifiedDateTime: '2026-02-03T00:00:00Z', settings: [] })}` }]), '2026-02-03');
+});
+
+import { readManual } from '../src/lib/policy.ts';
+
+const profile = (extra: Record<string, unknown>) => ({
+  name: 'profile.json',
+  text: JSON.stringify([{ '@odata.type': '#microsoft.graph.iosGeneralDeviceConfiguration', ...extra }]),
+});
+
+test('reads a device configuration profile: one recommendation per property', () => {
+  const { recommendations, count } = readPolicies([
+    profile({ passcodeRequired: true, passcodeMinimumLength: 6, lastModifiedDateTime: '2026-06-15T00:00:00Z' }),
+  ]);
+  const odataType = 'microsoft.graph.iosGeneralDeviceConfiguration';
+  assert.deepEqual(recommendations, [
+    { ref: null, target: { type: 'deviceConfiguration', odataType, property: 'passcodeRequired' }, rule: { op: 'equals', value: 'true' } },
+    { ref: null, target: { type: 'deviceConfiguration', odataType, property: 'passcodeMinimumLength' }, rule: { op: 'equals', value: '6' } },
+  ]);
+  assert.equal(count, 2);
+});
+
+test('a profile list of plain values is an exact list; nulls, empties and housekeeping are skipped', () => {
+  const { recommendations } = readPolicies([
+    profile({ blockedApps: ['b', 'a'], emptyList: [], blank: '', missing: null, roleScopeTagIds: ['0'], supportsScopeTags: true }),
+  ]);
+  assert.deepEqual(recommendations.map((r) => [r.target.type === 'deviceConfiguration' ? r.target.property : '', r.rule]), [
+    ['blockedApps', { op: 'exactly', values: ['b', 'a'] }],
+  ]);
+});
+
+test('a profile property holding an object is skipped and counted', () => {
+  const result = readPolicies([profile({ dock: [{ name: 'x' }], layout: { a: 1 }, passcodeRequired: true })]);
+  assert.equal(result.recommendations.length, 1);
+  assert.equal(result.skipped, 2);
+});
+
+test('the same profile property set two ways is marked mixed', () => {
+  const { recommendations } = readPolicies([profile({ passcodeRequired: true }), profile({ passcodeRequired: false })]);
+  assert.equal(recommendations.length, 1);
+  assert.equal(recommendations[0]!.mixed, true);
+});
+
+test('latestModified also reads device configuration profiles', () => {
+  assert.equal(latestModified([profile({ lastModifiedDateTime: '2026-03-04T10:00:00Z' })]), '2026-03-04');
+});
+
+test('readManual turns entries into recommendations', () => {
+  const text = JSON.stringify({ settings: [{ ref: '5.1', category: 'System Services', name: 'BTAGService', value: 'Disabled' }, { category: 'X', name: 'Y', value: 'Z' }] });
+  assert.deepEqual(readManual(text, 'm.json'), [
+    { ref: null, target: { type: 'manual', category: 'System Services', name: 'BTAGService', ref: '5.1' }, rule: { op: 'equals', value: 'Disabled' } },
+    { ref: null, target: { type: 'manual', category: 'X', name: 'Y', ref: null }, rule: { op: 'equals', value: 'Z' } },
+  ]);
+});
+
+test('readManual names the file and entry when something is wrong', () => {
+  assert.throws(() => readManual('not json', 'm.json'), /m\.json is not valid JSON/);
+  assert.throws(() => readManual('{}', 'm.json'), /m\.json.*"settings" list/);
+  assert.throws(() => readManual(JSON.stringify({ settings: [{ category: 'A', name: 'B' }] }), 'm.json'), /m\.json.*entry 1.*value/);
+  const twice = { category: 'A', name: 'B', value: 'C' };
+  assert.throws(() => readManual(JSON.stringify({ settings: [twice, { ...twice, name: 'b' }] }), 'm.json'), /m\.json.*twice/);
 });

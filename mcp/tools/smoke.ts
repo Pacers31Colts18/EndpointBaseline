@@ -33,7 +33,7 @@ const call = async (name: string, args: unknown) => {
 };
 
 const baselines = await call('list_baselines', {});
-const windows = baselines.filter((b: { product: string }) => b.product === 'Windows 11');
+const windows = baselines.filter((b: { product: string }) => b.product === 'Windows');
 await call('find_setting', { query: 'cortana' });
 await call('list_sections', { baseline: windows[0].id });
 await call('list_settings', { baseline: windows[0].id, limit: 5 });

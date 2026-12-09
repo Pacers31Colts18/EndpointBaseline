@@ -9,7 +9,7 @@ export interface ToolSpec {
   run(d: Dataset, args: Record<string, unknown>): unknown;
 }
 
-const baseline = z.string().describe('A baseline id from list_baselines, or its label plus product, such as "CIS Level 1 Windows 11".');
+const baseline = z.string().describe('A baseline id from list_baselines, or its label plus product, such as "CIS Level 1 macOS".');
 const paging = {
   limit: z.number().int().optional().describe('Rows per page, 1 to 200. Default 50.'),
   cursor: z.string().optional().describe('The nextCursor from the previous page.'),

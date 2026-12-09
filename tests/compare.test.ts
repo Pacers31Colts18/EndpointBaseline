@@ -93,3 +93,19 @@ test('reports a conflict when any two disagree', () => {
   const [row] = compareBaselines([file(setting('a')), file(setting('a')), file(setting('a', '0'))]);
   assert.equal(row?.status, 'conflict');
 });
+
+test('manual settings compare on category and name, ignoring case', () => {
+  const manual = (category: string, name: string, value: string) => ({
+    ref: null, target: { type: 'manual' as const, category, name, ref: null }, rule: { op: 'equals' as const, value },
+  });
+  const file = (id: string, ...recommendations: ReturnType<typeof manual>[]) => ({
+    schemaVersion: 1 as const,
+    baseline: { id, name: id, version: '1', sourceUrl: null, license: null, retrieved: null },
+    recommendations,
+  });
+  const rows = compareBaselines([
+    file('a', manual('System Services', 'BTAGService', 'Disabled')),
+    file('b', manual('system services', 'btagservice', 'Disabled'), manual('System Services', 'Other', 'Manual')),
+  ]);
+  assert.deepEqual(rows.map((r) => r.status), ['same', 'single']);
+});

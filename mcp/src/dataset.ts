@@ -40,7 +40,7 @@ export function paginate<T>(all: T[], { limit = DEFAULT_LIMIT, cursor }: PageOpt
   return { items: all.slice(start, end), total: all.length, nextCursor: end < all.length ? String(end) : null };
 }
 
-/** Accepts an id, or a label with its product ("CIS Level 1 Windows 11"), or a label that is unique. */
+/** Accepts an id, or a label with its product ("CIS Level 1 macOS"), or a label that is unique. */
 export function resolveBaseline(d: Dataset, ref: string): BaselineEntry {
   const wanted = ref.trim().toLowerCase();
   const byId = d.baselines.find((b) => b.id.toLowerCase() === wanted);

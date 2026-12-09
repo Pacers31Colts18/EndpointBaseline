@@ -22,16 +22,16 @@ test('list_baselines lists the published baselines', { skip }, () => {
 test('a label shared by several products is ambiguous and names its candidates', { skip }, () => {
   const result = ask('list_settings', { baseline: 'CIS Level 1' });
   assert.equal(result.isError, true);
-  assert.match(result.text, /cis-win11-l1/);
-  assert.match(result.text, /cis-edge-l1/);
+  assert.match(result.text, /cis-macos-l1/);
+  assert.match(result.text, /cis-ios-l1/);
 });
 
 test('find_setting finds Cortana settings', { skip }, () => {
   assert.ok(ask('find_setting', { query: 'cortana' }).json.total > 0);
 });
 
-test('baselines from different products only ever differ by being in one or the other', { skip }, () => {
-  for (const [a, b] of [['cis-win11-l1', 'cis-edge-l1'], ['ncsc-win11', 'ncsc-edge']]) {
+test('an OS baseline and an Edge baseline share no settings', { skip }, () => {
+  for (const [a, b] of [['cis-win11-l1', 'cis-edge-l1']]) {
     const { counts } = ask('compare_baselines', { baseline_a: a, baseline_b: b }).json;
     assert.deepEqual([counts.conflict, counts.compatible, counts.needsReview, counts.same], [0, 0, 0, 0], `${a} vs ${b}`);
     assert.ok(counts.onlyA > 0 && counts.onlyB > 0);

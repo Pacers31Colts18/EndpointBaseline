@@ -9,8 +9,8 @@ const tools = [
   ['list_baselines', 'Which baselines are there, and for which products?'],
   ['list_sections', 'What sections does the DoD STIG baseline for Windows 11 have?'],
   ['find_setting', 'Which baselines set Allow Cortana Above Lock, and to what?'],
-  ['list_settings', 'List every setting in CIS Level 1 for Windows 11, or only the Printers section.'],
-  ['compare_baselines', 'What are the differences between CIS Level 1 and the DoD STIG for Windows 11?'],
+  ['list_settings', 'List every setting in the CIS Microsoft Intune for Windows 11 Benchmark, or only the Printers section.'],
+  ['compare_baselines', 'What are the differences between the CIS Windows 11 benchmark and the DoD STIG?'],
   ['unique_settings', 'Which Windows 11 settings does NCSC set that no other baseline does?'],
 ];
 ---
@@ -72,7 +72,7 @@ const tools = [
       <ul>
         <li>
           Name a baseline by its id (the assistant gets ids from <code>list_baselines</code>) or by its label and product,
-          such as "CIS Level 1 Windows 11". If a name fits more than one baseline, you get an error that lists the ids to choose from.
+          such as "CIS Level 1 macOS". If a name fits more than one baseline, you get an error that lists the ids to choose from.
         </li>
         <li>Long answers come in pages of 50 rows, up to 200. The assistant asks for the next page when it needs it.</li>
         <li>Answers match the comparison on this site, because both use the same data and the same comparison code.</li>

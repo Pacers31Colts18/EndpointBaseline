@@ -79,7 +79,7 @@ function read(instance: Instance): Found[] {
   return [{ id, rule: list(groups.map((g) => nested([g]).map(summary).sort().join('; '))), children: [] }];
 }
 
-type Policy = { settings: { settingInstance?: Instance }[] };
+type Policy = { settings: { settingInstance?: Instance }[]; lastModifiedDateTime?: unknown };
 
 function policiesIn(json: unknown): Policy[] {
   if (Array.isArray(json)) return json.flatMap(policiesIn);
@@ -91,10 +91,57 @@ function policiesIn(json: unknown): Policy[] {
   return [];
 }
 
+type Profile = Record<string, unknown>;
+
+/** Device configuration profiles: objects with an @odata.type and no settings list. */
+function profilesIn(json: unknown): Profile[] {
+  if (Array.isArray(json)) return json.flatMap(profilesIn);
+  if (json && typeof json === 'object') {
+    const object = json as { settings?: unknown; value?: unknown; '@odata.type'?: unknown };
+    if (typeof object['@odata.type'] === 'string' && !Array.isArray(object.settings)) return [object as Profile];
+    if (Array.isArray(object.value)) return object.value.flatMap(profilesIn);
+  }
+  return [];
+}
+
+/** Identity and housekeeping, which say nothing about how a device is set up. */
+const notSettings = new Set(['id', 'displayName', 'description', 'createdDateTime', 'lastModifiedDateTime', 'version', 'roleScopeTagIds', 'supportsScopeTags', 'assignments']);
+
+const isPlain = (value: unknown): value is string | number | boolean => ['string', 'number', 'boolean'].includes(typeof value);
+
+/** A date from a policy export as milliseconds. Reads ISO strings and the older /Date(milliseconds)/ form. */
+function toMillis(value: unknown): number | null {
+  if (typeof value !== 'string') return null;
+  const legacy = /^\/Date\((-?\d+)\)\/$/.exec(value);
+  const ms = legacy ? Number(legacy[1]) : Date.parse(value);
+  return Number.isFinite(ms) ? ms : null;
+}
+
+/** The newest lastModifiedDateTime in the files, as YYYY-MM-DD in UTC, or null when none has a usable date. */
+export function latestModified(files: { name: string; text: string }[]): string | null {
+  let newest: number | null = null;
+  for (const file of files) {
+    let json: unknown;
+    try {
+      json = JSON.parse(file.text.replace(/^\uFEFF/, ''));
+    } catch {
+      continue; // Not JSON, so it has no date. readPolicies reports unreadable files.
+    }
+    for (const policy of [...policiesIn(json), ...profilesIn(json)] as { lastModifiedDateTime?: unknown }[]) {
+      const ms = toMillis(policy.lastModifiedDateTime);
+      if (ms !== null && (newest === null || ms > newest)) newest = ms;
+    }
+  }
+  return newest === null ? null : new Date(newest).toISOString().slice(0, 10);
+}
+
 const same = (a: unknown, b: unknown) => JSON.stringify(a).toLowerCase() === JSON.stringify(b).toLowerCase();
 
 /** Merges any number of policy files into one set of requirements. */
-export function readPolicies(files: { name: string; text: string }[]): { recommendations: Recommendation[]; count: number } {
+export function readPolicies(files: { name: string; text: string }[]): { recommendations: Recommendation[]; count: number; skipped: number } {
+  /** Profile properties holding objects, which this cannot compare. */
+  let skipped = 0;
+  const profileRecs = new Map<string, Recommendation>();
   const settings = new Map<string, { rec: Recommendation; kids: Map<string, ChildRecommendation> }>();
 
   const addChildren = (kids: Map<string, ChildRecommendation>, found: Found[]) => {
@@ -116,8 +163,27 @@ export function readPolicies(files: { name: string; text: string }[]): { recomme
       throw new Error(`${file.name} is not valid JSON.`);
     }
     const policies = policiesIn(json);
+    const profiles = profilesIn(json);
+    for (const profile of profiles) {
+      const odataType = String(profile['@odata.type']).replace(/^#/, '');
+      for (const [property, value] of Object.entries(profile)) {
+        if (property.startsWith('@') || notSettings.has(property) || value === null || value === '') continue;
+        let rule: Rule;
+        if (isPlain(value)) rule = { op: 'equals', value: String(value) };
+        else if (Array.isArray(value) && value.length > 0 && value.every(isPlain)) rule = list(value.map(String));
+        else if (Array.isArray(value) && value.length === 0) continue;
+        else {
+          skipped++;
+          continue;
+        }
+        const key = `${odataType}|${property}`;
+        const existing = profileRecs.get(key);
+        if (!existing) profileRecs.set(key, { ref: null, target: { type: 'deviceConfiguration', odataType, property }, rule });
+        else if (!same(existing.rule, rule)) existing.mixed = true;
+      }
+    }
     // Older profile types also have a "settings" list, so look for what this can actually read.
-    if (!policies.some((p) => p.settings.some((s) => s?.settingInstance))) throw new Error(`${file.name} is not a settings catalog policy export.`);
+    if (profiles.length === 0 && !policies.some((p) => p.settings.some((s) => s?.settingInstance))) throw new Error(`${file.name} is not a settings catalog policy export.`);
 
     const found = policies.flatMap((p) => p.settings).flatMap((s) => (s.settingInstance ? read(s.settingInstance) : []));
     for (const item of found) {
@@ -135,11 +201,35 @@ export function readPolicies(files: { name: string; text: string }[]): { recomme
     }
   }
 
-  const recommendations = [...settings.values()].map(({ rec, kids }) =>
-    kids.size > 0 ? { ...rec, children: [...kids.values()] } : rec,
-  );
+  const recommendations = [
+    ...[...settings.values()].map(({ rec, kids }) => (kids.size > 0 ? { ...rec, children: [...kids.values()] } : rec)),
+    ...profileRecs.values(),
+  ];
   const count = recommendations.reduce((n, r) => n + (r.rule ? 1 : 0) + (r.children?.length ?? 0), 0);
-  return { recommendations, count };
+  return { recommendations, count, skipped };
+}
+
+/** A hand-kept list of recommendations Intune cannot set. See docs/superpowers/specs/2026-12-09-profiles-and-manual-design.md. */
+export function readManual(text: string, name: string): Recommendation[] {
+  let json: { settings?: unknown };
+  try {
+    json = JSON.parse(text.replace(/^\uFEFF/, ''));
+  } catch {
+    throw new Error(`${name} is not valid JSON.`);
+  }
+  if (!json || !Array.isArray(json.settings)) throw new Error(`${name} needs a "settings" list.`);
+  const seen = new Set<string>();
+  return json.settings.map((entry: Record<string, unknown>, i: number) => {
+    for (const field of ['category', 'name', 'value']) {
+      if (typeof entry?.[field] !== 'string' || entry[field] === '') throw new Error(`${name}, entry ${i + 1}: "${field}" must be text.`);
+    }
+    const { category, name: setting, value } = entry as { category: string; name: string; value: string };
+    const ref = typeof entry.ref === 'string' && entry.ref !== '' ? entry.ref : null;
+    const key = `${category}|${setting}`.toLowerCase();
+    if (seen.has(key)) throw new Error(`${name} lists "${setting}" in "${category}" twice.`);
+    seen.add(key);
+    return { ref: null, target: { type: 'manual' as const, category, name: setting, ref }, rule: { op: 'equals' as const, value } };
+  });
 }
 
 /** Windows PowerShell often writes UTF-16, so the byte order mark decides the encoding. */

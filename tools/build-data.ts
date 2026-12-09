@@ -1,58 +1,61 @@
-/** Builds public/data from the publishers' policy files listed in tools/baselines.json. */
-import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
-import { homedir } from 'node:os';
+/** Builds public/data from the tenant exports in data/tenant, one file per baseline in tools/baselines.json. */
+import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { basename, join } from 'node:path';
-import { parseArgs } from 'node:util';
 import type { BaselineFile } from '../src/lib/baseline.ts';
 import type { Catalog } from '../src/lib/catalog.ts';
 import type { IndexEntry } from '../src/lib/index.ts';
-import { decode, readPolicies } from '../src/lib/policy.ts';
+import { decode, latestModified, readManual, readPolicies } from '../src/lib/policy.ts';
 
-type Source = IndexEntry & { files: string[]; exclude?: string[] };
+/** The policy name patterns are only used by the export; the build needs the rest. */
+type Source = IndexEntry & { policies: string[]; source?: string };
 
-const { values } = parseArgs({ options: { root: { type: 'string', default: homedir() } } });
+const tenant = 'data/tenant';
+const manual = 'tools/manual';
+
 const sources = JSON.parse(readFileSync('tools/baselines.json', 'utf8')) as Source[];
+// A manual file for a baseline that is not in the list is a typo, so stop rather than ignore it.
+const known = new Set(sources.map((s) => s.id));
+for (const name of existsSync(manual) ? readdirSync(manual) : []) {
+  if (name.endsWith('.json') && !known.has(name.slice(0, -5))) {
+    throw new Error(`${join(manual, name)} does not match any baseline id in tools/baselines.json.`);
+  }
+}
+
 const out = 'public/data';
 rmSync(out, { recursive: true, force: true });
 mkdirSync(join(out, 'baselines'), { recursive: true });
 
-const index: IndexEntry[] = [];
-for (const { files, exclude = [], ...entry } of sources) {
-  const paths = files
-    .flatMap((file) => {
-      // data/ is this repository's own folder. Everything else is under the root.
-      const path = file.startsWith('data/') ? file : join(values.root, file);
-      if (!existsSync(path)) return [];
-      if (!statSync(path).isDirectory()) return [path];
-      return readdirSync(path).filter((n) => n.toLowerCase().endsWith('.json')).sort().map((n) => join(path, n));
-    })
-    .filter((path) => !exclude.includes(basename(path)));
+function manualFor(id: string) {
+  const path = join(manual, `${id}.json`);
+  return existsSync(path) ? readManual(decode(new Uint8Array(readFileSync(path)).buffer), path) : [];
+}
 
-  // Some folders mix settings catalog policies with other profile types, which this cannot compare.
-  const usable = paths.flatMap((path) => {
-    const file = { name: basename(path), text: decode(new Uint8Array(readFileSync(path)).buffer) };
-    try {
-      readPolicies([file]);
-      return [file];
-    } catch (error) {
-      console.warn(`  ${entry.id}: skipped. ${(error as Error).message}`);
-      return [];
-    }
-  });
-  if (usable.length === 0) {
-    console.warn(`${entry.id}: no source files, left out`);
+const index: IndexEntry[] = [];
+for (const { policies: _patterns, source: _source, ...entry } of sources) {
+  const path = join(tenant, `${entry.id}.json`);
+  if (!existsSync(path)) {
+    console.warn(`${entry.id}: no file in ${tenant}, left out. Run tools/Export-TenantBaseline.ps1.`);
+    continue;
+  }
+  const file = { name: basename(path), text: decode(new Uint8Array(readFileSync(path)).buffer) };
+  let result: ReturnType<typeof readPolicies>;
+  try {
+    result = readPolicies([file]);
+  } catch (error) {
+    console.warn(`${entry.id}: skipped. ${(error as Error).message}`);
     continue;
   }
 
-  const { recommendations, count } = readPolicies(usable);
   const baseline: BaselineFile = {
     schemaVersion: 1,
     baseline: { id: entry.id, name: entry.label, version: entry.version, sourceUrl: null, license: null, retrieved: null },
-    recommendations,
+    recommendations: [...result.recommendations, ...manualFor(entry.id)],
   };
   writeFileSync(join(out, 'baselines', `${entry.id}.json`), JSON.stringify(baseline));
-  index.push(entry);
-  console.log(`${entry.id}: ${usable.length} files, ${count} settings`);
+  index.push({ ...entry, updated: latestModified([file]) });
+  const extra = manualFor(entry.id).length;
+  const note = [extra && `${extra} manual`, result.skipped && `${result.skipped} nested profile properties skipped`].filter(Boolean).join(', ');
+  console.log(`${entry.id}: ${result.count} settings${note ? ` (${note})` : ''}`);
 }
 writeFileSync(join(out, 'index.json'), JSON.stringify(index));
 

@@ -3,10 +3,12 @@ import type { NameCatalog } from '../lib/catalog.ts';
 import { compareBaselines, type Status } from '../lib/compare.ts';
 import { toCsv } from '../lib/csv.ts';
 import { operatingSystems, type IndexEntry } from '../lib/index.ts';
+import { compareHref, hiddenFrom, readSelection, type Selection } from '../lib/links.ts';
 import { decode, readPolicies } from '../lib/policy.ts';
 import { toViewRows, type ViewRow } from '../lib/view.ts';
 
 const IMPORTED = 'imported';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
 const products = $<HTMLDivElement>('products');
 const chosen = (name: string) => document.querySelector<HTMLInputElement>(`input[name="${name}"]:checked`)!.value;
@@ -26,7 +28,7 @@ const cache = new Map<string, Promise<unknown>>();
 function load<T>(path: string): Promise<T> {
   let request = cache.get(path);
   if (!request) {
-    request = fetch(`${import.meta.env.BASE_URL.replace(/\/$/, '')}/data/${path}`).then((response) => {
+    request = fetch(`${base}/data/${path}`).then((response) => {
       if (!response.ok) throw new Error(`Could not load ${path}. Run "npm run data" and reload.`);
       return response.json();
     });
@@ -57,11 +59,12 @@ function choice(type: 'radio' | 'checkbox', value: string, text: string, checked
   return { label, input };
 }
 
-function fillProducts() {
+function fillProducts(preferred?: string) {
   const system = operatingSystems.find((s) => s.id === chosen('os'))!;
+  const pick = preferred && (system.products as readonly string[]).includes(preferred) ? preferred : system.products[0];
   products.replaceChildren(
-    ...system.products.map((name, i) => {
-      const { label, input } = choice('radio', name, name, i === 0);
+    ...system.products.map((name) => {
+      const { label, input } = choice('radio', name, name, name === pick);
       input.name = 'product';
       input.addEventListener('change', fillBaselines);
       return label;
@@ -101,6 +104,9 @@ async function show() {
     message.textContent = boxes.length ? 'Tick at least one baseline.' : 'No baselines for this yet.';
     return;
   }
+  // Keep the address in step with the choice so the page can be bookmarked or shared.
+  const real = ids.filter((id) => id !== IMPORTED);
+  if (real.length > 0) history.replaceState(null, '', compareHref(base, { os: chosen('os'), product: chosen('product'), baselines: real }));
   message.textContent = 'Loading...';
   try {
     const [catalog, ...files] = await Promise.all([
@@ -250,12 +256,24 @@ exportButton.addEventListener('click', () => {
   URL.revokeObjectURL(link.href);
 });
 
-for (const radio of document.querySelectorAll('input[name="os"]')) radio.addEventListener('change', fillProducts);
+for (const radio of document.querySelectorAll('input[name="os"]')) radio.addEventListener('change', () => fillProducts());
 search.addEventListener('input', apply);
+
+let wanted: Selection = {};
+
+/** Applies the choice carried in the address: operating system, then product and which baselines stay ticked. */
+function applySelection(selection: Selection) {
+  wanted = selection;
+  const radio = document.querySelector<HTMLInputElement>(`input[name="os"][value="${selection.os}"]`);
+  if (radio) radio.checked = true;
+  const available = index.filter((e) => e.os === chosen('os') && e.product === selection.product).map((e) => e.id);
+  for (const id of hiddenFrom(available, selection.baselines)) hidden.add(id);
+}
 
 load<IndexEntry[]>('index.json')
   .then((entries) => {
     index = entries;
-    fillProducts();
+    applySelection(readSelection(location.search));
+    fillProducts(wanted.product);
   })
   .catch((error: Error) => ($('message').textContent = error.message));

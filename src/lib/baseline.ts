@@ -41,7 +41,9 @@ export interface ChildRecommendation {
 
 export type Target =
   | { type: 'settingsCatalog'; id: string }
-  | { type: 'deviceConfiguration'; odataType: string; property: string };
+  | { type: 'deviceConfiguration'; odataType: string; property: string }
+  /** Kept by hand for recommendations Intune cannot set. ref is the publisher's number for it. */
+  | { type: 'manual'; category: string; name: string; ref: string | null };
 
 export interface Recommendation {
   /** The publisher's own identifier. null when they publish none. */
