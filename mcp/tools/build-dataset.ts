@@ -15,7 +15,10 @@ function referencedIds(files: BaselineFile[]): Set<string> {
   const ids = new Set<string>();
   for (const { recommendations } of files) {
     for (const { target, children } of recommendations) {
-      ids.add((target.type === 'settingsCatalog' ? target.id : target.type === 'manual' ? target.name : target.property).toLowerCase());
+      // A custom profile key has no catalog entry to name.
+      if (target.type !== 'customProfile') {
+        ids.add((target.type === 'settingsCatalog' ? target.id : target.type === 'manual' ? target.name : target.property).toLowerCase());
+      }
       for (const child of children ?? []) ids.add(child.id.toLowerCase());
     }
   }

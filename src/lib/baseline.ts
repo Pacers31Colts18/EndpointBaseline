@@ -23,7 +23,9 @@ export type Rule =
   /** Nothing outside this list may be configured. */
   | { op: 'onlyFrom'; values: string[] }
   /** All of these must be configured. Extras are fine. */
-  | { op: 'includes'; values: string[] };
+  | { op: 'includes'; values: string[] }
+  /** The value must match this regular expression. Compared with other rules, it always needs a person to read it. */
+  | { op: 'matches'; value: string };
 
 /** A name/value list such as Hardened UNC Paths: one rule for the names, one for every entry's value. */
 export interface EntriesRule {
@@ -42,6 +44,8 @@ export interface ChildRecommendation {
 export type Target =
   | { type: 'settingsCatalog'; id: string }
   | { type: 'deviceConfiguration'; odataType: string; property: string }
+  /** A key in a custom configuration profile's payload. A list of names is a path into nested keys. */
+  | { type: 'customProfile'; payloadType: string; key: string | string[] }
   /** Kept by hand for recommendations Intune cannot set. ref is the publisher's number for it. */
   | { type: 'manual'; category: string; name: string; ref: string | null };
 

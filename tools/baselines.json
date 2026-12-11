@@ -20,5 +20,9 @@
   { "id": "cis-macos-l1", "os": "macos", "product": "macOS", "label": "CIS Level 1", "version": "1.0.0",
     "policies": ["MAC_D_CISL1_*"] },
   { "id": "cis-ios-l1", "os": "ios", "product": "iOS and iPadOS", "label": "CIS Level 1", "version": "1.0.0",
-    "source": "deviceConfigurations", "policies": ["IOS26_D_CISL1_*"], "compliancePolicies": ["IOS26_D_CISL1_Compliance_PROD"] }
+    "source": "deviceConfigurations", "policies": ["IOS26_D_CISL1_*"], "compliancePolicies": ["IOS26_D_CISL1_Compliance_PROD"] },
+  { "id": "msft-edge", "os": "windows", "product": "Windows", "label": "Microsoft Security Baseline for Microsoft Edge", "version": "139",
+    "definition": "msft-edge-intune.json" },
+  { "id": "dod-macos27-stig", "os": "macos", "product": "macOS", "label": "DoD Apple macOS 27 STIG", "version": "1.1",
+    "definition": "dod-macos-intune.json" }
 ]

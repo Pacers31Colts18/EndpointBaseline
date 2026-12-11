@@ -1,17 +1,22 @@
-/** Builds public/data from the tenant exports in data/tenant, one file per baseline in tools/baselines.json. */
+/**
+ * Builds public/data, one file per baseline in tools/baselines.json: from the tenant exports in data/tenant, or,
+ * for an entry with a "definition", from that file in definitions/.
+ */
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { basename, join } from 'node:path';
 import type { BaselineFile } from '../src/lib/baseline.ts';
 import type { Catalog } from '../src/lib/catalog.ts';
+import { fromDefinition } from '../src/lib/definition.ts';
 import type { IndexEntry } from '../src/lib/index.ts';
 import { decode, latestModified, readManual, readPolicies } from '../src/lib/policy.ts';
 import { complianceSection, isCompliancePolicy } from '../src/lib/view.ts';
 
-/** The policy name patterns are only used by the export; the build needs the rest. */
-type Source = IndexEntry & { policies: string[]; compliancePolicies?: string[]; source?: string };
+/** The policy name patterns are only used by the export; the build needs the rest. A definition is a file name in definitions/. */
+type Source = IndexEntry & { policies?: string[]; compliancePolicies?: string[]; source?: string; definition?: string };
 
 const tenant = 'data/tenant';
 const manual = 'tools/manual';
+const definitions = 'definitions';
 
 const sources = JSON.parse(readFileSync('tools/baselines.json', 'utf8')) as Source[];
 // A manual file for a baseline that is not in the list is a typo, so stop rather than ignore it.
@@ -32,7 +37,32 @@ function manualFor(id: string) {
 }
 
 const index: IndexEntry[] = [];
-for (const { policies: _patterns, compliancePolicies: _compliance, source: _source, ...entry } of sources) {
+for (const { policies: _patterns, compliancePolicies: _compliance, source: _source, definition, ...entry } of sources) {
+  if (definition) {
+    const definitionPath = join(definitions, definition);
+    if (!existsSync(definitionPath)) {
+      console.warn(`${entry.id}: no file ${definitionPath}, left out. Copy the definition there.`);
+      continue;
+    }
+    let parsed: BaselineFile;
+    try {
+      parsed = fromDefinition(decode(new Uint8Array(readFileSync(definitionPath)).buffer), definitionPath);
+    } catch (error) {
+      console.warn(`${entry.id}: skipped. ${(error as Error).message}`);
+      continue;
+    }
+    // The pack's id is its own (msft-edge-intune); the site's id comes from tools/baselines.json.
+    if (parsed.baseline.version !== entry.version) {
+      throw new Error(
+        `${definitionPath} is version ${parsed.baseline.version}, but tools/baselines.json lists ${entry.id} as ${entry.version}.`,
+      );
+    }
+    const baseline: BaselineFile = { ...parsed, baseline: { ...parsed.baseline, id: entry.id, name: entry.label } };
+    writeFileSync(join(out, 'baselines', `${entry.id}.json`), JSON.stringify(baseline));
+    index.push({ ...entry, updated: parsed.baseline.retrieved });
+    console.log(`${entry.id}: ${baseline.recommendations.length} recommendations from ${definitionPath}`);
+    continue;
+  }
   const path = join(tenant, `${entry.id}.json`);
   if (!existsSync(path)) {
     console.warn(`${entry.id}: no file in ${tenant}, left out. Run tools/Export-TenantBaseline.ps1.`);
