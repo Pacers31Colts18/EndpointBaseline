@@ -155,6 +155,7 @@ function leaves(file: BaselineFile): Map<string, Leaf> {
     const setting =
       target.type === 'settingsCatalog' ? target.id
       : target.type === 'manual' ? `${target.category}/${target.name}`
+      : target.type === 'customProfile' ? `${target.payloadType}/${[target.key].flat().join('.')}`
       : `${target.odataType}/${target.property}`;
     const key = `${target.type}|${setting}|${childId ?? ''}`.toLowerCase();
     if (result.has(key)) throw new Error(`${file.baseline.id} lists '${childId ?? setting}' twice.`);

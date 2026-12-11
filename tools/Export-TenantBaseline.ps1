@@ -114,6 +114,8 @@ function Clear-SecretValue {
 }
 
 $definitions = @(Get-Content -LiteralPath $ConfigPath -Raw -ErrorAction Stop | ConvertFrom-Json)
+# A baseline built from a definition file has no policies to export.
+$definitions = @($definitions | Where-Object { -not $_.PSObject.Properties['definition'] })
 if ($Id) { $definitions = @($definitions | Where-Object { $_.id -in $Id }) }
 
 # Compliance policies list every property, set or not. This keeps the ones someone set.

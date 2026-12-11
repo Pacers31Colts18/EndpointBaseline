@@ -36,6 +36,8 @@ export function describeRule(rule: Rule | EntriesRule, setting: NamedSetting | u
       return `Must include: ${rule.values.map(label).join(', ')}`;
     case 'exactly':
       return rule.values.map(label).join(', ') || 'Empty list';
+    case 'matches':
+      return `Matches ${rule.value}`;
   }
 }
 
@@ -111,6 +113,17 @@ export function toViewRows(rows: ComparisonRow[], catalog: NameCatalog): ViewRow
         name: target.name,
         parent: null,
         category: target.category,
+        values: rules.map((rule) => rule && describeRule(rule, undefined)),
+      };
+    }
+    if (target.type === 'customProfile') {
+      const path = [target.key].flat();
+      return {
+        status,
+        id: `${target.payloadType}/${path.join('.')}`,
+        name: path.map(humanize).join(' > '),
+        parent: null,
+        category: `Custom profile > ${target.payloadType}`,
         values: rules.map((rule) => rule && describeRule(rule, undefined)),
       };
     }

@@ -1,0 +1,390 @@
+{
+  "schemaVersion": 1,
+  "baseline": {
+    "id": "msft-edge-intune",
+    "name": "Microsoft Security Baseline for Microsoft Edge - v139",
+    "version": "139",
+    "retrieved": "2026-12-11"
+  },
+  "pack": "msft-edge-intune",
+  "policies": [
+    "W11_D_MSFT_MicrosoftEdge_PROD"
+  ],
+  "recommendations": [
+    {
+      "ref": "TypoProtection.1",
+      "target": {
+        "type": "settingsCatalog",
+        "id": "device_vendor_msft_policy_config_microsoft_edgev96~policy~microsoft_edge~typosquattingchecker_typosquattingcheckerenabled"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "device_vendor_msft_policy_config_microsoft_edgev96~policy~microsoft_edge~typosquattingchecker_typosquattingcheckerenabled_1"
+      },
+      "test": {
+        "severity": "Medium",
+        "name": "Configure Edge Website Typo Protection",
+        "valueName": "Enabled",
+        "categoryPath": "Microsoft Edge > Edge Website Typo Protection settings",
+        "platform": "windows10"
+      }
+    },
+    {
+      "ref": "Extensions.1",
+      "target": {
+        "type": "settingsCatalog",
+        "id": "device_vendor_msft_policy_config_microsoft_edge~policy~microsoft_edge~extensions_extensioninstallblocklist"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "device_vendor_msft_policy_config_microsoft_edge~policy~microsoft_edge~extensions_extensioninstallblocklist_1"
+      },
+      "children": [
+        {
+          "id": "device_vendor_msft_policy_config_microsoft_edge~policy~microsoft_edge~extensions_extensioninstallblocklist_extensioninstallblocklistdesc",
+          "rule": {
+            "op": "equals",
+            "value": "*"
+          },
+          "name": "Extension IDs the user should be prevented from installing (or * for all) (Device)",
+          "valueName": "*"
+        }
+      ],
+      "test": {
+        "severity": "Medium",
+        "name": "Control which extensions cannot be installed",
+        "valueName": "Enabled",
+        "categoryPath": "Microsoft Edge > Extensions",
+        "platform": "windows10"
+      }
+    },
+    {
+      "ref": "HTTPAuthentication.1",
+      "target": {
+        "type": "settingsCatalog",
+        "id": "device_vendor_msft_policy_config_microsoft_edgev88.0.705.23~policy~microsoft_edge~httpauthentication_basicauthoverhttpenabled"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "device_vendor_msft_policy_config_microsoft_edgev88.0.705.23~policy~microsoft_edge~httpauthentication_basicauthoverhttpenabled_0"
+      },
+      "test": {
+        "severity": "Medium",
+        "name": "Allow Basic authentication for HTTP",
+        "valueName": "Disabled",
+        "categoryPath": "Microsoft Edge > HTTP authentication",
+        "platform": "windows10"
+      }
+    },
+    {
+      "ref": "HTTPAuthentication.2",
+      "target": {
+        "type": "settingsCatalog",
+        "id": "device_vendor_msft_policy_config_microsoft_edge~policy~microsoft_edge~httpauthentication_authschemes"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "device_vendor_msft_policy_config_microsoft_edge~policy~microsoft_edge~httpauthentication_authschemes_1"
+      },
+      "children": [
+        {
+          "id": "device_vendor_msft_policy_config_microsoft_edge~policy~microsoft_edge~httpauthentication_authschemes_authschemes",
+          "rule": {
+            "op": "equals",
+            "value": "ntlm,negotiate"
+          },
+          "name": "Supported authentication schemes (Device)",
+          "valueName": "ntlm,negotiate"
+        }
+      ],
+      "test": {
+        "severity": "Medium",
+        "name": "Supported authentication schemes",
+        "valueName": "Enabled",
+        "categoryPath": "Microsoft Edge > HTTP authentication",
+        "platform": "windows10"
+      }
+    },
+    {
+      "ref": "NativeMessaging.1",
+      "target": {
+        "type": "settingsCatalog",
+        "id": "device_vendor_msft_policy_config_microsoft_edge~policy~microsoft_edge~nativemessaging_nativemessaginguserlevelhosts"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "device_vendor_msft_policy_config_microsoft_edge~policy~microsoft_edge~nativemessaging_nativemessaginguserlevelhosts_0"
+      },
+      "test": {
+        "severity": "Medium",
+        "name": "Allow user-level native messaging hosts (installed without admin permissions)",
+        "valueName": "Disabled",
+        "categoryPath": "Microsoft Edge > Native Messaging",
+        "platform": "windows10"
+      }
+    },
+    {
+      "ref": "SmartScreen.1",
+      "target": {
+        "type": "settingsCatalog",
+        "id": "device_vendor_msft_policy_config_microsoft_edge~policy~microsoft_edge~smartscreen_smartscreenenabled"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "device_vendor_msft_policy_config_microsoft_edge~policy~microsoft_edge~smartscreen_smartscreenenabled_1"
+      },
+      "test": {
+        "severity": "Medium",
+        "name": "Configure Microsoft Defender SmartScreen",
+        "valueName": "Enabled",
+        "categoryPath": "Microsoft Edge > SmartScreen settings",
+        "platform": "windows10"
+      }
+    },
+    {
+      "ref": "SmartScreen.2",
+      "target": {
+        "type": "settingsCatalog",
+        "id": "device_vendor_msft_policy_config_microsoft_edgev80diff~policy~microsoft_edge~smartscreen_smartscreenpuaenabled"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "device_vendor_msft_policy_config_microsoft_edgev80diff~policy~microsoft_edge~smartscreen_smartscreenpuaenabled_1"
+      },
+      "test": {
+        "severity": "Medium",
+        "name": "Configure Microsoft Defender SmartScreen to block potentially unwanted apps",
+        "valueName": "Enabled",
+        "categoryPath": "Microsoft Edge > SmartScreen settings",
+        "platform": "windows10"
+      }
+    },
+    {
+      "ref": "SmartScreen.3",
+      "target": {
+        "type": "settingsCatalog",
+        "id": "device_vendor_msft_policy_config_microsoft_edge~policy~microsoft_edge~smartscreen_preventsmartscreenpromptoverride"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "device_vendor_msft_policy_config_microsoft_edge~policy~microsoft_edge~smartscreen_preventsmartscreenpromptoverride_1"
+      },
+      "test": {
+        "severity": "Medium",
+        "name": "Prevent bypassing Microsoft Defender SmartScreen prompts for sites",
+        "valueName": "Enabled",
+        "categoryPath": "Microsoft Edge > SmartScreen settings",
+        "platform": "windows10"
+      }
+    },
+    {
+      "ref": "SmartScreen.4",
+      "target": {
+        "type": "settingsCatalog",
+        "id": "device_vendor_msft_policy_config_microsoft_edge~policy~microsoft_edge~smartscreen_preventsmartscreenpromptoverrideforfiles"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "device_vendor_msft_policy_config_microsoft_edge~policy~microsoft_edge~smartscreen_preventsmartscreenpromptoverrideforfiles_1"
+      },
+      "test": {
+        "severity": "Medium",
+        "name": "Prevent bypassing of Microsoft Defender SmartScreen warnings about downloads",
+        "valueName": "Enabled",
+        "categoryPath": "Microsoft Edge > SmartScreen settings",
+        "platform": "windows10"
+      }
+    },
+    {
+      "ref": "MicrosoftEdge.1",
+      "target": {
+        "type": "settingsCatalog",
+        "id": "device_vendor_msft_policy_config_microsoft_edgev92~policy~microsoft_edge_internetexplorerintegrationreloadiniemodeallowed"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "device_vendor_msft_policy_config_microsoft_edgev92~policy~microsoft_edge_internetexplorerintegrationreloadiniemodeallowed_0"
+      },
+      "test": {
+        "severity": "Medium",
+        "name": "Allow unconfigured sites to be reloaded in Internet Explorer mode",
+        "valueName": "Disabled",
+        "categoryPath": "Microsoft Edge",
+        "platform": "windows10"
+      }
+    },
+    {
+      "ref": "MicrosoftEdge.2",
+      "target": {
+        "type": "settingsCatalog",
+        "id": "device_vendor_msft_policy_config_microsoft_edge~policy~microsoft_edge_sslerroroverrideallowed"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "device_vendor_msft_policy_config_microsoft_edge~policy~microsoft_edge_sslerroroverrideallowed_0"
+      },
+      "test": {
+        "severity": "Medium",
+        "name": "Allow users to proceed from the HTTPS warning page",
+        "valueName": "Disabled",
+        "categoryPath": "Microsoft Edge",
+        "platform": "windows10"
+      }
+    },
+    {
+      "ref": "MicrosoftEdge.3",
+      "target": {
+        "type": "settingsCatalog",
+        "id": "device_vendor_msft_policy_config_microsoft_edgev117~policy~microsoft_edge_internetexplorerintegrationzoneidentifiermhtfileallowed"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "device_vendor_msft_policy_config_microsoft_edgev117~policy~microsoft_edge_internetexplorerintegrationzoneidentifiermhtfileallowed_0"
+      },
+      "test": {
+        "severity": "Medium",
+        "name": "Automatically open downloaded MHT or MHTML files from the web in Internet Explorer mode",
+        "valueName": "Disabled",
+        "categoryPath": "Microsoft Edge",
+        "platform": "windows10"
+      }
+    },
+    {
+      "ref": "MicrosoftEdge.4",
+      "target": {
+        "type": "settingsCatalog",
+        "id": "device_vendor_msft_policy_config_microsoft_edgev128~policy~microsoft_edge_dynamiccodesettings"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "device_vendor_msft_policy_config_microsoft_edgev128~policy~microsoft_edge_dynamiccodesettings_1"
+      },
+      "children": [
+        {
+          "id": "device_vendor_msft_policy_config_microsoft_edgev128~policy~microsoft_edge_dynamiccodesettings_dynamiccodesettings",
+          "rule": {
+            "op": "equals",
+            "value": "device_vendor_msft_policy_config_microsoft_edgev128~policy~microsoft_edge_dynamiccodesettings_dynamiccodesettings_1"
+          },
+          "name": "Dynamic Code Settings (Device)",
+          "valueName": "Prevent the browser process from creating dynamic code"
+        }
+      ],
+      "test": {
+        "severity": "Medium",
+        "name": "Dynamic Code Settings",
+        "valueName": "Enabled",
+        "categoryPath": "Microsoft Edge",
+        "platform": "windows10"
+      }
+    },
+    {
+      "ref": "MicrosoftEdge.5",
+      "target": {
+        "type": "settingsCatalog",
+        "id": "device_vendor_msft_policy_config_microsoft_edgev128.1~policy~microsoft_edge_applicationboundencryptionenabled"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "device_vendor_msft_policy_config_microsoft_edgev128.1~policy~microsoft_edge_applicationboundencryptionenabled_1"
+      },
+      "test": {
+        "severity": "Medium",
+        "name": "Enable Application Bound Encryption",
+        "valueName": "Enabled",
+        "categoryPath": "Microsoft Edge",
+        "platform": "windows10"
+      }
+    },
+    {
+      "ref": "MicrosoftEdge.6",
+      "target": {
+        "type": "settingsCatalog",
+        "id": "device_vendor_msft_policy_config_microsoft_edgev95~policy~microsoft_edge_browserlegacyextensionpointsblockingenabled"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "device_vendor_msft_policy_config_microsoft_edgev95~policy~microsoft_edge_browserlegacyextensionpointsblockingenabled_1"
+      },
+      "test": {
+        "severity": "Medium",
+        "name": "Enable browser legacy extension point blocking",
+        "valueName": "Enabled",
+        "categoryPath": "Microsoft Edge",
+        "platform": "windows10"
+      }
+    },
+    {
+      "ref": "MicrosoftEdge.7",
+      "target": {
+        "type": "settingsCatalog",
+        "id": "device_vendor_msft_policy_config_microsoft_edge~policy~microsoft_edge_siteperprocess"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "device_vendor_msft_policy_config_microsoft_edge~policy~microsoft_edge_siteperprocess_1"
+      },
+      "test": {
+        "severity": "Medium",
+        "name": "Enable site isolation for every site",
+        "valueName": "Enabled",
+        "categoryPath": "Microsoft Edge",
+        "platform": "windows10"
+      }
+    },
+    {
+      "ref": "MicrosoftEdge.8",
+      "target": {
+        "type": "settingsCatalog",
+        "id": "device_vendor_msft_policy_config_microsoft_edgev96~policy~microsoft_edge_internetexplorermodetoolbarbuttonenabled"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "device_vendor_msft_policy_config_microsoft_edgev96~policy~microsoft_edge_internetexplorermodetoolbarbuttonenabled_0"
+      },
+      "test": {
+        "severity": "Medium",
+        "name": "Show the Reload in Internet Explorer mode button in the toolbar",
+        "valueName": "Disabled",
+        "categoryPath": "Microsoft Edge",
+        "platform": "windows10"
+      }
+    },
+    {
+      "ref": "MicrosoftEdge.9",
+      "target": {
+        "type": "settingsCatalog",
+        "id": "device_vendor_msft_policy_config_microsoft_edgev111~policy~microsoft_edge_sharedarraybufferunrestrictedaccessallowed"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "device_vendor_msft_policy_config_microsoft_edgev111~policy~microsoft_edge_sharedarraybufferunrestrictedaccessallowed_0"
+      },
+      "test": {
+        "severity": "Medium",
+        "name": "Specifies whether SharedArrayBuffers can be used in a non cross-origin-isolated context",
+        "valueName": "Disabled",
+        "categoryPath": "Microsoft Edge",
+        "platform": "windows10"
+      }
+    },
+    {
+      "ref": "MicrosoftEdge.10",
+      "target": {
+        "type": "settingsCatalog",
+        "id": "device_vendor_msft_policy_config_microsoft_edgev139~policy~microsoft_edge_enableunsafeswiftshader"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "device_vendor_msft_policy_config_microsoft_edgev139~policy~microsoft_edge_enableunsafeswiftshader_0"
+      },
+      "test": {
+        "severity": "Medium",
+        "name": "Allow software WebGL fallback using SwiftShader",
+        "valueName": "Disabled",
+        "categoryPath": "Microsoft Edge",
+        "platform": "windows10"
+      }
+    }
+  ]
+}

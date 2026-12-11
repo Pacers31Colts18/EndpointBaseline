@@ -1,0 +1,2996 @@
+{
+  "schemaVersion": 1,
+  "pack": "dod-macos-intune",
+  "baseline": {
+    "id": "dod-macos27-stig",
+    "name": "DoD Apple macOS 27 STIG",
+    "version": "1.1",
+    "retrieved": "2026-12-10"
+  },
+  "recommendations": [
+    {
+      "ref": "APPL-27-000001",
+      "target": {
+        "type": "customProfile",
+        "payloadType": "com.apple.applicationaccess",
+        "key": "allowAutoUnlock"
+      },
+      "rule": {
+        "op": "equals",
+        "value": false
+      },
+      "test": {
+        "severity": "Medium",
+        "name": "Unlock with Apple Watch",
+        "valueName": "Disabled",
+        "area": "Session lock"
+      }
+    },
+    {
+      "ref": "APPL-27-000002",
+      "target": {
+        "type": "customProfile",
+        "payloadType": "com.apple.screensaver",
+        "key": "askForPassword"
+      },
+      "rule": {
+        "op": "equals",
+        "value": true
+      },
+      "test": {
+        "severity": "Medium",
+        "name": "Password to unlock the screen saver",
+        "valueName": "Required",
+        "area": "Session lock"
+      }
+    },
+    {
+      "ref": "APPL-27-000003",
+      "target": {
+        "type": "customProfile",
+        "payloadType": "com.apple.screensaver",
+        "key": "askForPasswordDelay"
+      },
+      "rule": {
+        "op": "atMost",
+        "value": 5
+      },
+      "test": {
+        "severity": "Medium",
+        "name": "Screen saver password delay",
+        "valueName": "5 seconds",
+        "area": "Session lock"
+      }
+    },
+    {
+      "ref": "APPL-27-000005",
+      "target": {
+        "type": "customProfile",
+        "payloadType": "com.apple.security.smartcard",
+        "key": "tokenRemovalAction"
+      },
+      "rule": {
+        "op": "equals",
+        "value": 1
+      },
+      "test": {
+        "severity": "Medium",
+        "name": "Action when a smart token is removed",
+        "valueName": "Lock the session",
+        "area": "Smart card"
+      }
+    },
+    {
+      "ref": "APPL-27-000007",
+      "target": {
+        "type": "customProfile",
+        "payloadType": "com.apple.dock",
+        "key": "wvous-bl-corner"
+      },
+      "rule": {
+        "op": "equals",
+        "value": 0
+      },
+      "test": {
+        "severity": "Medium",
+        "name": "Hot corners",
+        "valueName": "Disabled",
+        "area": "Session lock"
+      }
+    },
+    {
+      "ref": "APPL-27-000007",
+      "target": {
+        "type": "customProfile",
+        "payloadType": "com.apple.dock",
+        "key": "wvous-br-corner"
+      },
+      "rule": {
+        "op": "equals",
+        "value": 0
+      },
+      "test": {
+        "severity": "Medium",
+        "name": "Hot corners",
+        "valueName": "Disabled",
+        "area": "Session lock"
+      }
+    },
+    {
+      "ref": "APPL-27-000007",
+      "target": {
+        "type": "customProfile",
+        "payloadType": "com.apple.dock",
+        "key": "wvous-tl-corner"
+      },
+      "rule": {
+        "op": "equals",
+        "value": 0
+      },
+      "test": {
+        "severity": "Medium",
+        "name": "Hot corners",
+        "valueName": "Disabled",
+        "area": "Session lock"
+      }
+    },
+    {
+      "ref": "APPL-27-000007",
+      "target": {
+        "type": "customProfile",
+        "payloadType": "com.apple.dock",
+        "key": "wvous-tr-corner"
+      },
+      "rule": {
+        "op": "equals",
+        "value": 0
+      },
+      "test": {
+        "severity": "Medium",
+        "name": "Hot corners",
+        "valueName": "Disabled",
+        "area": "Session lock"
+      }
+    },
+    {
+      "ref": "APPL-27-000009",
+      "target": {
+        "type": "customProfile",
+        "payloadType": "com.apple.loginwindow",
+        "key": "AdminHostInfo"
+      },
+      "rule": {
+        "op": "equals",
+        "value": -1
+      },
+      "test": {
+        "severity": "Medium",
+        "name": "Host information at the login window",
+        "valueName": "Hidden",
+        "area": "Login window"
+      }
+    },
+    {
+      "ref": "APPL-27-000012",
+      "target": {
+        "type": "manual",
+        "category": "Accounts",
+        "name": "Temporary and emergency account removal"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "within 72 hours"
+      },
+      "test": {
+        "severity": "Medium",
+        "skipReason": "Set by a local password policy or a directory service, not by a configuration profile; the pack reads only Intune custom profiles."
+      }
+    },
+    {
+      "ref": "APPL-27-000014",
+      "target": {
+        "type": "customProfile",
+        "payloadType": "com.apple.timed",
+        "key": "TMAutomaticTimeOnlyEnabled"
+      },
+      "rule": {
+        "op": "equals",
+        "value": true
+      },
+      "test": {
+        "severity": "Medium",
+        "name": "Automatic time setting",
+        "valueName": "Enforced",
+        "area": "Time"
+      }
+    },
+    {
+      "ref": "APPL-27-000022",
+      "target": {
+        "type": "customProfile",
+        "payloadType": "com.apple.mobiledevice.passwordpolicy",
+        "key": "maxFailedAttempts"
+      },
+      "rule": {
+        "op": "matches",
+        "value": "^[1-3]$"
+      },
+      "test": {
+        "severity": "Medium",
+        "name": "Failed login attempts allowed",
+        "valueName": "3 or fewer",
+        "area": "Password policy"
+      }
+    },
+    {
+      "ref": "APPL-27-000023",
+      "target": {
+        "type": "manual",
+        "category": "SSH",
+        "name": "Notice and consent banner text for remote login"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "the DoW banner"
+      },
+      "test": {
+        "severity": "Medium",
+        "skipReason": "Set on the Mac by a script or terminal command, not by a configuration profile; the pack reads only Intune custom profiles."
+      }
+    },
+    {
+      "ref": "APPL-27-000024",
+      "target": {
+        "type": "manual",
+        "category": "SSH",
+        "name": "SSH banner"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "shown before login"
+      },
+      "test": {
+        "severity": "Medium",
+        "skipReason": "Set on the Mac by a script or terminal command, not by a configuration profile; the pack reads only Intune custom profiles."
+      }
+    },
+    {
+      "ref": "APPL-27-000025",
+      "target": {
+        "type": "manual",
+        "category": "Login window",
+        "name": "Notice and consent banner at the login window"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "the DoW banner"
+      },
+      "test": {
+        "severity": "Medium",
+        "skipReason": "Set on the Mac by a script or terminal command, not by a configuration profile; the pack reads only Intune custom profiles."
+      }
+    },
+    {
+      "ref": "APPL-27-000030",
+      "target": {
+        "type": "manual",
+        "category": "Audit",
+        "name": "Access control lists on audit log files"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "None"
+      },
+      "test": {
+        "severity": "Medium",
+        "skipReason": "Set on the Mac by a script or terminal command, not by a configuration profile; the pack reads only Intune custom profiles."
+      }
+    },
+    {
+      "ref": "APPL-27-000031",
+      "target": {
+        "type": "manual",
+        "category": "Audit",
+        "name": "Access control lists on the audit log folder"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "None"
+      },
+      "test": {
+        "severity": "Medium",
+        "skipReason": "Set on the Mac by a script or terminal command, not by a configuration profile; the pack reads only Intune custom profiles."
+      }
+    },
+    {
+      "ref": "APPL-27-000033",
+      "target": {
+        "type": "customProfile",
+        "payloadType": "com.apple.loginwindow",
+        "key": "DisableFDEAutoLogin"
+      },
+      "rule": {
+        "op": "equals",
+        "value": true
+      },
+      "test": {
+        "severity": "Medium",
+        "name": "FileVault automatic login",
+        "valueName": "Disabled",
+        "area": "Login window"
+      }
+    },
+    {
+      "ref": "APPL-27-000051",
+      "target": {
+        "type": "manual",
+        "category": "SSH",
+        "name": "SSH server client alive interval"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "900"
+      },
+      "test": {
+        "severity": "Medium",
+        "skipReason": "Set on the Mac by a script or terminal command, not by a configuration profile; the pack reads only Intune custom profiles."
+      }
+    },
+    {
+      "ref": "APPL-27-000052",
+      "target": {
+        "type": "manual",
+        "category": "SSH",
+        "name": "SSH server client alive count"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "1"
+      },
+      "test": {
+        "severity": "Medium",
+        "skipReason": "Set on the Mac by a script or terminal command, not by a configuration profile; the pack reads only Intune custom profiles."
+      }
+    },
+    {
+      "ref": "APPL-27-000053",
+      "target": {
+        "type": "manual",
+        "category": "SSH",
+        "name": "SSH server login grace time"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "30"
+      },
+      "test": {
+        "severity": "Medium",
+        "skipReason": "Set on the Mac by a script or terminal command, not by a configuration profile; the pack reads only Intune custom profiles."
+      }
+    },
+    {
+      "ref": "APPL-27-000054",
+      "target": {
+        "type": "manual",
+        "category": "SSH",
+        "name": "SSH server ciphers"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "FIPS-compliant only"
+      },
+      "test": {
+        "severity": "High",
+        "skipReason": "Set on the Mac by a script or terminal command, not by a configuration profile; the pack reads only Intune custom profiles."
+      }
+    },
+    {
+      "ref": "APPL-27-000057",
+      "target": {
+        "type": "manual",
+        "category": "SSH",
+        "name": "SSH client ciphers"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "FIPS-compliant only"
+      },
+      "test": {
+        "severity": "High",
+        "skipReason": "Set on the Mac by a script or terminal command, not by a configuration profile; the pack reads only Intune custom profiles."
+      }
+    },
+    {
+      "ref": "APPL-27-000060",
+      "target": {
+        "type": "customProfile",
+        "payloadType": "com.apple.mobiledevice.passwordpolicy",
+        "key": "minutesUntilFailedLoginReset"
+      },
+      "rule": {
+        "op": "atLeast",
+        "value": 15
+      },
+      "test": {
+        "severity": "Medium",
+        "name": "Account lockout time",
+        "valueName": "15 minutes",
+        "area": "Password policy"
+      }
+    },
+    {
+      "ref": "APPL-27-000070",
+      "target": {
+        "type": "customProfile",
+        "payloadType": "com.apple.screensaver",
+        "key": "idleTime"
+      },
+      "rule": {
+        "op": "matches",
+        "value": "^([1-9][0-9]?|[1-8][0-9]{2}|900)$"
+      },
+      "test": {
+        "severity": "Medium",
+        "name": "Screen saver idle time",
+        "valueName": "900 seconds or less",
+        "area": "Session lock"
+      }
+    },
+    {
+      "ref": "APPL-27-000090",
+      "target": {
+        "type": "customProfile",
+        "payloadType": "com.apple.loginwindow",
+        "key": "screenUnlockMode"
+      },
+      "rule": {
+        "op": "equals",
+        "value": 1
+      },
+      "test": {
+        "severity": "Medium",
+        "name": "Unlocking another user's session",
+        "valueName": "Disabled",
+        "area": "Session lock"
+      }
+    },
+    {
+      "ref": "APPL-27-000100",
+      "target": {
+        "type": "manual",
+        "category": "Accounts",
+        "name": "Root login"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "Disabled"
+      },
+      "test": {
+        "severity": "Medium",
+        "skipReason": "Set on the Mac by a script or terminal command, not by a configuration profile; the pack reads only Intune custom profiles."
+      }
+    },
+    {
+      "ref": "APPL-27-000110",
+      "target": {
+        "type": "manual",
+        "category": "SSH",
+        "name": "SSH client server alive interval"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "900"
+      },
+      "test": {
+        "severity": "Medium",
+        "skipReason": "Set on the Mac by a script or terminal command, not by a configuration profile; the pack reads only Intune custom profiles."
+      }
+    },
+    {
+      "ref": "APPL-27-000120",
+      "target": {
+        "type": "manual",
+        "category": "SSH",
+        "name": "SSH server inactive channel timeout"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "900"
+      },
+      "test": {
+        "severity": "Medium",
+        "skipReason": "Set on the Mac by a script or terminal command, not by a configuration profile; the pack reads only Intune custom profiles."
+      }
+    },
+    {
+      "ref": "APPL-27-000130",
+      "target": {
+        "type": "manual",
+        "category": "SSH",
+        "name": "SSH server unused connection timeout"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "900"
+      },
+      "test": {
+        "severity": "Medium",
+        "skipReason": "Set on the Mac by a script or terminal command, not by a configuration profile; the pack reads only Intune custom profiles."
+      }
+    },
+    {
+      "ref": "APPL-27-000140",
+      "target": {
+        "type": "manual",
+        "category": "SSH",
+        "name": "SSH client server alive count"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "0"
+      },
+      "test": {
+        "severity": "Medium",
+        "skipReason": "Set on the Mac by a script or terminal command, not by a configuration profile; the pack reads only Intune custom profiles."
+      }
+    },
+    {
+      "ref": "APPL-27-000160",
+      "target": {
+        "type": "customProfile",
+        "payloadType": ".GlobalPreferences",
+        "key": "com.apple.autologout.AutoLogOutDelay"
+      },
+      "rule": {
+        "op": "equals",
+        "value": 86400
+      },
+      "test": {
+        "severity": "Medium",
+        "name": "Automatic logout delay",
+        "valueName": "86400 seconds",
+        "area": "Session lock"
+      }
+    },
+    {
+      "ref": "APPL-27-000170",
+      "target": {
+        "type": "customProfile",
+        "payloadType": "com.apple.MCX",
+        "key": "timeServer"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "time.nist.gov"
+      },
+      "test": {
+        "severity": "Medium",
+        "name": "Time server",
+        "valueName": "a NIST time server",
+        "area": "Time"
+      }
+    },
+    {
+      "ref": "APPL-27-000180",
+      "target": {
+        "type": "manual",
+        "category": "Time",
+        "name": "Time synchronization service"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "Running"
+      },
+      "test": {
+        "severity": "Medium",
+        "skipReason": "Set on the Mac by a script or terminal command, not by a configuration profile; the pack reads only Intune custom profiles."
+      }
+    },
+    {
+      "ref": "APPL-27-000190",
+      "target": {
+        "type": "manual",
+        "category": "Privilege escalation",
+        "name": "sudo logging"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "Enabled"
+      },
+      "test": {
+        "severity": "Medium",
+        "skipReason": "Set on the Mac by a script or terminal command, not by a configuration profile; the pack reads only Intune custom profiles."
+      }
+    },
+    {
+      "ref": "APPL-27-001001",
+      "target": {
+        "type": "manual",
+        "category": "Audit",
+        "name": "Auditing of administrative actions"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "Enabled"
+      },
+      "test": {
+        "severity": "Medium",
+        "skipReason": "Set on the Mac by a script or terminal command, not by a configuration profile; the pack reads only Intune custom profiles."
+      }
+    },
+    {
+      "ref": "APPL-27-001002",
+      "target": {
+        "type": "manual",
+        "category": "Audit",
+        "name": "Auditing of logins and logouts"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "Enabled"
+      },
+      "test": {
+        "severity": "Medium",
+        "skipReason": "Set on the Mac by a script or terminal command, not by a configuration profile; the pack reads only Intune custom profiles."
+      }
+    },
+    {
+      "ref": "APPL-27-001003",
+      "target": {
+        "type": "manual",
+        "category": "Audit",
+        "name": "Security auditing service"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "Running"
+      },
+      "test": {
+        "severity": "Medium",
+        "skipReason": "Set on the Mac by a script or terminal command, not by a configuration profile; the pack reads only Intune custom profiles."
+      }
+    },
+    {
+      "ref": "APPL-27-001012",
+      "target": {
+        "type": "manual",
+        "category": "Audit",
+        "name": "Audit log file owner"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "root"
+      },
+      "test": {
+        "severity": "Medium",
+        "skipReason": "Set on the Mac by a script or terminal command, not by a configuration profile; the pack reads only Intune custom profiles."
+      }
+    },
+    {
+      "ref": "APPL-27-001013",
+      "target": {
+        "type": "manual",
+        "category": "Audit",
+        "name": "Audit log folder owner"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "root"
+      },
+      "test": {
+        "severity": "Medium",
+        "skipReason": "Set on the Mac by a script or terminal command, not by a configuration profile; the pack reads only Intune custom profiles."
+      }
+    },
+    {
+      "ref": "APPL-27-001014",
+      "target": {
+        "type": "manual",
+        "category": "Audit",
+        "name": "Audit log file group"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "wheel"
+      },
+      "test": {
+        "severity": "Medium",
+        "skipReason": "Set on the Mac by a script or terminal command, not by a configuration profile; the pack reads only Intune custom profiles."
+      }
+    },
+    {
+      "ref": "APPL-27-001015",
+      "target": {
+        "type": "manual",
+        "category": "Audit",
+        "name": "Audit log folder group"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "wheel"
+      },
+      "test": {
+        "severity": "Medium",
+        "skipReason": "Set on the Mac by a script or terminal command, not by a configuration profile; the pack reads only Intune custom profiles."
+      }
+    },
+    {
+      "ref": "APPL-27-001016",
+      "target": {
+        "type": "manual",
+        "category": "Audit",
+        "name": "Audit log file mode"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "440 or stricter"
+      },
+      "test": {
+        "severity": "Medium",
+        "skipReason": "Set on the Mac by a script or terminal command, not by a configuration profile; the pack reads only Intune custom profiles."
+      }
+    },
+    {
+      "ref": "APPL-27-001017",
+      "target": {
+        "type": "manual",
+        "category": "Audit",
+        "name": "Audit log folder mode"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "700 or stricter"
+      },
+      "test": {
+        "severity": "Medium",
+        "skipReason": "Set on the Mac by a script or terminal command, not by a configuration profile; the pack reads only Intune custom profiles."
+      }
+    },
+    {
+      "ref": "APPL-27-001020",
+      "target": {
+        "type": "manual",
+        "category": "Audit",
+        "name": "Auditing of attribute deletions"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "Enabled"
+      },
+      "test": {
+        "severity": "Medium",
+        "skipReason": "Set on the Mac by a script or terminal command, not by a configuration profile; the pack reads only Intune custom profiles."
+      }
+    },
+    {
+      "ref": "APPL-27-001021",
+      "target": {
+        "type": "manual",
+        "category": "Audit",
+        "name": "Auditing of attribute changes"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "Enabled"
+      },
+      "test": {
+        "severity": "Medium",
+        "skipReason": "Set on the Mac by a script or terminal command, not by a configuration profile; the pack reads only Intune custom profiles."
+      }
+    },
+    {
+      "ref": "APPL-27-001022",
+      "target": {
+        "type": "manual",
+        "category": "Audit",
+        "name": "Auditing of failed reads"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "Enabled"
+      },
+      "test": {
+        "severity": "Medium",
+        "skipReason": "Set on the Mac by a script or terminal command, not by a configuration profile; the pack reads only Intune custom profiles."
+      }
+    },
+    {
+      "ref": "APPL-27-001023",
+      "target": {
+        "type": "manual",
+        "category": "Audit",
+        "name": "Auditing of failed writes"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "Enabled"
+      },
+      "test": {
+        "severity": "Medium",
+        "skipReason": "Set on the Mac by a script or terminal command, not by a configuration profile; the pack reads only Intune custom profiles."
+      }
+    },
+    {
+      "ref": "APPL-27-001024",
+      "target": {
+        "type": "manual",
+        "category": "Audit",
+        "name": "Auditing of failed program execution"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "Enabled"
+      },
+      "test": {
+        "severity": "Medium",
+        "skipReason": "Set on the Mac by a script or terminal command, not by a configuration profile; the pack reads only Intune custom profiles."
+      }
+    },
+    {
+      "ref": "APPL-27-001029",
+      "target": {
+        "type": "manual",
+        "category": "Audit",
+        "name": "Audit record retention"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "7 days"
+      },
+      "test": {
+        "severity": "Low",
+        "skipReason": "Set on the Mac by a script or terminal command, not by a configuration profile; the pack reads only Intune custom profiles."
+      }
+    },
+    {
+      "ref": "APPL-27-001030",
+      "target": {
+        "type": "manual",
+        "category": "Audit",
+        "name": "Audit storage free space warning"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "25 percent"
+      },
+      "test": {
+        "severity": "Medium",
+        "skipReason": "Set on the Mac by a script or terminal command, not by a configuration profile; the pack reads only Intune custom profiles."
+      }
+    },
+    {
+      "ref": "APPL-27-001031",
+      "target": {
+        "type": "manual",
+        "category": "Audit",
+        "name": "Audit failure notification"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "Enabled"
+      },
+      "test": {
+        "severity": "Medium",
+        "skipReason": "Set on the Mac by a script or terminal command, not by a configuration profile; the pack reads only Intune custom profiles."
+      }
+    },
+    {
+      "ref": "APPL-27-001044",
+      "target": {
+        "type": "manual",
+        "category": "Audit",
+        "name": "Auditing of authentication events"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "Enabled"
+      },
+      "test": {
+        "severity": "Medium",
+        "skipReason": "Set on the Mac by a script or terminal command, not by a configuration profile; the pack reads only Intune custom profiles."
+      }
+    },
+    {
+      "ref": "APPL-27-001060",
+      "target": {
+        "type": "customProfile",
+        "payloadType": "com.apple.security.smartcard",
+        "key": "checkCertificateTrust"
+      },
+      "rule": {
+        "op": "equals",
+        "value": 2
+      },
+      "test": {
+        "severity": "Medium",
+        "name": "Smart card certificate trust check",
+        "valueName": "Moderate",
+        "area": "Smart card"
+      }
+    },
+    {
+      "ref": "APPL-27-001100",
+      "target": {
+        "type": "manual",
+        "category": "SSH",
+        "name": "Root login over SSH"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "Disabled"
+      },
+      "test": {
+        "severity": "Medium",
+        "skipReason": "Set on the Mac by a script or terminal command, not by a configuration profile; the pack reads only Intune custom profiles."
+      }
+    },
+    {
+      "ref": "APPL-27-001110",
+      "target": {
+        "type": "manual",
+        "category": "Audit",
+        "name": "audit_control file group"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "wheel"
+      },
+      "test": {
+        "severity": "Medium",
+        "skipReason": "Set on the Mac by a script or terminal command, not by a configuration profile; the pack reads only Intune custom profiles."
+      }
+    },
+    {
+      "ref": "APPL-27-001120",
+      "target": {
+        "type": "manual",
+        "category": "Audit",
+        "name": "audit_control file owner"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "root"
+      },
+      "test": {
+        "severity": "Medium",
+        "skipReason": "Set on the Mac by a script or terminal command, not by a configuration profile; the pack reads only Intune custom profiles."
+      }
+    },
+    {
+      "ref": "APPL-27-001130",
+      "target": {
+        "type": "manual",
+        "category": "Audit",
+        "name": "audit_control file mode"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "440 or stricter"
+      },
+      "test": {
+        "severity": "Medium",
+        "skipReason": "Set on the Mac by a script or terminal command, not by a configuration profile; the pack reads only Intune custom profiles."
+      }
+    },
+    {
+      "ref": "APPL-27-001140",
+      "target": {
+        "type": "manual",
+        "category": "Audit",
+        "name": "Access control lists on audit_control"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "None"
+      },
+      "test": {
+        "severity": "Medium",
+        "skipReason": "Set on the Mac by a script or terminal command, not by a configuration profile; the pack reads only Intune custom profiles."
+      }
+    },
+    {
+      "ref": "APPL-27-001150",
+      "target": {
+        "type": "manual",
+        "category": "SSH",
+        "name": "SSH password authentication"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "Disabled"
+      },
+      "test": {
+        "severity": "High",
+        "skipReason": "Set on the Mac by a script or terminal command, not by a configuration profile; the pack reads only Intune custom profiles."
+      }
+    },
+    {
+      "ref": "APPL-27-002001",
+      "target": {
+        "type": "manual",
+        "category": "Network and sharing",
+        "name": "SMB file sharing"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "Disabled"
+      },
+      "test": {
+        "severity": "Medium",
+        "skipReason": "Set on the Mac by a script or terminal command, not by a configuration profile; the pack reads only Intune custom profiles."
+      }
+    },
+    {
+      "ref": "APPL-27-002003",
+      "target": {
+        "type": "manual",
+        "category": "Network and sharing",
+        "name": "NFS service"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "Disabled"
+      },
+      "test": {
+        "severity": "Medium",
+        "skipReason": "Set on the Mac by a script or terminal command, not by a configuration profile; the pack reads only Intune custom profiles."
+      }
+    },
+    {
+      "ref": "APPL-27-002004",
+      "target": {
+        "type": "manual",
+        "category": "Privacy",
+        "name": "Location Services"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "Disabled"
+      },
+      "test": {
+        "severity": "Medium",
+        "skipReason": "Set on the Mac by a script or terminal command, not by a configuration profile; the pack reads only Intune custom profiles."
+      }
+    },
+    {
+      "ref": "APPL-27-002005",
+      "target": {
+        "type": "customProfile",
+        "payloadType": "com.apple.mDNSResponder",
+        "key": "NoMulticastAdvertisements"
+      },
+      "rule": {
+        "op": "equals",
+        "value": true
+      },
+      "test": {
+        "severity": "Medium",
+        "name": "Bonjour multicast advertising",
+        "valueName": "Disabled",
+        "area": "Network and sharing"
+      }
+    },
+    {
+      "ref": "APPL-27-002006",
+      "target": {
+        "type": "manual",
+        "category": "Network and sharing",
+        "name": "UUCP service"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "Disabled"
+      },
+      "test": {
+        "severity": "Medium",
+        "skipReason": "Set on the Mac by a script or terminal command, not by a configuration profile; the pack reads only Intune custom profiles."
+      }
+    },
+    {
+      "ref": "APPL-27-002007",
+      "target": {
+        "type": "customProfile",
+        "payloadType": "com.apple.MCX",
+        "key": "forceInternetSharingOff"
+      },
+      "rule": {
+        "op": "equals",
+        "value": true
+      },
+      "test": {
+        "severity": "Medium",
+        "name": "Internet Sharing",
+        "valueName": "Disabled",
+        "area": "Network and sharing"
+      }
+    },
+    {
+      "ref": "APPL-27-002008",
+      "target": {
+        "type": "manual",
+        "category": "Network and sharing",
+        "name": "Built-in web server"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "Disabled"
+      },
+      "test": {
+        "severity": "Medium",
+        "skipReason": "Set on the Mac by a script or terminal command, not by a configuration profile; the pack reads only Intune custom profiles."
+      }
+    },
+    {
+      "ref": "APPL-27-002009",
+      "target": {
+        "type": "customProfile",
+        "payloadType": "com.apple.applicationaccess",
+        "key": "allowAirDrop"
+      },
+      "rule": {
+        "op": "equals",
+        "value": false
+      },
+      "test": {
+        "severity": "Medium",
+        "name": "AirDrop",
+        "valueName": "Disabled",
+        "area": "Network and sharing"
+      }
+    },
+    {
+      "ref": "APPL-27-002010",
+      "target": {
+        "type": "customProfile",
+        "payloadType": "com.apple.alr",
+        "key": [
+          "DenyList",
+          "SigningID"
+        ]
+      },
+      "rule": {
+        "op": "includes",
+        "values": [
+          "com.apple.FaceTime"
+        ]
+      },
+      "test": {
+        "severity": "Medium",
+        "name": "FaceTime",
+        "valueName": "Blocked",
+        "area": "Applications"
+      }
+    },
+    {
+      "ref": "APPL-27-002012",
+      "target": {
+        "type": "customProfile",
+        "payloadType": "com.apple.applicationaccess",
+        "key": "allowCloudCalendar"
+      },
+      "rule": {
+        "op": "equals",
+        "value": false
+      },
+      "test": {
+        "severity": "Medium",
+        "name": "iCloud Calendar",
+        "valueName": "Disabled",
+        "area": "iCloud"
+      }
+    },
+    {
+      "ref": "APPL-27-002013",
+      "target": {
+        "type": "customProfile",
+        "payloadType": "com.apple.applicationaccess",
+        "key": "allowCloudReminders"
+      },
+      "rule": {
+        "op": "equals",
+        "value": false
+      },
+      "test": {
+        "severity": "Medium",
+        "name": "iCloud Reminders",
+        "valueName": "Disabled",
+        "area": "iCloud"
+      }
+    },
+    {
+      "ref": "APPL-27-002014",
+      "target": {
+        "type": "customProfile",
+        "payloadType": "com.apple.applicationaccess",
+        "key": "allowCloudAddressBook"
+      },
+      "rule": {
+        "op": "equals",
+        "value": false
+      },
+      "test": {
+        "severity": "Medium",
+        "name": "iCloud Contacts",
+        "valueName": "Disabled",
+        "area": "iCloud"
+      }
+    },
+    {
+      "ref": "APPL-27-002015",
+      "target": {
+        "type": "customProfile",
+        "payloadType": "com.apple.applicationaccess",
+        "key": "allowCloudMail"
+      },
+      "rule": {
+        "op": "equals",
+        "value": false
+      },
+      "test": {
+        "severity": "Medium",
+        "name": "iCloud Mail",
+        "valueName": "Disabled",
+        "area": "iCloud"
+      }
+    },
+    {
+      "ref": "APPL-27-002016",
+      "target": {
+        "type": "customProfile",
+        "payloadType": "com.apple.applicationaccess",
+        "key": "allowCloudNotes"
+      },
+      "rule": {
+        "op": "equals",
+        "value": false
+      },
+      "test": {
+        "severity": "Medium",
+        "name": "iCloud Notes",
+        "valueName": "Disabled",
+        "area": "iCloud"
+      }
+    },
+    {
+      "ref": "APPL-27-002017",
+      "target": {
+        "type": "customProfile",
+        "payloadType": "com.apple.applicationaccess",
+        "key": "allowCamera"
+      },
+      "rule": {
+        "op": "equals",
+        "value": false
+      },
+      "test": {
+        "severity": "Medium",
+        "name": "Camera",
+        "valueName": "Disabled",
+        "area": "Applications"
+      }
+    },
+    {
+      "ref": "APPL-27-002020",
+      "target": {
+        "type": "customProfile",
+        "payloadType": "com.apple.applicationaccess",
+        "key": "allowAssistant"
+      },
+      "rule": {
+        "op": "equals",
+        "value": false
+      },
+      "test": {
+        "severity": "Medium",
+        "name": "Siri",
+        "valueName": "Disabled",
+        "area": "Siri and Apple Intelligence"
+      }
+    },
+    {
+      "ref": "APPL-27-002021",
+      "target": {
+        "type": "customProfile",
+        "payloadType": "com.apple.SubmitDiagInfo",
+        "key": "AutoSubmit"
+      },
+      "rule": {
+        "op": "equals",
+        "value": false
+      },
+      "test": {
+        "severity": "Medium",
+        "name": "Diagnostic and usage data sent to Apple",
+        "valueName": "Disabled",
+        "area": "Privacy"
+      }
+    },
+    {
+      "ref": "APPL-27-002021",
+      "target": {
+        "type": "customProfile",
+        "payloadType": "com.apple.applicationaccess",
+        "key": "allowDiagnosticSubmission"
+      },
+      "rule": {
+        "op": "equals",
+        "value": false
+      },
+      "test": {
+        "severity": "Medium",
+        "name": "Diagnostic and usage data sent to Apple",
+        "valueName": "Disabled",
+        "area": "Privacy"
+      }
+    },
+    {
+      "ref": "APPL-27-002022",
+      "target": {
+        "type": "manual",
+        "category": "Network and sharing",
+        "name": "Remote Apple Events"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "Disabled"
+      },
+      "test": {
+        "severity": "Medium",
+        "skipReason": "Set on the Mac by a script or terminal command, not by a configuration profile; the pack reads only Intune custom profiles."
+      }
+    },
+    {
+      "ref": "APPL-27-002023",
+      "target": {
+        "type": "customProfile",
+        "payloadType": "com.apple.Accessibility",
+        "key": "AXSAudioDonationSiriImprovementEnabled"
+      },
+      "rule": {
+        "op": "equals",
+        "value": false
+      },
+      "test": {
+        "severity": "Medium",
+        "name": "Audio recordings sent to Apple",
+        "valueName": "Disabled",
+        "area": "Privacy"
+      }
+    },
+    {
+      "ref": "APPL-27-002024",
+      "target": {
+        "type": "customProfile",
+        "payloadType": "com.apple.assistant.support",
+        "key": "Search Queries Data Sharing Status"
+      },
+      "rule": {
+        "op": "equals",
+        "value": 2
+      },
+      "test": {
+        "severity": "Medium",
+        "name": "Spotlight search data sent to Apple",
+        "valueName": "Disabled",
+        "area": "Privacy"
+      }
+    },
+    {
+      "ref": "APPL-27-002035",
+      "target": {
+        "type": "customProfile",
+        "payloadType": "com.apple.SetupAssistant.managed",
+        "key": "SkipSetupItems"
+      },
+      "rule": {
+        "op": "includes",
+        "values": [
+          "AppleID"
+        ]
+      },
+      "test": {
+        "severity": "Medium",
+        "name": "Setup Assistant: Apple ID",
+        "valueName": "Skipped",
+        "area": "Setup Assistant"
+      }
+    },
+    {
+      "ref": "APPL-27-002036",
+      "target": {
+        "type": "customProfile",
+        "payloadType": "com.apple.SetupAssistant.managed",
+        "key": "SkipSetupItems"
+      },
+      "rule": {
+        "op": "includes",
+        "values": [
+          "Privacy"
+        ]
+      },
+      "test": {
+        "severity": "Medium",
+        "name": "Setup Assistant: Privacy",
+        "valueName": "Skipped",
+        "area": "Setup Assistant"
+      }
+    },
+    {
+      "ref": "APPL-27-002037",
+      "target": {
+        "type": "customProfile",
+        "payloadType": "com.apple.SetupAssistant.managed",
+        "key": "SkipSetupItems"
+      },
+      "rule": {
+        "op": "includes",
+        "values": [
+          "iCloudStorage"
+        ]
+      },
+      "test": {
+        "severity": "Medium",
+        "name": "Setup Assistant: iCloud storage",
+        "valueName": "Skipped",
+        "area": "Setup Assistant"
+      }
+    },
+    {
+      "ref": "APPL-27-002038",
+      "target": {
+        "type": "manual",
+        "category": "Network and sharing",
+        "name": "TFTP service"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "Disabled"
+      },
+      "test": {
+        "severity": "High",
+        "skipReason": "Set on the Mac by a script or terminal command, not by a configuration profile; the pack reads only Intune custom profiles."
+      }
+    },
+    {
+      "ref": "APPL-27-002039",
+      "target": {
+        "type": "customProfile",
+        "payloadType": "com.apple.SetupAssistant.managed",
+        "key": "SkipSetupItems"
+      },
+      "rule": {
+        "op": "includes",
+        "values": [
+          "Siri"
+        ]
+      },
+      "test": {
+        "severity": "Medium",
+        "name": "Setup Assistant: Siri",
+        "valueName": "Skipped",
+        "area": "Setup Assistant"
+      }
+    },
+    {
+      "ref": "APPL-27-002040",
+      "target": {
+        "type": "customProfile",
+        "payloadType": "com.apple.applicationaccess",
+        "key": "allowCloudKeychainSync"
+      },
+      "rule": {
+        "op": "equals",
+        "value": false
+      },
+      "test": {
+        "severity": "Medium",
+        "name": "iCloud Keychain sync",
+        "valueName": "Disabled",
+        "area": "iCloud"
+      }
+    },
+    {
+      "ref": "APPL-27-002041",
+      "target": {
+        "type": "customProfile",
+        "payloadType": "com.apple.applicationaccess",
+        "key": "allowCloudDocumentSync"
+      },
+      "rule": {
+        "op": "equals",
+        "value": false
+      },
+      "test": {
+        "severity": "Medium",
+        "name": "iCloud document sync",
+        "valueName": "Disabled",
+        "area": "iCloud"
+      }
+    },
+    {
+      "ref": "APPL-27-002042",
+      "target": {
+        "type": "customProfile",
+        "payloadType": "com.apple.applicationaccess",
+        "key": "allowCloudBookmarks"
+      },
+      "rule": {
+        "op": "equals",
+        "value": false
+      },
+      "test": {
+        "severity": "Medium",
+        "name": "iCloud bookmarks",
+        "valueName": "Disabled",
+        "area": "iCloud"
+      }
+    },
+    {
+      "ref": "APPL-27-002043",
+      "target": {
+        "type": "customProfile",
+        "payloadType": "com.apple.applicationaccess",
+        "key": "allowCloudPhotoLibrary"
+      },
+      "rule": {
+        "op": "equals",
+        "value": false
+      },
+      "test": {
+        "severity": "Medium",
+        "name": "iCloud Photo Library",
+        "valueName": "Disabled",
+        "area": "iCloud"
+      }
+    },
+    {
+      "ref": "APPL-27-002050",
+      "target": {
+        "type": "manual",
+        "category": "Network and sharing",
+        "name": "Screen Sharing and Remote Desktop"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "Disabled"
+      },
+      "test": {
+        "severity": "Medium",
+        "skipReason": "Set on the Mac by a script or terminal command, not by a configuration profile; the pack reads only Intune custom profiles."
+      }
+    },
+    {
+      "ref": "APPL-27-002052",
+      "target": {
+        "type": "customProfile",
+        "payloadType": "com.apple.systempreferences",
+        "key": "DisabledSystemSettings"
+      },
+      "rule": {
+        "op": "includes",
+        "values": [
+          "com.apple.WalletSettingsExtension"
+        ]
+      },
+      "test": {
+        "severity": "Medium",
+        "name": "System Settings pane: Wallet and Apple Pay",
+        "valueName": "Disabled",
+        "area": "System Settings"
+      }
+    },
+    {
+      "ref": "APPL-27-002053",
+      "target": {
+        "type": "customProfile",
+        "payloadType": "com.apple.systempreferences",
+        "key": "DisabledSystemSettings"
+      },
+      "rule": {
+        "op": "includes",
+        "values": [
+          "com.apple.Siri-Settings.extension"
+        ]
+      },
+      "test": {
+        "severity": "Medium",
+        "name": "System Settings pane: Siri",
+        "valueName": "Disabled",
+        "area": "System Settings"
+      }
+    },
+    {
+      "ref": "APPL-27-002060",
+      "target": {
+        "type": "customProfile",
+        "payloadType": "com.apple.systempolicy.control",
+        "key": "AllowIdentifiedDevelopers"
+      },
+      "rule": {
+        "op": "equals",
+        "value": true
+      },
+      "test": {
+        "severity": "High",
+        "name": "Gatekeeper: unidentified developers",
+        "valueName": "Blocked",
+        "area": "System protection"
+      }
+    },
+    {
+      "ref": "APPL-27-002060",
+      "target": {
+        "type": "customProfile",
+        "payloadType": "com.apple.systempolicy.control",
+        "key": "EnableAssessment"
+      },
+      "rule": {
+        "op": "equals",
+        "value": true
+      },
+      "test": {
+        "severity": "High",
+        "name": "Gatekeeper: unidentified developers",
+        "valueName": "Blocked",
+        "area": "System protection"
+      }
+    },
+    {
+      "ref": "APPL-27-002062",
+      "target": {
+        "type": "customProfile",
+        "payloadType": "com.apple.MCXBluetooth",
+        "key": "DisableBluetooth"
+      },
+      "rule": {
+        "op": "equals",
+        "value": true
+      },
+      "test": {
+        "severity": "High",
+        "name": "Bluetooth",
+        "valueName": "Disabled",
+        "area": "Network and sharing"
+      }
+    },
+    {
+      "ref": "APPL-27-002063",
+      "target": {
+        "type": "customProfile",
+        "payloadType": "com.apple.MCX",
+        "key": "DisableGuestAccount"
+      },
+      "rule": {
+        "op": "equals",
+        "value": true
+      },
+      "test": {
+        "severity": "Medium",
+        "name": "Guest account",
+        "valueName": "Disabled",
+        "area": "Accounts"
+      }
+    },
+    {
+      "ref": "APPL-27-002063",
+      "target": {
+        "type": "customProfile",
+        "payloadType": "com.apple.MCX",
+        "key": "EnableGuestAccount"
+      },
+      "rule": {
+        "op": "equals",
+        "value": false
+      },
+      "test": {
+        "severity": "Medium",
+        "name": "Guest account",
+        "valueName": "Disabled",
+        "area": "Accounts"
+      }
+    },
+    {
+      "ref": "APPL-27-002064",
+      "target": {
+        "type": "customProfile",
+        "payloadType": "com.apple.systempolicy.control",
+        "key": "EnableAssessment"
+      },
+      "rule": {
+        "op": "equals",
+        "value": true
+      },
+      "test": {
+        "severity": "High",
+        "name": "Gatekeeper",
+        "valueName": "Enabled",
+        "area": "System protection"
+      }
+    },
+    {
+      "ref": "APPL-27-002066",
+      "target": {
+        "type": "customProfile",
+        "payloadType": "com.apple.loginwindow",
+        "key": "com.apple.login.mcx.DisableAutoLoginClient"
+      },
+      "rule": {
+        "op": "equals",
+        "value": true
+      },
+      "test": {
+        "severity": "High",
+        "name": "Automatic login",
+        "valueName": "Disabled",
+        "area": "Login window"
+      }
+    },
+    {
+      "ref": "APPL-27-002068",
+      "target": {
+        "type": "manual",
+        "category": "Accounts",
+        "name": "Home folder permissions"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "700 or 711"
+      },
+      "test": {
+        "severity": "Medium",
+        "skipReason": "Set on the Mac by a script or terminal command, not by a configuration profile; the pack reads only Intune custom profiles."
+      }
+    },
+    {
+      "ref": "APPL-27-002069",
+      "target": {
+        "type": "manual",
+        "category": "System protection",
+        "name": "Changing system-wide settings"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "Administrator password required"
+      },
+      "test": {
+        "severity": "High",
+        "skipReason": "Set on the Mac by a script or terminal command, not by a configuration profile; the pack reads only Intune custom profiles."
+      }
+    },
+    {
+      "ref": "APPL-27-002080",
+      "target": {
+        "type": "customProfile",
+        "payloadType": "com.apple.applicationaccess",
+        "key": "allowAirPlayIncomingRequests"
+      },
+      "rule": {
+        "op": "equals",
+        "value": false
+      },
+      "test": {
+        "severity": "Medium",
+        "name": "AirPlay Receiver",
+        "valueName": "Disabled",
+        "area": "Network and sharing"
+      }
+    },
+    {
+      "ref": "APPL-27-002090",
+      "target": {
+        "type": "customProfile",
+        "payloadType": "com.apple.applicationaccess",
+        "key": "allowFingerprintForUnlock"
+      },
+      "rule": {
+        "op": "equals",
+        "value": false
+      },
+      "test": {
+        "severity": "Medium",
+        "name": "Touch ID unlock",
+        "valueName": "Disabled",
+        "area": "Session lock"
+      }
+    },
+    {
+      "ref": "APPL-27-002100",
+      "target": {
+        "type": "customProfile",
+        "payloadType": "com.apple.applicationaccess",
+        "key": "allowMediaSharing"
+      },
+      "rule": {
+        "op": "equals",
+        "value": false
+      },
+      "test": {
+        "severity": "Medium",
+        "name": "Media Sharing",
+        "valueName": "Disabled",
+        "area": "Network and sharing"
+      }
+    },
+    {
+      "ref": "APPL-27-002100",
+      "target": {
+        "type": "customProfile",
+        "payloadType": "com.apple.applicationaccess",
+        "key": "allowMediaSharingModification"
+      },
+      "rule": {
+        "op": "equals",
+        "value": false
+      },
+      "test": {
+        "severity": "Medium",
+        "name": "Media Sharing",
+        "valueName": "Disabled",
+        "area": "Network and sharing"
+      }
+    },
+    {
+      "ref": "APPL-27-002110",
+      "target": {
+        "type": "manual",
+        "category": "Network and sharing",
+        "name": "Bluetooth Sharing"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "Disabled"
+      },
+      "test": {
+        "severity": "Medium",
+        "skipReason": "Set on the Mac by a script or terminal command, not by a configuration profile; the pack reads only Intune custom profiles."
+      }
+    },
+    {
+      "ref": "APPL-27-002120",
+      "target": {
+        "type": "customProfile",
+        "payloadType": "com.apple.applicationaccess",
+        "key": "allowAccountModification"
+      },
+      "rule": {
+        "op": "equals",
+        "value": false
+      },
+      "test": {
+        "severity": "Medium",
+        "name": "Apple ID and internet account changes",
+        "valueName": "Disabled",
+        "area": "Accounts"
+      }
+    },
+    {
+      "ref": "APPL-27-002140",
+      "target": {
+        "type": "customProfile",
+        "payloadType": "com.apple.applicationaccess",
+        "key": "allowContentCaching"
+      },
+      "rule": {
+        "op": "equals",
+        "value": false
+      },
+      "test": {
+        "severity": "Medium",
+        "name": "Content Caching",
+        "valueName": "Disabled",
+        "area": "Network and sharing"
+      }
+    },
+    {
+      "ref": "APPL-27-002150",
+      "target": {
+        "type": "customProfile",
+        "payloadType": "com.apple.applicationaccess",
+        "key": "allowCloudDesktopAndDocuments"
+      },
+      "rule": {
+        "op": "equals",
+        "value": false
+      },
+      "test": {
+        "severity": "Medium",
+        "name": "iCloud Desktop and Documents sync",
+        "valueName": "Disabled",
+        "area": "iCloud"
+      }
+    },
+    {
+      "ref": "APPL-27-002160",
+      "target": {
+        "type": "customProfile",
+        "payloadType": "com.apple.applicationaccess",
+        "key": "allowGameCenter"
+      },
+      "rule": {
+        "op": "equals",
+        "value": false
+      },
+      "test": {
+        "severity": "Medium",
+        "name": "Game Center",
+        "valueName": "Disabled",
+        "area": "Applications"
+      }
+    },
+    {
+      "ref": "APPL-27-002170",
+      "target": {
+        "type": "customProfile",
+        "payloadType": "com.apple.applicationaccess",
+        "key": "allowCloudPrivateRelay"
+      },
+      "rule": {
+        "op": "equals",
+        "value": false
+      },
+      "test": {
+        "severity": "Medium",
+        "name": "iCloud Private Relay",
+        "valueName": "Disabled",
+        "area": "iCloud"
+      }
+    },
+    {
+      "ref": "APPL-27-002180",
+      "target": {
+        "type": "customProfile",
+        "payloadType": "com.apple.applicationaccess",
+        "key": "allowFindMyDevice"
+      },
+      "rule": {
+        "op": "equals",
+        "value": false
+      },
+      "test": {
+        "severity": "Medium",
+        "name": "Find My",
+        "valueName": "Disabled",
+        "area": "iCloud"
+      }
+    },
+    {
+      "ref": "APPL-27-002180",
+      "target": {
+        "type": "customProfile",
+        "payloadType": "com.apple.applicationaccess",
+        "key": "allowFindMyFriends"
+      },
+      "rule": {
+        "op": "equals",
+        "value": false
+      },
+      "test": {
+        "severity": "Medium",
+        "name": "Find My",
+        "valueName": "Disabled",
+        "area": "iCloud"
+      }
+    },
+    {
+      "ref": "APPL-27-002180",
+      "target": {
+        "type": "customProfile",
+        "payloadType": "com.apple.icloud.managed",
+        "key": "DisableFMMiCloudSetting"
+      },
+      "rule": {
+        "op": "equals",
+        "value": true
+      },
+      "test": {
+        "severity": "Medium",
+        "name": "Find My",
+        "valueName": "Disabled",
+        "area": "iCloud"
+      }
+    },
+    {
+      "ref": "APPL-27-002200",
+      "target": {
+        "type": "customProfile",
+        "payloadType": "com.apple.applicationaccess",
+        "key": "allowApplePersonalizedAdvertising"
+      },
+      "rule": {
+        "op": "equals",
+        "value": false
+      },
+      "test": {
+        "severity": "Medium",
+        "name": "Personalized advertising",
+        "valueName": "Disabled",
+        "area": "Privacy"
+      }
+    },
+    {
+      "ref": "APPL-27-002210",
+      "target": {
+        "type": "customProfile",
+        "payloadType": "com.apple.assistant.support",
+        "key": "Siri Data Sharing Opt-In Status"
+      },
+      "rule": {
+        "op": "equals",
+        "value": 2
+      },
+      "test": {
+        "severity": "Medium",
+        "name": "Siri and Dictation data sent to Apple",
+        "valueName": "Disabled",
+        "area": "Privacy"
+      }
+    },
+    {
+      "ref": "APPL-27-002220",
+      "target": {
+        "type": "customProfile",
+        "payloadType": "com.apple.applicationaccess",
+        "key": "forceOnDeviceOnlyDictation"
+      },
+      "rule": {
+        "op": "equals",
+        "value": true
+      },
+      "test": {
+        "severity": "Medium",
+        "name": "On-device only dictation",
+        "valueName": "Enforced",
+        "area": "Siri and Apple Intelligence"
+      }
+    },
+    {
+      "ref": "APPL-27-002240",
+      "target": {
+        "type": "manual",
+        "category": "Network and sharing",
+        "name": "Printer Sharing"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "Disabled"
+      },
+      "test": {
+        "severity": "Medium",
+        "skipReason": "Set on the Mac by a script or terminal command, not by a configuration profile; the pack reads only Intune custom profiles."
+      }
+    },
+    {
+      "ref": "APPL-27-002250",
+      "target": {
+        "type": "manual",
+        "category": "Network and sharing",
+        "name": "Remote Management"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "Disabled"
+      },
+      "test": {
+        "severity": "Medium",
+        "skipReason": "Set on the Mac by a script or terminal command, not by a configuration profile; the pack reads only Intune custom profiles."
+      }
+    },
+    {
+      "ref": "APPL-27-002260",
+      "target": {
+        "type": "customProfile",
+        "payloadType": "com.apple.systempreferences",
+        "key": "DisabledSystemSettings"
+      },
+      "rule": {
+        "op": "includes",
+        "values": [
+          "com.apple.BluetoothSettings"
+        ]
+      },
+      "test": {
+        "severity": "Medium",
+        "name": "System Settings pane: Bluetooth",
+        "valueName": "Disabled",
+        "area": "System Settings"
+      }
+    },
+    {
+      "ref": "APPL-27-002270",
+      "target": {
+        "type": "customProfile",
+        "payloadType": "com.apple.applicationaccess",
+        "key": "allowCloudFreeform"
+      },
+      "rule": {
+        "op": "equals",
+        "value": false
+      },
+      "test": {
+        "severity": "Medium",
+        "name": "iCloud Freeform",
+        "valueName": "Disabled",
+        "area": "iCloud"
+      }
+    },
+    {
+      "ref": "APPL-27-002271",
+      "target": {
+        "type": "customProfile",
+        "payloadType": "com.apple.applicationaccess",
+        "key": "allowiPhoneMirroring"
+      },
+      "rule": {
+        "op": "equals",
+        "value": false
+      },
+      "test": {
+        "severity": "Medium",
+        "name": "iPhone Mirroring",
+        "valueName": "Disabled",
+        "area": "Applications"
+      }
+    },
+    {
+      "ref": "APPL-27-003001",
+      "target": {
+        "type": "manual",
+        "category": "Certificates",
+        "name": "System keychain certificates"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "from approved authorities"
+      },
+      "test": {
+        "severity": "Medium",
+        "skipReason": "Needs a review of the certificates on the device against the approved list.",
+        "remediation": "1. Get the approved certificates from your certificate authority.\n2. Install them in the System keychain, for example with a certificate profile in Intune.\n3. Check the System keychain on a device against the approved list."
+      }
+    },
+    {
+      "ref": "APPL-27-003007",
+      "target": {
+        "type": "customProfile",
+        "payloadType": "com.apple.mobiledevice.passwordpolicy",
+        "key": "requireAlphanumeric"
+      },
+      "rule": {
+        "op": "equals",
+        "value": true
+      },
+      "test": {
+        "severity": "Medium",
+        "name": "Letters and numbers in passwords",
+        "valueName": "Required",
+        "area": "Password policy"
+      }
+    },
+    {
+      "ref": "APPL-27-003008",
+      "target": {
+        "type": "customProfile",
+        "payloadType": "com.apple.mobiledevice.passwordpolicy",
+        "key": "maxPINAgeInDays"
+      },
+      "rule": {
+        "op": "matches",
+        "value": "^([1-9][0-9]?|1[0-7][0-9]|180)$"
+      },
+      "test": {
+        "severity": "Medium",
+        "name": "Maximum password age",
+        "valueName": "180 days or less",
+        "area": "Password policy",
+        "remediation": "1. Create or edit a `.mobileconfig` file: set `maxPINAgeInDays` in `com.apple.mobiledevice.passwordpolicy` to a number from 1 to 180.\n2. In the [Microsoft Intune admin center](https://intune.microsoft.com), go to **Devices** > **Configuration**, create a macOS\n   profile from **Templates** > **Custom** and upload the file.\n3. Assign the profile to your devices, and remove any other assigned profile that sets otherwise."
+      }
+    },
+    {
+      "ref": "APPL-27-003010",
+      "target": {
+        "type": "customProfile",
+        "payloadType": "com.apple.mobiledevice.passwordpolicy",
+        "key": "minLength"
+      },
+      "rule": {
+        "op": "atLeast",
+        "value": 14
+      },
+      "test": {
+        "severity": "Medium",
+        "name": "Minimum password length",
+        "valueName": "14 characters",
+        "area": "Password policy"
+      }
+    },
+    {
+      "ref": "APPL-27-003011",
+      "target": {
+        "type": "customProfile",
+        "payloadType": "com.apple.mobiledevice.passwordpolicy",
+        "key": "minComplexChars"
+      },
+      "rule": {
+        "op": "atLeast",
+        "value": 1
+      },
+      "test": {
+        "severity": "Medium",
+        "name": "Special characters in passwords",
+        "valueName": "1",
+        "area": "Password policy"
+      }
+    },
+    {
+      "ref": "APPL-27-003012",
+      "target": {
+        "type": "customProfile",
+        "payloadType": "com.apple.loginwindow",
+        "key": "RetriesUntilHint"
+      },
+      "rule": {
+        "op": "equals",
+        "value": 0
+      },
+      "test": {
+        "severity": "Medium",
+        "name": "Password hints at the login window",
+        "valueName": "Never shown",
+        "area": "Login window"
+      }
+    },
+    {
+      "ref": "APPL-27-003014",
+      "target": {
+        "type": "manual",
+        "category": "Accounts",
+        "name": "Password hints stored on user accounts"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "None"
+      },
+      "test": {
+        "severity": "Medium",
+        "skipReason": "Set on the Mac by a script or terminal command, not by a configuration profile; the pack reads only Intune custom profiles."
+      }
+    },
+    {
+      "ref": "APPL-27-003020",
+      "target": {
+        "type": "customProfile",
+        "payloadType": "com.apple.security.smartcard",
+        "key": "enforceSmartCard"
+      },
+      "rule": {
+        "op": "equals",
+        "value": true
+      },
+      "test": {
+        "severity": "High",
+        "name": "Smart card authentication",
+        "valueName": "Enforced",
+        "area": "Smart card"
+      }
+    },
+    {
+      "ref": "APPL-27-003030",
+      "target": {
+        "type": "customProfile",
+        "payloadType": "com.apple.security.smartcard",
+        "key": "allowSmartCard"
+      },
+      "rule": {
+        "op": "equals",
+        "value": true
+      },
+      "test": {
+        "severity": "High",
+        "name": "Use of smart cards",
+        "valueName": "Allowed",
+        "area": "Smart card"
+      }
+    },
+    {
+      "ref": "APPL-27-003050",
+      "target": {
+        "type": "manual",
+        "category": "Smart card",
+        "name": "Multifactor authentication for login"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "Enforced"
+      },
+      "test": {
+        "severity": "High",
+        "skipReason": "Set on the Mac by a script or terminal command, not by a configuration profile; the pack reads only Intune custom profiles."
+      }
+    },
+    {
+      "ref": "APPL-27-003051",
+      "target": {
+        "type": "manual",
+        "category": "Smart card",
+        "name": "Multifactor authentication for su"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "Enforced"
+      },
+      "test": {
+        "severity": "High",
+        "skipReason": "Set on the Mac by a script or terminal command, not by a configuration profile; the pack reads only Intune custom profiles."
+      }
+    },
+    {
+      "ref": "APPL-27-003052",
+      "target": {
+        "type": "manual",
+        "category": "Smart card",
+        "name": "Multifactor authentication for sudo"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "Enforced"
+      },
+      "test": {
+        "severity": "High",
+        "skipReason": "Set on the Mac by a script or terminal command, not by a configuration profile; the pack reads only Intune custom profiles."
+      }
+    },
+    {
+      "ref": "APPL-27-003060",
+      "target": {
+        "type": "customProfile",
+        "payloadType": "com.apple.mobiledevice.passwordpolicy",
+        "key": [
+          "customRegex",
+          "passwordContentRegex"
+        ]
+      },
+      "rule": {
+        "op": "matches",
+        "value": "(?-i)^(?=.*\\(\\?=\\.\\*\\[A-Z\\]\\))(?=.*\\(\\?=\\.\\*\\[a-z\\]\\))"
+      },
+      "test": {
+        "severity": "Medium",
+        "name": "Password pattern",
+        "valueName": "lowercase and uppercase",
+        "area": "Password policy",
+        "remediation": "1. Create or edit a `.mobileconfig` file: in `com.apple.mobiledevice.passwordpolicy`, set `passwordContentRegex` under `customRegex` to\n   `^(?=.*[A-Z])(?=.*[a-z]).*$`.\n2. In the [Microsoft Intune admin center](https://intune.microsoft.com), go to **Devices** > **Configuration**, create a macOS\n   profile from **Templates** > **Custom** and upload the file.\n3. Assign the profile to your devices, and remove any other assigned profile that sets otherwise."
+      }
+    },
+    {
+      "ref": "APPL-27-003070",
+      "target": {
+        "type": "manual",
+        "category": "Password policy",
+        "name": "Minimum password age"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "24 hours"
+      },
+      "test": {
+        "severity": "Medium",
+        "skipReason": "Set by a local password policy or a directory service, not by a configuration profile; the pack reads only Intune custom profiles."
+      }
+    },
+    {
+      "ref": "APPL-27-003080",
+      "target": {
+        "type": "manual",
+        "category": "Accounts",
+        "name": "Disabling of inactive accounts"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "after 35 days"
+      },
+      "test": {
+        "severity": "Medium",
+        "skipReason": "Set by a local password policy or a directory service, not by a configuration profile; the pack reads only Intune custom profiles."
+      }
+    },
+    {
+      "ref": "APPL-27-004001",
+      "target": {
+        "type": "manual",
+        "category": "Logging",
+        "name": "Apple System Log file owner"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "root:wheel"
+      },
+      "test": {
+        "severity": "Medium",
+        "skipReason": "Set on the Mac by a script or terminal command, not by a configuration profile; the pack reads only Intune custom profiles."
+      }
+    },
+    {
+      "ref": "APPL-27-004002",
+      "target": {
+        "type": "manual",
+        "category": "Logging",
+        "name": "Apple System Log file mode"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "640 or stricter"
+      },
+      "test": {
+        "severity": "Medium",
+        "skipReason": "Set on the Mac by a script or terminal command, not by a configuration profile; the pack reads only Intune custom profiles."
+      }
+    },
+    {
+      "ref": "APPL-27-004022",
+      "target": {
+        "type": "manual",
+        "category": "Privilege escalation",
+        "name": "sudo reauthentication"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "every time"
+      },
+      "test": {
+        "severity": "Medium",
+        "skipReason": "Set on the Mac by a script or terminal command, not by a configuration profile; the pack reads only Intune custom profiles."
+      }
+    },
+    {
+      "ref": "APPL-27-004030",
+      "target": {
+        "type": "manual",
+        "category": "Logging",
+        "name": "System log file owner"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "root:wheel"
+      },
+      "test": {
+        "severity": "Medium",
+        "skipReason": "Set on the Mac by a script or terminal command, not by a configuration profile; the pack reads only Intune custom profiles."
+      }
+    },
+    {
+      "ref": "APPL-27-004040",
+      "target": {
+        "type": "manual",
+        "category": "Logging",
+        "name": "System log file mode"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "640 or stricter"
+      },
+      "test": {
+        "severity": "Medium",
+        "skipReason": "Set on the Mac by a script or terminal command, not by a configuration profile; the pack reads only Intune custom profiles."
+      }
+    },
+    {
+      "ref": "APPL-27-004050",
+      "target": {
+        "type": "manual",
+        "category": "Logging",
+        "name": "install.log retention"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "365 days"
+      },
+      "test": {
+        "severity": "Low",
+        "skipReason": "Set on the Mac by a script or terminal command, not by a configuration profile; the pack reads only Intune custom profiles."
+      }
+    },
+    {
+      "ref": "APPL-27-004060",
+      "target": {
+        "type": "manual",
+        "category": "Privilege escalation",
+        "name": "sudo timestamp type"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "tty"
+      },
+      "test": {
+        "severity": "Medium",
+        "skipReason": "Set on the Mac by a script or terminal command, not by a configuration profile; the pack reads only Intune custom profiles."
+      }
+    },
+    {
+      "ref": "APPL-27-005001",
+      "target": {
+        "type": "manual",
+        "category": "System protection",
+        "name": "System Integrity Protection"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "Enabled"
+      },
+      "test": {
+        "severity": "High",
+        "skipReason": "A device security state set in Recovery mode, not by a configuration profile; check it on the device.",
+        "remediation": "1. Start the Mac in Recovery mode and open **Terminal** from the **Utilities** menu.\n2. Run `/usr/bin/csrutil enable` and restart."
+      }
+    },
+    {
+      "ref": "APPL-27-005020",
+      "target": {
+        "type": "customProfile",
+        "payloadType": "com.apple.MCX",
+        "key": "dontAllowFDEDisable"
+      },
+      "rule": {
+        "op": "equals",
+        "value": true
+      },
+      "test": {
+        "severity": "High",
+        "name": "Turning FileVault off",
+        "valueName": "Not allowed",
+        "area": "System protection"
+      }
+    },
+    {
+      "ref": "APPL-27-005050",
+      "target": {
+        "type": "customProfile",
+        "payloadType": "com.apple.security.firewall",
+        "key": "EnableFirewall"
+      },
+      "rule": {
+        "op": "equals",
+        "value": true
+      },
+      "test": {
+        "severity": "Medium",
+        "name": "Application Firewall",
+        "valueName": "Enabled",
+        "area": "Network and sharing"
+      }
+    },
+    {
+      "ref": "APPL-27-005052",
+      "target": {
+        "type": "customProfile",
+        "payloadType": "com.apple.loginwindow",
+        "key": "SHOWFULLNAME"
+      },
+      "rule": {
+        "op": "equals",
+        "value": true
+      },
+      "test": {
+        "severity": "Medium",
+        "name": "Login window prompt",
+        "valueName": "User name and password",
+        "area": "Login window"
+      }
+    },
+    {
+      "ref": "APPL-27-005054",
+      "target": {
+        "type": "customProfile",
+        "payloadType": "com.apple.SetupAssistant.managed",
+        "key": "SkipSetupItems"
+      },
+      "rule": {
+        "op": "includes",
+        "values": [
+          "Biometric"
+        ]
+      },
+      "test": {
+        "severity": "Medium",
+        "name": "Setup Assistant: Touch ID",
+        "valueName": "Skipped",
+        "area": "Setup Assistant"
+      }
+    },
+    {
+      "ref": "APPL-27-005055",
+      "target": {
+        "type": "customProfile",
+        "payloadType": "com.apple.SetupAssistant.managed",
+        "key": "SkipSetupItems"
+      },
+      "rule": {
+        "op": "includes",
+        "values": [
+          "ScreenTime"
+        ]
+      },
+      "test": {
+        "severity": "Medium",
+        "name": "Setup Assistant: Screen Time",
+        "valueName": "Skipped",
+        "area": "Setup Assistant"
+      }
+    },
+    {
+      "ref": "APPL-27-005056",
+      "target": {
+        "type": "customProfile",
+        "payloadType": "com.apple.SetupAssistant.managed",
+        "key": "SkipSetupItems"
+      },
+      "rule": {
+        "op": "includes",
+        "values": [
+          "WatchMigration"
+        ]
+      },
+      "test": {
+        "severity": "Medium",
+        "name": "Setup Assistant: Unlock with Apple Watch",
+        "valueName": "Skipped",
+        "area": "Setup Assistant"
+      }
+    },
+    {
+      "ref": "APPL-27-005058",
+      "target": {
+        "type": "customProfile",
+        "payloadType": "com.apple.applicationaccess",
+        "key": "allowActivityContinuation"
+      },
+      "rule": {
+        "op": "equals",
+        "value": false
+      },
+      "test": {
+        "severity": "Medium",
+        "name": "Handoff",
+        "valueName": "Disabled",
+        "area": "Applications"
+      }
+    },
+    {
+      "ref": "APPL-27-005060",
+      "target": {
+        "type": "customProfile",
+        "payloadType": "com.apple.applicationaccess",
+        "key": "allowPasswordProximityRequests"
+      },
+      "rule": {
+        "op": "equals",
+        "value": false
+      },
+      "test": {
+        "severity": "Medium",
+        "name": "Password sharing requests from nearby devices",
+        "valueName": "Disabled",
+        "area": "Privacy"
+      }
+    },
+    {
+      "ref": "APPL-27-005061",
+      "target": {
+        "type": "customProfile",
+        "payloadType": "com.apple.applicationaccess",
+        "key": "allowEraseContentAndSettings"
+      },
+      "rule": {
+        "op": "equals",
+        "value": false
+      },
+      "test": {
+        "severity": "Medium",
+        "name": "Erase All Content and Settings",
+        "valueName": "Disabled",
+        "area": "System protection"
+      }
+    },
+    {
+      "ref": "APPL-27-005070",
+      "target": {
+        "type": "manual",
+        "category": "System protection",
+        "name": "Authenticated Root"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "Enabled"
+      },
+      "test": {
+        "severity": "Medium",
+        "skipReason": "A device security state set in Recovery mode, not by a configuration profile; check it on the device.",
+        "remediation": "1. Start the Mac in Recovery mode and open **Terminal** from the **Utilities** menu.\n2. Run `/usr/bin/csrutil authenticated-root enable` and restart."
+      }
+    },
+    {
+      "ref": "APPL-27-005080",
+      "target": {
+        "type": "customProfile",
+        "payloadType": "com.apple.applicationaccess.new",
+        "key": "familyControlsEnabled"
+      },
+      "rule": {
+        "op": "equals",
+        "value": true
+      },
+      "test": {
+        "severity": "Medium",
+        "name": "Software installation under /Users/",
+        "valueName": "Blocked",
+        "area": "Applications"
+      }
+    },
+    {
+      "ref": "APPL-27-005080",
+      "target": {
+        "type": "customProfile",
+        "payloadType": "com.apple.applicationaccess.new",
+        "key": "pathBlackList"
+      },
+      "rule": {
+        "op": "includes",
+        "values": [
+          "/Users/"
+        ]
+      },
+      "test": {
+        "severity": "Medium",
+        "name": "Software installation under /Users/",
+        "valueName": "Blocked",
+        "area": "Applications"
+      }
+    },
+    {
+      "ref": "APPL-27-005090",
+      "target": {
+        "type": "customProfile",
+        "payloadType": "com.apple.applicationaccess",
+        "key": "allowUSBRestrictedMode"
+      },
+      "rule": {
+        "op": "equals",
+        "value": true
+      },
+      "test": {
+        "severity": "Medium",
+        "name": "USB restricted mode",
+        "valueName": "Enabled",
+        "area": "System protection"
+      }
+    },
+    {
+      "ref": "APPL-27-005100",
+      "target": {
+        "type": "manual",
+        "category": "System protection",
+        "name": "Secure Boot level"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "Full"
+      },
+      "test": {
+        "severity": "Medium",
+        "skipReason": "A device security state set in Recovery mode, not by a configuration profile; check it on the device.",
+        "remediation": "1. Start the Mac in Recovery mode.\n2. Open **Startup Security Utility** and select **Full Security**."
+      }
+    },
+    {
+      "ref": "APPL-27-005110",
+      "target": {
+        "type": "manual",
+        "category": "Management",
+        "name": "MDM enrollment"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "User Approved"
+      },
+      "test": {
+        "severity": "High",
+        "skipReason": "Enrollment state of the device; check it in the Intune device list.",
+        "remediation": "1. Enroll the Mac in device management with user approval (User Approved MDM).\n2. Check on the device with `profiles status -type enrollment`."
+      }
+    },
+    {
+      "ref": "APPL-27-005120",
+      "target": {
+        "type": "manual",
+        "category": "Management",
+        "name": "Recovery Lock"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "Enabled"
+      },
+      "test": {
+        "severity": "Medium",
+        "skipReason": "Set by an MDM command, not a configuration profile; check it on the device record.",
+        "remediation": "1. Set a Recovery Lock password from your device management service (the SetRecoveryLock MDM command).\n2. Check that the device reports Recovery Lock as enabled."
+      }
+    },
+    {
+      "ref": "APPL-27-005130",
+      "target": {
+        "type": "customProfile",
+        "payloadType": "com.apple.SoftwareUpdate",
+        "key": "ConfigDataInstall"
+      },
+      "rule": {
+        "op": "equals",
+        "value": true
+      },
+      "test": {
+        "severity": "Medium",
+        "name": "XProtect and Gatekeeper data updates",
+        "valueName": "Installed automatically",
+        "area": "Updates"
+      }
+    },
+    {
+      "ref": "APPL-27-005140",
+      "target": {
+        "type": "customProfile",
+        "payloadType": "com.apple.applicationaccess",
+        "key": "allowGenmoji"
+      },
+      "rule": {
+        "op": "equals",
+        "value": false
+      },
+      "test": {
+        "severity": "Medium",
+        "name": "Genmoji",
+        "valueName": "Disabled",
+        "area": "Siri and Apple Intelligence"
+      }
+    },
+    {
+      "ref": "APPL-27-005150",
+      "target": {
+        "type": "customProfile",
+        "payloadType": "com.apple.applicationaccess",
+        "key": "allowImagePlayground"
+      },
+      "rule": {
+        "op": "equals",
+        "value": false
+      },
+      "test": {
+        "severity": "Medium",
+        "name": "Image Playground",
+        "valueName": "Disabled",
+        "area": "Siri and Apple Intelligence"
+      }
+    },
+    {
+      "ref": "APPL-27-005160",
+      "target": {
+        "type": "customProfile",
+        "payloadType": "com.apple.applicationaccess",
+        "key": "allowWritingTools"
+      },
+      "rule": {
+        "op": "equals",
+        "value": false
+      },
+      "test": {
+        "severity": "Medium",
+        "name": "Writing Tools",
+        "valueName": "Disabled",
+        "area": "Siri and Apple Intelligence"
+      }
+    },
+    {
+      "ref": "APPL-27-005170",
+      "target": {
+        "type": "customProfile",
+        "payloadType": "com.apple.SetupAssistant.managed",
+        "key": "SkipSetupItems"
+      },
+      "rule": {
+        "op": "includes",
+        "values": [
+          "Intelligence"
+        ]
+      },
+      "test": {
+        "severity": "Medium",
+        "name": "Setup Assistant: Apple Intelligence",
+        "valueName": "Skipped",
+        "area": "Setup Assistant"
+      }
+    },
+    {
+      "ref": "APPL-27-005180",
+      "target": {
+        "type": "manual",
+        "category": "Siri and Apple Intelligence",
+        "name": "Apple Intelligence Private Cloud Compute"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "Blocked in the hosts file"
+      },
+      "test": {
+        "severity": "Medium",
+        "skipReason": "Set on the Mac by a script or terminal command, not by a configuration profile; the pack reads only Intune custom profiles."
+      }
+    },
+    {
+      "ref": "APPL-27-005190",
+      "target": {
+        "type": "customProfile",
+        "payloadType": "com.apple.applicationaccess",
+        "key": "allowExternalIntelligenceIntegrations"
+      },
+      "rule": {
+        "op": "equals",
+        "value": false
+      },
+      "test": {
+        "severity": "Medium",
+        "name": "External intelligence integrations",
+        "valueName": "Disabled",
+        "area": "Siri and Apple Intelligence"
+      }
+    },
+    {
+      "ref": "APPL-27-005200",
+      "target": {
+        "type": "customProfile",
+        "payloadType": "com.apple.applicationaccess",
+        "key": "allowExternalIntelligenceIntegrationsSignIn"
+      },
+      "rule": {
+        "op": "equals",
+        "value": false
+      },
+      "test": {
+        "severity": "Medium",
+        "name": "Sign-in to external intelligence services",
+        "valueName": "Disabled",
+        "area": "Siri and Apple Intelligence"
+      }
+    },
+    {
+      "ref": "APPL-27-006000",
+      "target": {
+        "type": "manual",
+        "category": "Updates",
+        "name": "macOS version"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "Supported by Apple"
+      },
+      "test": {
+        "severity": "High",
+        "skipReason": "Needs the OS version of each device; the pack reads policy configuration, not device state.",
+        "remediation": "1. Upgrade the Mac to a macOS version that Apple still supports."
+      }
+    },
+    {
+      "ref": "APPL-27-999999",
+      "target": {
+        "type": "manual",
+        "category": "Updates",
+        "name": "Security updates"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "installed within 30 days"
+      },
+      "test": {
+        "severity": "High",
+        "skipReason": "Needs the update state of each device; the pack reads policy configuration, not device state.",
+        "remediation": "1. Install security updates within 30 days, unless an authoritative source directs another period.\n2. In Intune, you can enforce this with a macOS software update policy."
+      }
+    }
+  ]
+}
