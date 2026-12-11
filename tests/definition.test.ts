@@ -66,6 +66,29 @@ test('reads a custom profile key, a key path and a manual recommendation', () =>
   assert.deepEqual(file.recommendations[1]?.target, { type: 'manual', category: 'Accounts', name: 'Removal', ref: 'A-9' });
 });
 
+test('rules that check one setting become one rule: lists add up, identical rules collapse', () => {
+  const file = fromDefinition(
+    definition(
+      profile('SkipSetupItems', { op: 'includes', values: ['AppleID'] }, 'A-1'),
+      profile('Other', { op: 'equals', value: true }, 'A-2'),
+      profile('skipsetupitems', { op: 'includes', values: ['Siri', 'AppleID'] }, 'A-3'),
+      profile('Other', { op: 'equals', value: true }, 'A-4'),
+    ),
+    'x.json',
+  );
+  assert.deepEqual(file.recommendations.map((r) => [r.ref, r.rule]), [
+    ['A-1, A-3', { op: 'includes', values: ['AppleID', 'Siri'] }],
+    ['A-2, A-4', { op: 'equals', value: 'true' }],
+  ]);
+});
+
+test('rules for one setting that cannot be combined are an error naming both', () => {
+  assert.throws(
+    () => fromDefinition(definition(profile('a', { op: 'equals', value: true }, 'A-1'), profile('a', { op: 'equals', value: false }, 'A-2')), 'x.json'),
+    /x\.json: A-1 and A-2 both set com\.apple\.alr\/a with different rules/,
+  );
+});
+
 test('refuses what the site cannot compare, and says which entry', () => {
   assert.throws(() => fromDefinition(definition(profile('a', { op: 'notEquals', value: 'x' })), 'x.json'), /x\.json: recommendation 1 \(A-1\): the rule 'notEquals'/);
   assert.throws(

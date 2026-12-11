@@ -69,6 +69,40 @@ function toTarget(raw: unknown, ref: string | null, where: string): Target {
   }
 }
 
+const targetKey = (target: Target): string =>
+  (target.type === 'settingsCatalog' ? target.id
+  : target.type === 'deviceConfiguration' ? `${target.odataType}/${target.property}`
+  : target.type === 'customProfile' ? `${target.payloadType}/${[target.key].flat().join('.')}`
+  : `${target.category}/${target.name}`).toLowerCase();
+
+/**
+ * A STIG scores every rule on its own, so several rules can check one setting: each needs a different member of the
+ * same list. The site holds one rule per setting, so rules for one target become one rule. Lists that must include
+ * values add up; identical rules collapse. Anything else cannot be told apart from a mistake, so it is an error.
+ */
+function mergeSameTarget(recommendations: Recommendation[], path: string): Recommendation[] {
+  const merged = new Map<string, Recommendation>();
+  for (const next of recommendations) {
+    const key = `${next.target.type}|${targetKey(next.target)}`;
+    const first = merged.get(key);
+    if (!first) {
+      merged.set(key, next);
+      continue;
+    }
+    const refs = [first.ref, next.ref].filter((r): r is string => r !== null);
+    const where = `${path}: ${refs.join(' and ') || 'two recommendations'} both set ${targetKey(next.target)}`;
+    if (first.children || next.children || !first.rule || !next.rule) throw new Error(`${where}, and the site cannot combine them.`);
+    if (first.rule.op === 'includes' && next.rule.op === 'includes') {
+      first.rule = { op: 'includes', values: [...new Set([...first.rule.values, ...next.rule.values])] };
+    } else if (JSON.stringify(first.rule) !== JSON.stringify(next.rule)) {
+      throw new Error(`${where} with different rules, and the site cannot combine them.`);
+    }
+    first.ref = [...new Set(refs)].join(', ') || null;
+    if (first.target.type === 'manual') first.target.ref = first.ref;
+  }
+  return [...merged.values()];
+}
+
 /**
  * Reads a pack definition (the baseline format with a 'test' block per recommendation) as a baseline file for the
  * site. The pack-only fields (pack, policies, test, a child's name and valueName) are left out.
@@ -115,6 +149,6 @@ export function fromDefinition(source: string, path: string): BaselineFile {
       license: typeof info.license === 'string' ? info.license : null,
       retrieved: typeof info.retrieved === 'string' ? info.retrieved : null,
     },
-    recommendations,
+    recommendations: mergeSameTarget(recommendations, path),
   };
 }
