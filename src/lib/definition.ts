@@ -75,10 +75,28 @@ const targetKey = (target: Target): string =>
   : target.type === 'customProfile' ? `${target.payloadType}/${[target.key].flat().join('.')}`
   : `${target.category}/${target.name}`).toLowerCase();
 
+/** Lists that must include values add up and identical rules collapse. Any other pair is an error. */
+function mergeRules<T extends ChildRecommendation['rule']>(first: T, next: T, where: string): T {
+  if (first.op === 'includes' && next.op === 'includes') return { ...first, values: [...new Set([...first.values, ...next.values])] };
+  if (JSON.stringify(first) !== JSON.stringify(next)) throw new Error(`${where} with different rules, and the site cannot combine them.`);
+  return first;
+}
+
+/** Child settings from both rows, one entry per setting id. */
+function mergeChildren(first: ChildRecommendation[], next: ChildRecommendation[], refs: string, path: string): ChildRecommendation[] {
+  const merged = new Map<string, ChildRecommendation>();
+  for (const child of [...first, ...next]) {
+    const key = child.id.toLowerCase();
+    const seen = merged.get(key);
+    merged.set(key, seen ? { id: seen.id, rule: mergeRules(seen.rule, child.rule, `${path}: ${refs} both set ${key}`) } : child);
+  }
+  return [...merged.values()];
+}
+
 /**
- * A STIG scores every rule on its own, so several rules can check one setting: each needs a different member of the
- * same list. The site holds one rule per setting, so rules for one target become one rule. Lists that must include
- * values add up; identical rules collapse. Anything else cannot be told apart from a mistake, so it is an error.
+ * A pack scores every rule on its own, so several rows can check one setting: each needs a different member of the
+ * same list, or a different child setting. The site holds one row per setting, so rows for one target become one row.
+ * Anything that cannot be combined cannot be told apart from a mistake, so it is an error.
  */
 function mergeSameTarget(recommendations: Recommendation[], path: string): Recommendation[] {
   const merged = new Map<string, Recommendation>();
@@ -90,13 +108,11 @@ function mergeSameTarget(recommendations: Recommendation[], path: string): Recom
       continue;
     }
     const refs = [first.ref, next.ref].filter((r): r is string => r !== null);
-    const where = `${path}: ${refs.join(' and ') || 'two recommendations'} both set ${targetKey(next.target)}`;
-    if (first.children || next.children || !first.rule || !next.rule) throw new Error(`${where}, and the site cannot combine them.`);
-    if (first.rule.op === 'includes' && next.rule.op === 'includes') {
-      first.rule = { op: 'includes', values: [...new Set([...first.rule.values, ...next.rule.values])] };
-    } else if (JSON.stringify(first.rule) !== JSON.stringify(next.rule)) {
-      throw new Error(`${where} with different rules, and the site cannot combine them.`);
-    }
+    const names = refs.join(' and ') || 'two recommendations';
+    const where = `${path}: ${names} both set ${targetKey(next.target)}`;
+    if (!first.rule || !next.rule) throw new Error(`${where}, and the site cannot combine them.`);
+    first.rule = mergeRules(first.rule, next.rule, where);
+    if (first.children || next.children) first.children = mergeChildren(first.children ?? [], next.children ?? [], names, path);
     first.ref = [...new Set(refs)].join(', ') || null;
     if (first.target.type === 'manual') first.target.ref = first.ref;
   }
