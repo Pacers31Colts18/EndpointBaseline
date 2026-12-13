@@ -89,6 +89,42 @@ test('rules for one setting that cannot be combined are an error naming both', (
   );
 });
 
+const parent = (ref: string, children?: [string, string][], value = 'a_1') => ({
+  ref,
+  target: { type: 'settingsCatalog', id: 'a' },
+  rule: { op: 'equals', value },
+  ...(children && { children: children.map(([id, v]) => ({ id, rule: { op: 'equals', value: v } })) }),
+});
+
+test('rows with the same parent rule combine their child settings', () => {
+  const file = fromDefinition(
+    definition(parent('P.1'), parent('P.2', [['a_x', '1']]), parent('P.3', [['a_y', '2'], ['A_X', '1']])),
+    'x.json',
+  );
+  assert.deepEqual(file.recommendations, [
+    {
+      ref: 'P.1, P.2, P.3',
+      target: { type: 'settingsCatalog', id: 'a' },
+      rule: { op: 'equals', value: 'a_1' },
+      children: [
+        { id: 'a_x', rule: { op: 'equals', value: '1' } },
+        { id: 'a_y', rule: { op: 'equals', value: '2' } },
+      ],
+    },
+  ]);
+});
+
+test('rows with children still error when the parent or a child rule conflicts', () => {
+  assert.throws(
+    () => fromDefinition(definition(parent('P.1', [['a_x', '1']]), parent('P.2', [['a_y', '2']], 'a_0')), 'x.json'),
+    /x\.json: P\.1 and P\.2 both set a with different rules/,
+  );
+  assert.throws(
+    () => fromDefinition(definition(parent('P.1', [['a_x', '1']]), parent('P.2', [['a_x', '2']])), 'x.json'),
+    /x\.json: P\.1 and P\.2 both set a_x with different rules/,
+  );
+});
+
 test('refuses what the site cannot compare, and says which entry', () => {
   assert.throws(() => fromDefinition(definition(profile('a', { op: 'notEquals', value: 'x' })), 'x.json'), /x\.json: recommendation 1 \(A-1\): the rule 'notEquals'/);
   assert.throws(

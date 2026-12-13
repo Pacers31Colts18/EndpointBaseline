@@ -24,5 +24,7 @@
   { "id": "msft-edge", "os": "windows", "product": "Windows", "label": "Microsoft Security Baseline for Microsoft Edge", "version": "139",
     "definition": "msft-edge-intune.json" },
   { "id": "dod-macos27-stig", "os": "macos", "product": "macOS", "label": "DoD Apple macOS 27 STIG", "version": "1.1",
-    "definition": "dod-macos-intune.json" }
+    "definition": "dod-macos-intune.json" },
+  { "id": "msft-defender", "os": "windows", "product": "Windows", "label": "Microsoft Defender for Endpoint Security Baseline", "version": "24H1",
+    "definition": "msft-defender-intune.json" }
 ]

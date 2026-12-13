@@ -1,0 +1,3383 @@
+{
+  "schemaVersion": 1,
+  "baseline": {
+    "id": "msft-defender-intune",
+    "name": "Microsoft Defender for Endpoint Security Baseline - v24H1",
+    "version": "24H1",
+    "retrieved": "2026-12-13"
+  },
+  "pack": "msft-defender-intune",
+  "policies": [
+    "W11_D_MSFT_DefenderforEndpoint_PROD"
+  ],
+  "recommendations": [
+    {
+      "ref": "DeviceInstallationRestrictions.1",
+      "target": {
+        "type": "settingsCatalog",
+        "id": "device_vendor_msft_policy_config_deviceinstallation_preventinstallationofmatchingdevicesetupclasses"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "device_vendor_msft_policy_config_deviceinstallation_preventinstallationofmatchingdevicesetupclasses_1"
+      },
+      "test": {
+        "severity": null,
+        "name": "Prevent installation of devices using drivers that match these device setup classes",
+        "valueName": "Enabled",
+        "categoryPath": "Administrative Templates > System > Device Installation > Device Installation Restrictions",
+        "platform": "windows10",
+        "cspUrl": "https://docs.microsoft.com/en-us/windows/client-management/mdm/policy-csp-deviceinstallation"
+      }
+    },
+    {
+      "ref": "DeviceInstallationRestrictions.2",
+      "target": {
+        "type": "settingsCatalog",
+        "id": "device_vendor_msft_policy_config_deviceinstallation_preventinstallationofmatchingdevicesetupclasses"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "device_vendor_msft_policy_config_deviceinstallation_preventinstallationofmatchingdevicesetupclasses_1"
+      },
+      "children": [
+        {
+          "id": "device_vendor_msft_policy_config_deviceinstallation_preventinstallationofmatchingdevicesetupclasses_deviceinstall_classes_deny_list",
+          "rule": {
+            "op": "equals",
+            "value": "{d48179be-ec20-11d1-b6b8-00c04fa372a7}"
+          },
+          "name": "Prevented Classes",
+          "valueName": "{d48179be-ec20-11d1-b6b8-00c04fa372a7}"
+        }
+      ],
+      "test": {
+        "severity": null,
+        "name": "Prevent installation of devices using drivers that match these device setup classes",
+        "valueName": "Enabled",
+        "categoryPath": "Administrative Templates > System > Device Installation > Device Installation Restrictions",
+        "platform": "windows10",
+        "cspUrl": "https://docs.microsoft.com/en-us/windows/client-management/mdm/policy-csp-deviceinstallation",
+        "namedByChild": true
+      }
+    },
+    {
+      "ref": "DeviceInstallationRestrictions.3",
+      "target": {
+        "type": "settingsCatalog",
+        "id": "device_vendor_msft_policy_config_deviceinstallation_preventinstallationofmatchingdevicesetupclasses"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "device_vendor_msft_policy_config_deviceinstallation_preventinstallationofmatchingdevicesetupclasses_1"
+      },
+      "children": [
+        {
+          "id": "device_vendor_msft_policy_config_deviceinstallation_preventinstallationofmatchingdevicesetupclasses_deviceinstall_classes_deny_retroactive",
+          "rule": {
+            "op": "equals",
+            "value": "device_vendor_msft_policy_config_deviceinstallation_preventinstallationofmatchingdevicesetupclasses_deviceinstall_classes_deny_retroactive_0"
+          },
+          "name": "Also apply to matching devices that are already installed.",
+          "valueName": "False"
+        }
+      ],
+      "test": {
+        "severity": null,
+        "name": "Prevent installation of devices using drivers that match these device setup classes",
+        "valueName": "Enabled",
+        "categoryPath": "Administrative Templates > System > Device Installation > Device Installation Restrictions",
+        "platform": "windows10",
+        "cspUrl": "https://docs.microsoft.com/en-us/windows/client-management/mdm/policy-csp-deviceinstallation",
+        "namedByChild": true
+      }
+    },
+    {
+      "ref": "FixedDataDrives.1",
+      "target": {
+        "type": "settingsCatalog",
+        "id": "device_vendor_msft_bitlocker_fixeddrivesrecoveryoptions"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "device_vendor_msft_bitlocker_fixeddrivesrecoveryoptions_1"
+      },
+      "test": {
+        "severity": null,
+        "name": "Choose how BitLocker-protected fixed drives can be recovered",
+        "valueName": "Enabled",
+        "categoryPath": "Administrative Templates > Windows Components > BitLocker Drive Encryption > Fixed Data Drives",
+        "platform": "windows10",
+        "cspUrl": "https://docs.microsoft.com/en-us/windows/client-management/mdm/bitlocker-csp"
+      }
+    },
+    {
+      "ref": "FixedDataDrives.2",
+      "target": {
+        "type": "settingsCatalog",
+        "id": "device_vendor_msft_bitlocker_fixeddrivesrecoveryoptions"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "device_vendor_msft_bitlocker_fixeddrivesrecoveryoptions_1"
+      },
+      "children": [
+        {
+          "id": "device_vendor_msft_bitlocker_fixeddrivesrecoveryoptions_fdvrequireactivedirectorybackup_name",
+          "rule": {
+            "op": "equals",
+            "value": "device_vendor_msft_bitlocker_fixeddrivesrecoveryoptions_fdvrequireactivedirectorybackup_name_1"
+          },
+          "name": "Do not enable BitLocker until recovery information is stored to AD DS for fixed data drives",
+          "valueName": "True"
+        }
+      ],
+      "test": {
+        "severity": null,
+        "name": "Choose how BitLocker-protected fixed drives can be recovered",
+        "valueName": "Enabled",
+        "categoryPath": "Administrative Templates > Windows Components > BitLocker Drive Encryption > Fixed Data Drives",
+        "platform": "windows10",
+        "cspUrl": "https://docs.microsoft.com/en-us/windows/client-management/mdm/bitlocker-csp",
+        "namedByChild": true
+      }
+    },
+    {
+      "ref": "FixedDataDrives.3",
+      "target": {
+        "type": "settingsCatalog",
+        "id": "device_vendor_msft_bitlocker_fixeddrivesrecoveryoptions"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "device_vendor_msft_bitlocker_fixeddrivesrecoveryoptions_1"
+      },
+      "children": [
+        {
+          "id": "device_vendor_msft_bitlocker_fixeddrivesrecoveryoptions_fdvallowdra_name",
+          "rule": {
+            "op": "equals",
+            "value": "device_vendor_msft_bitlocker_fixeddrivesrecoveryoptions_fdvallowdra_name_1"
+          },
+          "name": "Allow data recovery agent",
+          "valueName": "True"
+        }
+      ],
+      "test": {
+        "severity": null,
+        "name": "Choose how BitLocker-protected fixed drives can be recovered",
+        "valueName": "Enabled",
+        "categoryPath": "Administrative Templates > Windows Components > BitLocker Drive Encryption > Fixed Data Drives",
+        "platform": "windows10",
+        "cspUrl": "https://docs.microsoft.com/en-us/windows/client-management/mdm/bitlocker-csp",
+        "namedByChild": true
+      }
+    },
+    {
+      "ref": "FixedDataDrives.4",
+      "target": {
+        "type": "settingsCatalog",
+        "id": "device_vendor_msft_bitlocker_fixeddrivesrecoveryoptions"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "device_vendor_msft_bitlocker_fixeddrivesrecoveryoptions_1"
+      },
+      "children": [
+        {
+          "id": "device_vendor_msft_bitlocker_fixeddrivesrecoveryoptions_fdvactivedirectorybackupdropdown_name",
+          "rule": {
+            "op": "equals",
+            "value": "device_vendor_msft_bitlocker_fixeddrivesrecoveryoptions_fdvactivedirectorybackupdropdown_name_1"
+          },
+          "name": "Configure storage of BitLocker recovery information to AD DS",
+          "valueName": "Backup recovery passwords and key packages"
+        }
+      ],
+      "test": {
+        "severity": null,
+        "name": "Choose how BitLocker-protected fixed drives can be recovered",
+        "valueName": "Enabled",
+        "categoryPath": "Administrative Templates > Windows Components > BitLocker Drive Encryption > Fixed Data Drives",
+        "platform": "windows10",
+        "cspUrl": "https://docs.microsoft.com/en-us/windows/client-management/mdm/bitlocker-csp",
+        "namedByChild": true
+      }
+    },
+    {
+      "ref": "FixedDataDrives.5",
+      "target": {
+        "type": "settingsCatalog",
+        "id": "device_vendor_msft_bitlocker_fixeddrivesrecoveryoptions"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "device_vendor_msft_bitlocker_fixeddrivesrecoveryoptions_1"
+      },
+      "children": [
+        {
+          "id": "device_vendor_msft_bitlocker_fixeddrivesrecoveryoptions_fdvrecoverykeyusagedropdown_name",
+          "rule": {
+            "op": "equals",
+            "value": "device_vendor_msft_bitlocker_fixeddrivesrecoveryoptions_fdvrecoverykeyusagedropdown_name_2"
+          },
+          "name": "FDVRecoveryKeyUsageDropDown_Name",
+          "valueName": "Allow 256-bit recovery key"
+        }
+      ],
+      "test": {
+        "severity": null,
+        "name": "Choose how BitLocker-protected fixed drives can be recovered",
+        "valueName": "Enabled",
+        "categoryPath": "Administrative Templates > Windows Components > BitLocker Drive Encryption > Fixed Data Drives",
+        "platform": "windows10",
+        "cspUrl": "https://docs.microsoft.com/en-us/windows/client-management/mdm/bitlocker-csp",
+        "namedByChild": true
+      }
+    },
+    {
+      "ref": "FixedDataDrives.6",
+      "target": {
+        "type": "settingsCatalog",
+        "id": "device_vendor_msft_bitlocker_fixeddrivesrecoveryoptions"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "device_vendor_msft_bitlocker_fixeddrivesrecoveryoptions_1"
+      },
+      "children": [
+        {
+          "id": "device_vendor_msft_bitlocker_fixeddrivesrecoveryoptions_fdvactivedirectorybackup_name",
+          "rule": {
+            "op": "equals",
+            "value": "device_vendor_msft_bitlocker_fixeddrivesrecoveryoptions_fdvactivedirectorybackup_name_1"
+          },
+          "name": "Save BitLocker recovery information to AD DS for fixed data drives",
+          "valueName": "True"
+        }
+      ],
+      "test": {
+        "severity": null,
+        "name": "Choose how BitLocker-protected fixed drives can be recovered",
+        "valueName": "Enabled",
+        "categoryPath": "Administrative Templates > Windows Components > BitLocker Drive Encryption > Fixed Data Drives",
+        "platform": "windows10",
+        "cspUrl": "https://docs.microsoft.com/en-us/windows/client-management/mdm/bitlocker-csp",
+        "namedByChild": true
+      }
+    },
+    {
+      "ref": "FixedDataDrives.7",
+      "target": {
+        "type": "settingsCatalog",
+        "id": "device_vendor_msft_bitlocker_fixeddrivesrecoveryoptions"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "device_vendor_msft_bitlocker_fixeddrivesrecoveryoptions_1"
+      },
+      "children": [
+        {
+          "id": "device_vendor_msft_bitlocker_fixeddrivesrecoveryoptions_fdvhiderecoverypage_name",
+          "rule": {
+            "op": "equals",
+            "value": "device_vendor_msft_bitlocker_fixeddrivesrecoveryoptions_fdvhiderecoverypage_name_1"
+          },
+          "name": "Omit recovery options from the BitLocker setup wizard",
+          "valueName": "True"
+        }
+      ],
+      "test": {
+        "severity": null,
+        "name": "Choose how BitLocker-protected fixed drives can be recovered",
+        "valueName": "Enabled",
+        "categoryPath": "Administrative Templates > Windows Components > BitLocker Drive Encryption > Fixed Data Drives",
+        "platform": "windows10",
+        "cspUrl": "https://docs.microsoft.com/en-us/windows/client-management/mdm/bitlocker-csp",
+        "namedByChild": true
+      }
+    },
+    {
+      "ref": "FixedDataDrives.8",
+      "target": {
+        "type": "settingsCatalog",
+        "id": "device_vendor_msft_bitlocker_fixeddrivesrecoveryoptions"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "device_vendor_msft_bitlocker_fixeddrivesrecoveryoptions_1"
+      },
+      "children": [
+        {
+          "id": "device_vendor_msft_bitlocker_fixeddrivesrecoveryoptions_fdvrecoverypasswordusagedropdown_name",
+          "rule": {
+            "op": "equals",
+            "value": "device_vendor_msft_bitlocker_fixeddrivesrecoveryoptions_fdvrecoverypasswordusagedropdown_name_2"
+          },
+          "name": "Configure user storage of BitLocker recovery information",
+          "valueName": "Allow 48-digit recovery password"
+        }
+      ],
+      "test": {
+        "severity": null,
+        "name": "Choose how BitLocker-protected fixed drives can be recovered",
+        "valueName": "Enabled",
+        "categoryPath": "Administrative Templates > Windows Components > BitLocker Drive Encryption > Fixed Data Drives",
+        "platform": "windows10",
+        "cspUrl": "https://docs.microsoft.com/en-us/windows/client-management/mdm/bitlocker-csp",
+        "namedByChild": true
+      }
+    },
+    {
+      "ref": "FixedDataDrives.9",
+      "target": {
+        "type": "settingsCatalog",
+        "id": "device_vendor_msft_bitlocker_fixeddrivesrequireencryption"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "device_vendor_msft_bitlocker_fixeddrivesrequireencryption_1"
+      },
+      "test": {
+        "severity": null,
+        "name": "Deny write access to fixed drives not protected by BitLocker",
+        "valueName": "Enabled",
+        "categoryPath": "Administrative Templates > Windows Components > BitLocker Drive Encryption > Fixed Data Drives",
+        "platform": "windows10",
+        "cspUrl": "https://docs.microsoft.com/en-us/windows/client-management/mdm/bitlocker-csp"
+      }
+    },
+    {
+      "ref": "FixedDataDrives.10",
+      "target": {
+        "type": "settingsCatalog",
+        "id": "device_vendor_msft_bitlocker_fixeddrivesencryptiontype"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "device_vendor_msft_bitlocker_fixeddrivesencryptiontype_1"
+      },
+      "test": {
+        "severity": null,
+        "name": "Enforce drive encryption type on fixed data drives",
+        "valueName": "Enabled",
+        "categoryPath": "Administrative Templates > Windows Components > BitLocker Drive Encryption > Fixed Data Drives",
+        "platform": "windows10",
+        "cspUrl": "https://docs.microsoft.com/windows/client-management/mdm/BitLocker-csp/"
+      }
+    },
+    {
+      "ref": "FixedDataDrives.11",
+      "target": {
+        "type": "settingsCatalog",
+        "id": "device_vendor_msft_bitlocker_fixeddrivesencryptiontype"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "device_vendor_msft_bitlocker_fixeddrivesencryptiontype_1"
+      },
+      "children": [
+        {
+          "id": "device_vendor_msft_bitlocker_fixeddrivesencryptiontype_fdvencryptiontypedropdown_name",
+          "rule": {
+            "op": "equals",
+            "value": "device_vendor_msft_bitlocker_fixeddrivesencryptiontype_fdvencryptiontypedropdown_name_2"
+          },
+          "name": "Select the encryption type",
+          "valueName": "Used Space Only encryption"
+        }
+      ],
+      "test": {
+        "severity": null,
+        "name": "Enforce drive encryption type on fixed data drives",
+        "valueName": "Enabled",
+        "categoryPath": "Administrative Templates > Windows Components > BitLocker Drive Encryption > Fixed Data Drives",
+        "platform": "windows10",
+        "cspUrl": "https://docs.microsoft.com/windows/client-management/mdm/BitLocker-csp/",
+        "namedByChild": true
+      }
+    },
+    {
+      "ref": "OperatingSystemDrives.1",
+      "target": {
+        "type": "settingsCatalog",
+        "id": "device_vendor_msft_bitlocker_systemdrivesenableprebootpinexceptionondecapabledevice"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "device_vendor_msft_bitlocker_systemdrivesenableprebootpinexceptionondecapabledevice_0"
+      },
+      "test": {
+        "severity": null,
+        "name": "Allow devices compliant with InstantGo or HSTI to opt out of pre-boot PIN.",
+        "valueName": "Disabled",
+        "categoryPath": "Administrative Templates > Windows Components > BitLocker Drive Encryption > Operating System Drives",
+        "platform": "windows10",
+        "cspUrl": "https://docs.microsoft.com/windows/client-management/mdm/BitLocker-csp/"
+      }
+    },
+    {
+      "ref": "OperatingSystemDrives.2",
+      "target": {
+        "type": "settingsCatalog",
+        "id": "device_vendor_msft_bitlocker_systemdrivesenhancedpin"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "device_vendor_msft_bitlocker_systemdrivesenhancedpin_0"
+      },
+      "test": {
+        "severity": null,
+        "name": "Allow enhanced PINs for startup",
+        "valueName": "Disabled",
+        "categoryPath": "Administrative Templates > Windows Components > BitLocker Drive Encryption > Operating System Drives",
+        "platform": "windows10",
+        "cspUrl": "https://docs.microsoft.com/windows/client-management/mdm/BitLocker-csp/"
+      }
+    },
+    {
+      "ref": "OperatingSystemDrives.3",
+      "target": {
+        "type": "settingsCatalog",
+        "id": "device_vendor_msft_bitlocker_systemdrivesrecoveryoptions"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "device_vendor_msft_bitlocker_systemdrivesrecoveryoptions_1"
+      },
+      "test": {
+        "severity": null,
+        "name": "Choose how BitLocker-protected operating system drives can be recovered",
+        "valueName": "Enabled",
+        "categoryPath": "Administrative Templates > Windows Components > BitLocker Drive Encryption > Operating System Drives",
+        "platform": "windows10",
+        "cspUrl": "https://docs.microsoft.com/en-us/windows/client-management/mdm/bitlocker-csp"
+      }
+    },
+    {
+      "ref": "OperatingSystemDrives.4",
+      "target": {
+        "type": "settingsCatalog",
+        "id": "device_vendor_msft_bitlocker_systemdrivesrecoveryoptions"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "device_vendor_msft_bitlocker_systemdrivesrecoveryoptions_1"
+      },
+      "children": [
+        {
+          "id": "device_vendor_msft_bitlocker_systemdrivesrecoveryoptions_oshiderecoverypage_name",
+          "rule": {
+            "op": "equals",
+            "value": "device_vendor_msft_bitlocker_systemdrivesrecoveryoptions_oshiderecoverypage_name_1"
+          },
+          "name": "Omit recovery options from the BitLocker setup wizard",
+          "valueName": "True"
+        }
+      ],
+      "test": {
+        "severity": null,
+        "name": "Choose how BitLocker-protected operating system drives can be recovered",
+        "valueName": "Enabled",
+        "categoryPath": "Administrative Templates > Windows Components > BitLocker Drive Encryption > Operating System Drives",
+        "platform": "windows10",
+        "cspUrl": "https://docs.microsoft.com/en-us/windows/client-management/mdm/bitlocker-csp",
+        "namedByChild": true
+      }
+    },
+    {
+      "ref": "OperatingSystemDrives.5",
+      "target": {
+        "type": "settingsCatalog",
+        "id": "device_vendor_msft_bitlocker_systemdrivesrecoveryoptions"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "device_vendor_msft_bitlocker_systemdrivesrecoveryoptions_1"
+      },
+      "children": [
+        {
+          "id": "device_vendor_msft_bitlocker_systemdrivesrecoveryoptions_osallowdra_name",
+          "rule": {
+            "op": "equals",
+            "value": "device_vendor_msft_bitlocker_systemdrivesrecoveryoptions_osallowdra_name_1"
+          },
+          "name": "Allow data recovery agent",
+          "valueName": "True"
+        }
+      ],
+      "test": {
+        "severity": null,
+        "name": "Choose how BitLocker-protected operating system drives can be recovered",
+        "valueName": "Enabled",
+        "categoryPath": "Administrative Templates > Windows Components > BitLocker Drive Encryption > Operating System Drives",
+        "platform": "windows10",
+        "cspUrl": "https://docs.microsoft.com/en-us/windows/client-management/mdm/bitlocker-csp",
+        "namedByChild": true
+      }
+    },
+    {
+      "ref": "OperatingSystemDrives.6",
+      "target": {
+        "type": "settingsCatalog",
+        "id": "device_vendor_msft_bitlocker_systemdrivesrecoveryoptions"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "device_vendor_msft_bitlocker_systemdrivesrecoveryoptions_1"
+      },
+      "children": [
+        {
+          "id": "device_vendor_msft_bitlocker_systemdrivesrecoveryoptions_osrecoverykeyusagedropdown_name",
+          "rule": {
+            "op": "equals",
+            "value": "device_vendor_msft_bitlocker_systemdrivesrecoveryoptions_osrecoverykeyusagedropdown_name_2"
+          },
+          "name": "OSRecoveryKeyUsageDropDown_Name",
+          "valueName": "Allow 256-bit recovery key"
+        }
+      ],
+      "test": {
+        "severity": null,
+        "name": "Choose how BitLocker-protected operating system drives can be recovered",
+        "valueName": "Enabled",
+        "categoryPath": "Administrative Templates > Windows Components > BitLocker Drive Encryption > Operating System Drives",
+        "platform": "windows10",
+        "cspUrl": "https://docs.microsoft.com/en-us/windows/client-management/mdm/bitlocker-csp",
+        "namedByChild": true
+      }
+    },
+    {
+      "ref": "OperatingSystemDrives.7",
+      "target": {
+        "type": "settingsCatalog",
+        "id": "device_vendor_msft_bitlocker_systemdrivesrecoveryoptions"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "device_vendor_msft_bitlocker_systemdrivesrecoveryoptions_1"
+      },
+      "children": [
+        {
+          "id": "device_vendor_msft_bitlocker_systemdrivesrecoveryoptions_osactivedirectorybackupdropdown_name",
+          "rule": {
+            "op": "equals",
+            "value": "device_vendor_msft_bitlocker_systemdrivesrecoveryoptions_osactivedirectorybackupdropdown_name_1"
+          },
+          "name": "Configure storage of BitLocker recovery information to AD DS",
+          "valueName": "Store recovery passwords and key packages"
+        }
+      ],
+      "test": {
+        "severity": null,
+        "name": "Choose how BitLocker-protected operating system drives can be recovered",
+        "valueName": "Enabled",
+        "categoryPath": "Administrative Templates > Windows Components > BitLocker Drive Encryption > Operating System Drives",
+        "platform": "windows10",
+        "cspUrl": "https://docs.microsoft.com/en-us/windows/client-management/mdm/bitlocker-csp",
+        "namedByChild": true
+      }
+    },
+    {
+      "ref": "OperatingSystemDrives.8",
+      "target": {
+        "type": "settingsCatalog",
+        "id": "device_vendor_msft_bitlocker_systemdrivesrecoveryoptions"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "device_vendor_msft_bitlocker_systemdrivesrecoveryoptions_1"
+      },
+      "children": [
+        {
+          "id": "device_vendor_msft_bitlocker_systemdrivesrecoveryoptions_osrequireactivedirectorybackup_name",
+          "rule": {
+            "op": "equals",
+            "value": "device_vendor_msft_bitlocker_systemdrivesrecoveryoptions_osrequireactivedirectorybackup_name_1"
+          },
+          "name": "Do not enable BitLocker until recovery information is stored to AD DS for operating system drives",
+          "valueName": "True"
+        }
+      ],
+      "test": {
+        "severity": null,
+        "name": "Choose how BitLocker-protected operating system drives can be recovered",
+        "valueName": "Enabled",
+        "categoryPath": "Administrative Templates > Windows Components > BitLocker Drive Encryption > Operating System Drives",
+        "platform": "windows10",
+        "cspUrl": "https://docs.microsoft.com/en-us/windows/client-management/mdm/bitlocker-csp",
+        "namedByChild": true
+      }
+    },
+    {
+      "ref": "OperatingSystemDrives.9",
+      "target": {
+        "type": "settingsCatalog",
+        "id": "device_vendor_msft_bitlocker_systemdrivesrecoveryoptions"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "device_vendor_msft_bitlocker_systemdrivesrecoveryoptions_1"
+      },
+      "children": [
+        {
+          "id": "device_vendor_msft_bitlocker_systemdrivesrecoveryoptions_osactivedirectorybackup_name",
+          "rule": {
+            "op": "equals",
+            "value": "device_vendor_msft_bitlocker_systemdrivesrecoveryoptions_osactivedirectorybackup_name_1"
+          },
+          "name": "Save BitLocker recovery information to AD DS for operating system drives",
+          "valueName": "True"
+        }
+      ],
+      "test": {
+        "severity": null,
+        "name": "Choose how BitLocker-protected operating system drives can be recovered",
+        "valueName": "Enabled",
+        "categoryPath": "Administrative Templates > Windows Components > BitLocker Drive Encryption > Operating System Drives",
+        "platform": "windows10",
+        "cspUrl": "https://docs.microsoft.com/en-us/windows/client-management/mdm/bitlocker-csp",
+        "namedByChild": true
+      }
+    },
+    {
+      "ref": "OperatingSystemDrives.10",
+      "target": {
+        "type": "settingsCatalog",
+        "id": "device_vendor_msft_bitlocker_systemdrivesrecoveryoptions"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "device_vendor_msft_bitlocker_systemdrivesrecoveryoptions_1"
+      },
+      "children": [
+        {
+          "id": "device_vendor_msft_bitlocker_systemdrivesrecoveryoptions_osrecoverypasswordusagedropdown_name",
+          "rule": {
+            "op": "equals",
+            "value": "device_vendor_msft_bitlocker_systemdrivesrecoveryoptions_osrecoverypasswordusagedropdown_name_2"
+          },
+          "name": "Configure user storage of BitLocker recovery information",
+          "valueName": "Allow 48-digit recovery password"
+        }
+      ],
+      "test": {
+        "severity": null,
+        "name": "Choose how BitLocker-protected operating system drives can be recovered",
+        "valueName": "Enabled",
+        "categoryPath": "Administrative Templates > Windows Components > BitLocker Drive Encryption > Operating System Drives",
+        "platform": "windows10",
+        "cspUrl": "https://docs.microsoft.com/en-us/windows/client-management/mdm/bitlocker-csp",
+        "namedByChild": true
+      }
+    },
+    {
+      "ref": "OperatingSystemDrives.11",
+      "target": {
+        "type": "settingsCatalog",
+        "id": "device_vendor_msft_bitlocker_systemdrivesenableprebootinputprotectorsonslates"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "device_vendor_msft_bitlocker_systemdrivesenableprebootinputprotectorsonslates_1"
+      },
+      "test": {
+        "severity": null,
+        "name": "Enable use of BitLocker authentication requiring preboot keyboard input on slates",
+        "valueName": "Enabled",
+        "categoryPath": "Administrative Templates > Windows Components > BitLocker Drive Encryption > Operating System Drives",
+        "platform": "windows10",
+        "cspUrl": "https://docs.microsoft.com/windows/client-management/mdm/BitLocker-csp/"
+      }
+    },
+    {
+      "ref": "OperatingSystemDrives.12",
+      "target": {
+        "type": "settingsCatalog",
+        "id": "device_vendor_msft_bitlocker_systemdrivesencryptiontype"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "device_vendor_msft_bitlocker_systemdrivesencryptiontype_1"
+      },
+      "test": {
+        "severity": null,
+        "name": "Enforce drive encryption type on operating system drives",
+        "valueName": "Enabled",
+        "categoryPath": "Administrative Templates > Windows Components > BitLocker Drive Encryption > Operating System Drives",
+        "platform": "windows10",
+        "cspUrl": "https://docs.microsoft.com/windows/client-management/mdm/BitLocker-csp/"
+      }
+    },
+    {
+      "ref": "OperatingSystemDrives.13",
+      "target": {
+        "type": "settingsCatalog",
+        "id": "device_vendor_msft_bitlocker_systemdrivesencryptiontype"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "device_vendor_msft_bitlocker_systemdrivesencryptiontype_1"
+      },
+      "children": [
+        {
+          "id": "device_vendor_msft_bitlocker_systemdrivesencryptiontype_osencryptiontypedropdown_name",
+          "rule": {
+            "op": "equals",
+            "value": "device_vendor_msft_bitlocker_systemdrivesencryptiontype_osencryptiontypedropdown_name_2"
+          },
+          "name": "Select the encryption type",
+          "valueName": "Used Space Only encryption"
+        }
+      ],
+      "test": {
+        "severity": null,
+        "name": "Enforce drive encryption type on operating system drives",
+        "valueName": "Enabled",
+        "categoryPath": "Administrative Templates > Windows Components > BitLocker Drive Encryption > Operating System Drives",
+        "platform": "windows10",
+        "cspUrl": "https://docs.microsoft.com/windows/client-management/mdm/BitLocker-csp/",
+        "namedByChild": true
+      }
+    },
+    {
+      "ref": "OperatingSystemDrives.14",
+      "target": {
+        "type": "settingsCatalog",
+        "id": "device_vendor_msft_bitlocker_systemdrivesrequirestartupauthentication"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "device_vendor_msft_bitlocker_systemdrivesrequirestartupauthentication_1"
+      },
+      "test": {
+        "severity": null,
+        "name": "Require additional authentication at startup",
+        "valueName": "Enabled",
+        "categoryPath": "Administrative Templates > Windows Components > BitLocker Drive Encryption > Operating System Drives",
+        "platform": "windows10",
+        "cspUrl": "https://docs.microsoft.com/en-us/windows/client-management/mdm/bitlocker-csp"
+      }
+    },
+    {
+      "ref": "OperatingSystemDrives.15",
+      "target": {
+        "type": "settingsCatalog",
+        "id": "device_vendor_msft_bitlocker_systemdrivesrequirestartupauthentication"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "device_vendor_msft_bitlocker_systemdrivesrequirestartupauthentication_1"
+      },
+      "children": [
+        {
+          "id": "device_vendor_msft_bitlocker_systemdrivesrequirestartupauthentication_configuretpmpinkeyusagedropdown_name",
+          "rule": {
+            "op": "equals",
+            "value": "device_vendor_msft_bitlocker_systemdrivesrequirestartupauthentication_configuretpmpinkeyusagedropdown_name_0"
+          },
+          "name": "Configure TPM startup key and PIN",
+          "valueName": "Do not allow startup key and PIN with TPM"
+        }
+      ],
+      "test": {
+        "severity": null,
+        "name": "Require additional authentication at startup",
+        "valueName": "Enabled",
+        "categoryPath": "Administrative Templates > Windows Components > BitLocker Drive Encryption > Operating System Drives",
+        "platform": "windows10",
+        "cspUrl": "https://docs.microsoft.com/en-us/windows/client-management/mdm/bitlocker-csp",
+        "namedByChild": true
+      }
+    },
+    {
+      "ref": "OperatingSystemDrives.16",
+      "target": {
+        "type": "settingsCatalog",
+        "id": "device_vendor_msft_bitlocker_systemdrivesrequirestartupauthentication"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "device_vendor_msft_bitlocker_systemdrivesrequirestartupauthentication_1"
+      },
+      "children": [
+        {
+          "id": "device_vendor_msft_bitlocker_systemdrivesrequirestartupauthentication_configuretpmusagedropdown_name",
+          "rule": {
+            "op": "equals",
+            "value": "device_vendor_msft_bitlocker_systemdrivesrequirestartupauthentication_configuretpmusagedropdown_name_2"
+          },
+          "name": "Configure TPM startup",
+          "valueName": "Allow TPM"
+        }
+      ],
+      "test": {
+        "severity": null,
+        "name": "Require additional authentication at startup",
+        "valueName": "Enabled",
+        "categoryPath": "Administrative Templates > Windows Components > BitLocker Drive Encryption > Operating System Drives",
+        "platform": "windows10",
+        "cspUrl": "https://docs.microsoft.com/en-us/windows/client-management/mdm/bitlocker-csp",
+        "namedByChild": true
+      }
+    },
+    {
+      "ref": "OperatingSystemDrives.17",
+      "target": {
+        "type": "settingsCatalog",
+        "id": "device_vendor_msft_bitlocker_systemdrivesrequirestartupauthentication"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "device_vendor_msft_bitlocker_systemdrivesrequirestartupauthentication_1"
+      },
+      "children": [
+        {
+          "id": "device_vendor_msft_bitlocker_systemdrivesrequirestartupauthentication_configurenontpmstartupkeyusage_name",
+          "rule": {
+            "op": "equals",
+            "value": "device_vendor_msft_bitlocker_systemdrivesrequirestartupauthentication_configurenontpmstartupkeyusage_name_0"
+          },
+          "name": "Allow BitLocker without a compatible TPM (requires a password or a startup key on a USB flash drive)",
+          "valueName": "False"
+        }
+      ],
+      "test": {
+        "severity": null,
+        "name": "Require additional authentication at startup",
+        "valueName": "Enabled",
+        "categoryPath": "Administrative Templates > Windows Components > BitLocker Drive Encryption > Operating System Drives",
+        "platform": "windows10",
+        "cspUrl": "https://docs.microsoft.com/en-us/windows/client-management/mdm/bitlocker-csp",
+        "namedByChild": true
+      }
+    },
+    {
+      "ref": "OperatingSystemDrives.18",
+      "target": {
+        "type": "settingsCatalog",
+        "id": "device_vendor_msft_bitlocker_systemdrivesrequirestartupauthentication"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "device_vendor_msft_bitlocker_systemdrivesrequirestartupauthentication_1"
+      },
+      "children": [
+        {
+          "id": "device_vendor_msft_bitlocker_systemdrivesrequirestartupauthentication_configurepinusagedropdown_name",
+          "rule": {
+            "op": "equals",
+            "value": "device_vendor_msft_bitlocker_systemdrivesrequirestartupauthentication_configurepinusagedropdown_name_2"
+          },
+          "name": "Configure TPM startup PIN",
+          "valueName": "Allow startup PIN with TPM"
+        }
+      ],
+      "test": {
+        "severity": null,
+        "name": "Require additional authentication at startup",
+        "valueName": "Enabled",
+        "categoryPath": "Administrative Templates > Windows Components > BitLocker Drive Encryption > Operating System Drives",
+        "platform": "windows10",
+        "cspUrl": "https://docs.microsoft.com/en-us/windows/client-management/mdm/bitlocker-csp",
+        "namedByChild": true
+      }
+    },
+    {
+      "ref": "OperatingSystemDrives.19",
+      "target": {
+        "type": "settingsCatalog",
+        "id": "device_vendor_msft_bitlocker_systemdrivesrequirestartupauthentication"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "device_vendor_msft_bitlocker_systemdrivesrequirestartupauthentication_1"
+      },
+      "children": [
+        {
+          "id": "device_vendor_msft_bitlocker_systemdrivesrequirestartupauthentication_configuretpmstartupkeyusagedropdown_name",
+          "rule": {
+            "op": "equals",
+            "value": "device_vendor_msft_bitlocker_systemdrivesrequirestartupauthentication_configuretpmstartupkeyusagedropdown_name_0"
+          },
+          "name": "Configure TPM startup key",
+          "valueName": "Do not allow startup key with TPM"
+        }
+      ],
+      "test": {
+        "severity": null,
+        "name": "Require additional authentication at startup",
+        "valueName": "Enabled",
+        "categoryPath": "Administrative Templates > Windows Components > BitLocker Drive Encryption > Operating System Drives",
+        "platform": "windows10",
+        "cspUrl": "https://docs.microsoft.com/en-us/windows/client-management/mdm/bitlocker-csp",
+        "namedByChild": true
+      }
+    },
+    {
+      "ref": "RemovableDataDrives.1",
+      "target": {
+        "type": "settingsCatalog",
+        "id": "device_vendor_msft_bitlocker_removabledrivesconfigurebde"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "device_vendor_msft_bitlocker_removabledrivesconfigurebde_1"
+      },
+      "test": {
+        "severity": null,
+        "name": "Control use of BitLocker on removable drives",
+        "valueName": "Enabled",
+        "categoryPath": "Administrative Templates > Windows Components > BitLocker Drive Encryption > Removable Data Drives",
+        "platform": "windows10",
+        "cspUrl": "https://docs.microsoft.com/windows/client-management/mdm/BitLocker-csp/"
+      }
+    },
+    {
+      "ref": "RemovableDataDrives.2",
+      "target": {
+        "type": "settingsCatalog",
+        "id": "device_vendor_msft_bitlocker_removabledrivesconfigurebde"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "device_vendor_msft_bitlocker_removabledrivesconfigurebde_1"
+      },
+      "children": [
+        {
+          "id": "device_vendor_msft_bitlocker_removabledrivesconfigurebde_rdvallowbde_name",
+          "rule": {
+            "op": "equals",
+            "value": "device_vendor_msft_bitlocker_removabledrivesconfigurebde_rdvallowbde_name_1"
+          },
+          "name": "Allow users to apply BitLocker protection on removable data drives",
+          "valueName": "True"
+        }
+      ],
+      "test": {
+        "severity": null,
+        "name": "Control use of BitLocker on removable drives",
+        "valueName": "Enabled",
+        "categoryPath": "Administrative Templates > Windows Components > BitLocker Drive Encryption > Removable Data Drives",
+        "platform": "windows10",
+        "cspUrl": "https://docs.microsoft.com/windows/client-management/mdm/BitLocker-csp/",
+        "namedByChild": true
+      }
+    },
+    {
+      "ref": "RemovableDataDrives.3",
+      "target": {
+        "type": "settingsCatalog",
+        "id": "device_vendor_msft_bitlocker_removabledrivesconfigurebde"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "device_vendor_msft_bitlocker_removabledrivesconfigurebde_1"
+      },
+      "children": [
+        {
+          "id": "device_vendor_msft_bitlocker_removabledrivesconfigurebde_rdvdisablebde_name",
+          "rule": {
+            "op": "equals",
+            "value": "device_vendor_msft_bitlocker_removabledrivesconfigurebde_rdvdisablebde_name_0"
+          },
+          "name": "Allow users to suspend and decrypt BitLocker protection on removable data drives",
+          "valueName": "False"
+        }
+      ],
+      "test": {
+        "severity": null,
+        "name": "Control use of BitLocker on removable drives",
+        "valueName": "Enabled",
+        "categoryPath": "Administrative Templates > Windows Components > BitLocker Drive Encryption > Removable Data Drives",
+        "platform": "windows10",
+        "cspUrl": "https://docs.microsoft.com/windows/client-management/mdm/BitLocker-csp/",
+        "namedByChild": true
+      }
+    },
+    {
+      "ref": "RemovableDataDrives.4",
+      "target": {
+        "type": "settingsCatalog",
+        "id": "device_vendor_msft_bitlocker_removabledrivesrequireencryption"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "device_vendor_msft_bitlocker_removabledrivesrequireencryption_1"
+      },
+      "test": {
+        "severity": null,
+        "name": "Deny write access to removable drives not protected by BitLocker",
+        "valueName": "Enabled",
+        "categoryPath": "Administrative Templates > Windows Components > BitLocker Drive Encryption > Removable Data Drives",
+        "platform": "windows10",
+        "cspUrl": "https://docs.microsoft.com/en-us/windows/client-management/mdm/bitlocker-csp"
+      }
+    },
+    {
+      "ref": "RemovableDataDrives.5",
+      "target": {
+        "type": "settingsCatalog",
+        "id": "device_vendor_msft_bitlocker_removabledrivesrequireencryption"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "device_vendor_msft_bitlocker_removabledrivesrequireencryption_1"
+      },
+      "children": [
+        {
+          "id": "device_vendor_msft_bitlocker_removabledrivesrequireencryption_rdvcrossorg",
+          "rule": {
+            "op": "equals",
+            "value": "device_vendor_msft_bitlocker_removabledrivesrequireencryption_rdvcrossorg_0"
+          },
+          "name": "Do not allow write access to devices configured in another organization",
+          "valueName": "False"
+        }
+      ],
+      "test": {
+        "severity": null,
+        "name": "Deny write access to removable drives not protected by BitLocker",
+        "valueName": "Enabled",
+        "categoryPath": "Administrative Templates > Windows Components > BitLocker Drive Encryption > Removable Data Drives",
+        "platform": "windows10",
+        "cspUrl": "https://docs.microsoft.com/en-us/windows/client-management/mdm/bitlocker-csp",
+        "namedByChild": true
+      }
+    },
+    {
+      "ref": "BitLockerDriveEncryption.1",
+      "target": {
+        "type": "settingsCatalog",
+        "id": "device_vendor_msft_bitlocker_encryptionmethodbydrivetype"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "device_vendor_msft_bitlocker_encryptionmethodbydrivetype_1"
+      },
+      "test": {
+        "severity": null,
+        "name": "Choose drive encryption method and cipher strength (Windows 10 [Version 1511] and later)",
+        "valueName": "Enabled",
+        "categoryPath": "Administrative Templates > Windows Components > BitLocker Drive Encryption",
+        "platform": "windows10",
+        "cspUrl": "https://docs.microsoft.com/en-us/windows/client-management/mdm/bitlocker-csp#encryptionmethodbydrivetype"
+      }
+    },
+    {
+      "ref": "BitLockerDriveEncryption.2",
+      "target": {
+        "type": "settingsCatalog",
+        "id": "device_vendor_msft_bitlocker_encryptionmethodbydrivetype"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "device_vendor_msft_bitlocker_encryptionmethodbydrivetype_1"
+      },
+      "children": [
+        {
+          "id": "device_vendor_msft_bitlocker_encryptionmethodbydrivetype_encryptionmethodwithxtsrdvdropdown_name",
+          "rule": {
+            "op": "equals",
+            "value": "device_vendor_msft_bitlocker_encryptionmethodbydrivetype_encryptionmethodwithxtsrdvdropdown_name_3"
+          },
+          "name": "Select the encryption method for removable data drives",
+          "valueName": "AES-CBC 128-bit  (default)"
+        }
+      ],
+      "test": {
+        "severity": null,
+        "name": "Choose drive encryption method and cipher strength (Windows 10 [Version 1511] and later)",
+        "valueName": "Enabled",
+        "categoryPath": "Administrative Templates > Windows Components > BitLocker Drive Encryption",
+        "platform": "windows10",
+        "cspUrl": "https://docs.microsoft.com/en-us/windows/client-management/mdm/bitlocker-csp#encryptionmethodbydrivetype",
+        "namedByChild": true
+      }
+    },
+    {
+      "ref": "BitLockerDriveEncryption.3",
+      "target": {
+        "type": "settingsCatalog",
+        "id": "device_vendor_msft_bitlocker_encryptionmethodbydrivetype"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "device_vendor_msft_bitlocker_encryptionmethodbydrivetype_1"
+      },
+      "children": [
+        {
+          "id": "device_vendor_msft_bitlocker_encryptionmethodbydrivetype_encryptionmethodwithxtsosdropdown_name",
+          "rule": {
+            "op": "equals",
+            "value": "device_vendor_msft_bitlocker_encryptionmethodbydrivetype_encryptionmethodwithxtsosdropdown_name_6"
+          },
+          "name": "Select the encryption method for operating system drives",
+          "valueName": "XTS-AES 128-bit (default)"
+        }
+      ],
+      "test": {
+        "severity": null,
+        "name": "Choose drive encryption method and cipher strength (Windows 10 [Version 1511] and later)",
+        "valueName": "Enabled",
+        "categoryPath": "Administrative Templates > Windows Components > BitLocker Drive Encryption",
+        "platform": "windows10",
+        "cspUrl": "https://docs.microsoft.com/en-us/windows/client-management/mdm/bitlocker-csp#encryptionmethodbydrivetype",
+        "namedByChild": true
+      }
+    },
+    {
+      "ref": "BitLockerDriveEncryption.4",
+      "target": {
+        "type": "settingsCatalog",
+        "id": "device_vendor_msft_bitlocker_encryptionmethodbydrivetype"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "device_vendor_msft_bitlocker_encryptionmethodbydrivetype_1"
+      },
+      "children": [
+        {
+          "id": "device_vendor_msft_bitlocker_encryptionmethodbydrivetype_encryptionmethodwithxtsfdvdropdown_name",
+          "rule": {
+            "op": "equals",
+            "value": "device_vendor_msft_bitlocker_encryptionmethodbydrivetype_encryptionmethodwithxtsfdvdropdown_name_6"
+          },
+          "name": "Select the encryption method for fixed data drives",
+          "valueName": "XTS-AES 128-bit (default)"
+        }
+      ],
+      "test": {
+        "severity": null,
+        "name": "Choose drive encryption method and cipher strength (Windows 10 [Version 1511] and later)",
+        "valueName": "Enabled",
+        "categoryPath": "Administrative Templates > Windows Components > BitLocker Drive Encryption",
+        "platform": "windows10",
+        "cspUrl": "https://docs.microsoft.com/en-us/windows/client-management/mdm/bitlocker-csp#encryptionmethodbydrivetype",
+        "namedByChild": true
+      }
+    },
+    {
+      "ref": "FileExplorer.1",
+      "target": {
+        "type": "settingsCatalog",
+        "id": "device_vendor_msft_policy_config_admx_windowsexplorer_enablesmartscreen"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "device_vendor_msft_policy_config_admx_windowsexplorer_enablesmartscreen_1"
+      },
+      "test": {
+        "severity": null,
+        "name": "Configure Windows Defender SmartScreen",
+        "valueName": "Enabled",
+        "categoryPath": "Administrative Templates > Windows Components > File Explorer",
+        "platform": "windows10",
+        "cspUrl": "https://docs.microsoft.com/windows/client-management/mdm/policy-csp-admx-windowsexplorer#admx-windowsexplorer-enablesmartscreen"
+      }
+    },
+    {
+      "ref": "FileExplorer.2",
+      "target": {
+        "type": "settingsCatalog",
+        "id": "device_vendor_msft_policy_config_admx_windowsexplorer_enablesmartscreen"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "device_vendor_msft_policy_config_admx_windowsexplorer_enablesmartscreen_1"
+      },
+      "children": [
+        {
+          "id": "device_vendor_msft_policy_config_admx_windowsexplorer_enablesmartscreen_enablesmartscreendropdown",
+          "rule": {
+            "op": "equals",
+            "value": "device_vendor_msft_policy_config_admx_windowsexplorer_enablesmartscreen_enablesmartscreendropdown_block"
+          },
+          "name": "Pick one of the following settings",
+          "valueName": "Warn and prevent bypass"
+        }
+      ],
+      "test": {
+        "severity": null,
+        "name": "Configure Windows Defender SmartScreen",
+        "valueName": "Enabled",
+        "categoryPath": "Administrative Templates > Windows Components > File Explorer",
+        "platform": "windows10",
+        "cspUrl": "https://docs.microsoft.com/windows/client-management/mdm/policy-csp-admx-windowsexplorer#admx-windowsexplorer-enablesmartscreen",
+        "namedByChild": true
+      }
+    },
+    {
+      "ref": "InternetExplorer.1",
+      "target": {
+        "type": "settingsCatalog",
+        "id": "device_vendor_msft_policy_config_internetexplorer_disablebypassofsmartscreenwarningsaboutuncommonfiles"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "device_vendor_msft_policy_config_internetexplorer_disablebypassofsmartscreenwarningsaboutuncommonfiles_1"
+      },
+      "test": {
+        "severity": null,
+        "name": "Prevent bypassing SmartScreen Filter warnings about files that are not commonly downloaded from the Internet",
+        "valueName": "Enabled",
+        "categoryPath": "Administrative Templates > Windows Components > Internet Explorer",
+        "platform": "windows10",
+        "cspUrl": "https://docs.microsoft.com/windows/client-management/mdm/policy-csp-internetexplorer#internetexplorer-disablebypassofsmartscreenwarningsaboutuncommonfiles"
+      }
+    },
+    {
+      "ref": "InternetExplorer.2",
+      "target": {
+        "type": "settingsCatalog",
+        "id": "user_vendor_msft_policy_config_internetexplorer_disablebypassofsmartscreenwarningsaboutuncommonfiles"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "user_vendor_msft_policy_config_internetexplorer_disablebypassofsmartscreenwarningsaboutuncommonfiles_1"
+      },
+      "test": {
+        "severity": null,
+        "name": "Prevent bypassing SmartScreen Filter warnings about files that are not commonly downloaded from the Internet (User)",
+        "valueName": "Enabled",
+        "categoryPath": "Administrative Templates > Windows Components > Internet Explorer",
+        "platform": "windows10",
+        "cspUrl": "https://docs.microsoft.com/windows/client-management/mdm/policy-csp-internetexplorer#internetexplorer-disablebypassofsmartscreenwarningsaboutuncommonfiles"
+      }
+    },
+    {
+      "ref": "InternetExplorer.3",
+      "target": {
+        "type": "settingsCatalog",
+        "id": "device_vendor_msft_policy_config_internetexplorer_preventmanagingsmartscreenfilter"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "device_vendor_msft_policy_config_internetexplorer_preventmanagingsmartscreenfilter_1"
+      },
+      "test": {
+        "severity": null,
+        "name": "Prevent managing SmartScreen Filter",
+        "valueName": "Enabled",
+        "categoryPath": "Administrative Templates > Windows Components > Internet Explorer",
+        "platform": "windows10",
+        "cspUrl": "https://docs.microsoft.com/windows/client-management/mdm/policy-csp-internetexplorer#internetexplorer-preventmanagingsmartscreenfilter"
+      }
+    },
+    {
+      "ref": "InternetExplorer.4",
+      "target": {
+        "type": "settingsCatalog",
+        "id": "device_vendor_msft_policy_config_internetexplorer_preventmanagingsmartscreenfilter"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "device_vendor_msft_policy_config_internetexplorer_preventmanagingsmartscreenfilter_1"
+      },
+      "children": [
+        {
+          "id": "device_vendor_msft_policy_config_internetexplorer_preventmanagingsmartscreenfilter_ie9safetyfilteroptions",
+          "rule": {
+            "op": "equals",
+            "value": "device_vendor_msft_policy_config_internetexplorer_preventmanagingsmartscreenfilter_ie9safetyfilteroptions_1"
+          },
+          "name": "Select SmartScreen Filter mode",
+          "valueName": "On"
+        }
+      ],
+      "test": {
+        "severity": null,
+        "name": "Prevent managing SmartScreen Filter",
+        "valueName": "Enabled",
+        "categoryPath": "Administrative Templates > Windows Components > Internet Explorer",
+        "platform": "windows10",
+        "cspUrl": "https://docs.microsoft.com/windows/client-management/mdm/policy-csp-internetexplorer#internetexplorer-preventmanagingsmartscreenfilter",
+        "namedByChild": true
+      }
+    },
+    {
+      "ref": "BitLocker.1",
+      "target": {
+        "type": "settingsCatalog",
+        "id": "device_vendor_msft_bitlocker_allowwarningforotherdiskencryption"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "device_vendor_msft_bitlocker_allowwarningforotherdiskencryption_1"
+      },
+      "test": {
+        "severity": null,
+        "name": "Allow Warning For Other Disk Encryption",
+        "valueName": "Enabled",
+        "categoryPath": "BitLocker",
+        "platform": "windows10",
+        "cspUrl": "https://docs.microsoft.com/en-us/windows/client-management/mdm/bitlocker-csp#allowwarningforotherdiskencryption"
+      }
+    },
+    {
+      "ref": "BitLocker.2",
+      "target": {
+        "type": "settingsCatalog",
+        "id": "device_vendor_msft_bitlocker_configurerecoverypasswordrotation"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "device_vendor_msft_bitlocker_configurerecoverypasswordrotation_2"
+      },
+      "test": {
+        "severity": null,
+        "name": "Configure Recovery Password Rotation",
+        "valueName": "Refresh on for both Entra ID-joined and hybrid-joined devices",
+        "categoryPath": "BitLocker",
+        "platform": "windows10",
+        "cspUrl": "https://docs.microsoft.com/windows/client-management/mdm/BitLocker-csp/"
+      }
+    },
+    {
+      "ref": "BitLocker.3",
+      "target": {
+        "type": "settingsCatalog",
+        "id": "device_vendor_msft_bitlocker_requiredeviceencryption"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "device_vendor_msft_bitlocker_requiredeviceencryption_1"
+      },
+      "test": {
+        "severity": null,
+        "name": "Require Device Encryption",
+        "valueName": "Enabled",
+        "categoryPath": "BitLocker",
+        "platform": "windows10",
+        "cspUrl": "https://docs.microsoft.com/en-us/windows/client-management/mdm/bitlocker-csp"
+      }
+    },
+    {
+      "ref": "Defender.1",
+      "target": {
+        "type": "settingsCatalog",
+        "id": "device_vendor_msft_policy_config_defender_allowarchivescanning"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "device_vendor_msft_policy_config_defender_allowarchivescanning_1"
+      },
+      "test": {
+        "severity": null,
+        "name": "Allow Archive Scanning",
+        "valueName": "Allowed. Scans the archive files.",
+        "categoryPath": "Defender",
+        "platform": "windows10",
+        "cspUrl": "https://docs.microsoft.com/en-us/windows/client-management/mdm/policy-csp-defender"
+      }
+    },
+    {
+      "ref": "Defender.2",
+      "target": {
+        "type": "settingsCatalog",
+        "id": "device_vendor_msft_policy_config_defender_allowbehaviormonitoring"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "device_vendor_msft_policy_config_defender_allowbehaviormonitoring_1"
+      },
+      "test": {
+        "severity": null,
+        "name": "Allow Behavior Monitoring",
+        "valueName": "Allowed. Turns on real-time behavior monitoring.",
+        "categoryPath": "Defender",
+        "platform": "windows10",
+        "cspUrl": "https://docs.microsoft.com/en-us/windows/client-management/mdm/policy-csp-defender"
+      }
+    },
+    {
+      "ref": "Defender.3",
+      "target": {
+        "type": "settingsCatalog",
+        "id": "device_vendor_msft_policy_config_defender_allowcloudprotection"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "device_vendor_msft_policy_config_defender_allowcloudprotection_1"
+      },
+      "test": {
+        "severity": null,
+        "name": "Allow Cloud Protection",
+        "valueName": "Allowed. Turns on Cloud Protection.",
+        "categoryPath": "Defender",
+        "platform": "windows10",
+        "cspUrl": "https://docs.microsoft.com/en-us/windows/client-management/mdm/policy-csp-defender"
+      }
+    },
+    {
+      "ref": "Defender.4",
+      "target": {
+        "type": "settingsCatalog",
+        "id": "device_vendor_msft_policy_config_defender_allowemailscanning"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "device_vendor_msft_policy_config_defender_allowemailscanning_1"
+      },
+      "test": {
+        "severity": null,
+        "name": "Allow Email Scanning",
+        "valueName": "Allowed. Turns on email scanning.",
+        "categoryPath": "Defender",
+        "platform": "windows10",
+        "cspUrl": "https://docs.microsoft.com/en-us/windows/client-management/mdm/policy-csp-defender"
+      }
+    },
+    {
+      "ref": "Defender.5",
+      "target": {
+        "type": "settingsCatalog",
+        "id": "device_vendor_msft_policy_config_defender_allowfullscanremovabledrivescanning"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "device_vendor_msft_policy_config_defender_allowfullscanremovabledrivescanning_1"
+      },
+      "test": {
+        "severity": null,
+        "name": "Allow Full Scan Removable Drive Scanning",
+        "valueName": "Allowed. Scans removable drives.",
+        "categoryPath": "Defender",
+        "platform": "windows10",
+        "cspUrl": "https://docs.microsoft.com/en-us/windows/client-management/mdm/policy-csp-defender"
+      }
+    },
+    {
+      "ref": "Defender.6",
+      "target": {
+        "type": "settingsCatalog",
+        "id": "device_vendor_msft_policy_config_defender_allowonaccessprotection"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "device_vendor_msft_policy_config_defender_allowonaccessprotection_1"
+      },
+      "test": {
+        "severity": null,
+        "name": "Allow On Access Protection",
+        "valueName": "Allowed.",
+        "categoryPath": "Defender",
+        "platform": "windows10",
+        "cspUrl": "https://docs.microsoft.com/en-us/windows/client-management/mdm/policy-csp-defender"
+      }
+    },
+    {
+      "ref": "Defender.7",
+      "target": {
+        "type": "settingsCatalog",
+        "id": "device_vendor_msft_policy_config_defender_allowrealtimemonitoring"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "device_vendor_msft_policy_config_defender_allowrealtimemonitoring_1"
+      },
+      "test": {
+        "severity": null,
+        "name": "Allow Realtime Monitoring",
+        "valueName": "Allowed. Turns on and runs the real-time monitoring service.",
+        "categoryPath": "Defender",
+        "platform": "windows10",
+        "cspUrl": "https://docs.microsoft.com/en-us/windows/client-management/mdm/policy-csp-defender"
+      }
+    },
+    {
+      "ref": "Defender.8",
+      "target": {
+        "type": "settingsCatalog",
+        "id": "device_vendor_msft_policy_config_defender_allowscanningnetworkfiles"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "device_vendor_msft_policy_config_defender_allowscanningnetworkfiles_1"
+      },
+      "test": {
+        "severity": null,
+        "name": "Allow Scanning Network Files",
+        "valueName": "Allowed. Scans network files.",
+        "categoryPath": "Defender",
+        "platform": "windows10",
+        "cspUrl": "https://docs.microsoft.com/en-us/windows/client-management/mdm/policy-csp-defender"
+      }
+    },
+    {
+      "ref": "Defender.9",
+      "target": {
+        "type": "settingsCatalog",
+        "id": "device_vendor_msft_policy_config_defender_allowioavprotection"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "device_vendor_msft_policy_config_defender_allowioavprotection_1"
+      },
+      "test": {
+        "severity": null,
+        "name": "Allow scanning of all downloaded files and attachments",
+        "valueName": "Allowed.",
+        "categoryPath": "Defender",
+        "platform": "windows10",
+        "cspUrl": "https://docs.microsoft.com/en-us/windows/client-management/mdm/policy-csp-defender"
+      }
+    },
+    {
+      "ref": "Defender.10",
+      "target": {
+        "type": "settingsCatalog",
+        "id": "device_vendor_msft_policy_config_defender_allowscriptscanning"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "device_vendor_msft_policy_config_defender_allowscriptscanning_1"
+      },
+      "test": {
+        "severity": null,
+        "name": "Allow Script Scanning",
+        "valueName": "Allowed.",
+        "categoryPath": "Defender",
+        "platform": "windows10",
+        "cspUrl": "https://docs.microsoft.com/en-us/windows/client-management/mdm/policy-csp-defender"
+      }
+    },
+    {
+      "ref": "Defender.11",
+      "target": {
+        "type": "settingsCatalog",
+        "id": "device_vendor_msft_policy_config_defender_allowuseruiaccess"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "device_vendor_msft_policy_config_defender_allowuseruiaccess_1"
+      },
+      "test": {
+        "severity": null,
+        "name": "Allow User UI Access",
+        "valueName": "Allowed. Lets users access UI.",
+        "categoryPath": "Defender",
+        "platform": "windows10",
+        "cspUrl": "https://docs.microsoft.com/windows/client-management/mdm/policy-csp-Defender#allowuseruiaccess"
+      }
+    },
+    {
+      "ref": "Defender.12",
+      "target": {
+        "type": "settingsCatalog",
+        "id": "device_vendor_msft_policy_config_defender_attacksurfacereductionrules_blockexecutionofpotentiallyobfuscatedscripts"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "device_vendor_msft_policy_config_defender_attacksurfacereductionrules_blockexecutionofpotentiallyobfuscatedscripts_block"
+      },
+      "test": {
+        "severity": null,
+        "name": "Block execution of potentially obfuscated scripts",
+        "valueName": "Block",
+        "categoryPath": "Defender",
+        "platform": "windows10",
+        "cspUrl": "https://docs.microsoft.com/en-us/windows/security/threat-protection/microsoft-defender-atp/attack-surface-reduction"
+      }
+    },
+    {
+      "ref": "Defender.13",
+      "target": {
+        "type": "settingsCatalog",
+        "id": "device_vendor_msft_policy_config_defender_attacksurfacereductionrules_blockwin32apicallsfromofficemacros"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "device_vendor_msft_policy_config_defender_attacksurfacereductionrules_blockwin32apicallsfromofficemacros_block"
+      },
+      "test": {
+        "severity": null,
+        "name": "Block Win32 API calls from Office macros",
+        "valueName": "Block",
+        "categoryPath": "Defender",
+        "platform": "windows10",
+        "cspUrl": "https://docs.microsoft.com/en-us/windows/security/threat-protection/microsoft-defender-atp/attack-surface-reduction"
+      }
+    },
+    {
+      "ref": "Defender.14",
+      "target": {
+        "type": "settingsCatalog",
+        "id": "device_vendor_msft_policy_config_defender_attacksurfacereductionrules_blockexecutablefilesrunningunlesstheymeetprevalenceagetrustedlistcriterion"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "device_vendor_msft_policy_config_defender_attacksurfacereductionrules_blockexecutablefilesrunningunlesstheymeetprevalenceagetrustedlistcriterion_block"
+      },
+      "test": {
+        "severity": null,
+        "name": "Block executable files from running unless they meet a prevalence, age, or trusted list criterion",
+        "valueName": "Block",
+        "categoryPath": "Defender",
+        "platform": "windows10",
+        "cspUrl": "https://docs.microsoft.com/en-us/windows/security/threat-protection/microsoft-defender-atp/attack-surface-reduction"
+      }
+    },
+    {
+      "ref": "Defender.15",
+      "target": {
+        "type": "settingsCatalog",
+        "id": "device_vendor_msft_policy_config_defender_attacksurfacereductionrules_blockofficecommunicationappfromcreatingchildprocesses"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "device_vendor_msft_policy_config_defender_attacksurfacereductionrules_blockofficecommunicationappfromcreatingchildprocesses_block"
+      },
+      "test": {
+        "severity": null,
+        "name": "Block Office communication application from creating child processes",
+        "valueName": "Block",
+        "categoryPath": "Defender",
+        "platform": "windows10",
+        "cspUrl": "https://docs.microsoft.com/en-us/windows/security/threat-protection/microsoft-defender-atp/attack-surface-reduction"
+      }
+    },
+    {
+      "ref": "Defender.16",
+      "target": {
+        "type": "settingsCatalog",
+        "id": "device_vendor_msft_policy_config_defender_attacksurfacereductionrules_blockallofficeapplicationsfromcreatingchildprocesses"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "device_vendor_msft_policy_config_defender_attacksurfacereductionrules_blockallofficeapplicationsfromcreatingchildprocesses_block"
+      },
+      "test": {
+        "severity": null,
+        "name": "Block all Office applications from creating child processes",
+        "valueName": "Block",
+        "categoryPath": "Defender",
+        "platform": "windows10",
+        "cspUrl": "https://docs.microsoft.com/en-us/windows/security/threat-protection/microsoft-defender-atp/attack-surface-reduction"
+      }
+    },
+    {
+      "ref": "Defender.17",
+      "target": {
+        "type": "settingsCatalog",
+        "id": "device_vendor_msft_policy_config_defender_attacksurfacereductionrules_blockadobereaderfromcreatingchildprocesses"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "device_vendor_msft_policy_config_defender_attacksurfacereductionrules_blockadobereaderfromcreatingchildprocesses_block"
+      },
+      "test": {
+        "severity": null,
+        "name": "Block Adobe Reader from creating child processes",
+        "valueName": "Block",
+        "categoryPath": "Defender",
+        "platform": "windows10",
+        "cspUrl": "https://docs.microsoft.com/en-us/windows/security/threat-protection/microsoft-defender-atp/attack-surface-reduction"
+      }
+    },
+    {
+      "ref": "Defender.18",
+      "target": {
+        "type": "settingsCatalog",
+        "id": "device_vendor_msft_policy_config_defender_attacksurfacereductionrules_blockcredentialstealingfromwindowslocalsecurityauthoritysubsystem"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "device_vendor_msft_policy_config_defender_attacksurfacereductionrules_blockcredentialstealingfromwindowslocalsecurityauthoritysubsystem_block"
+      },
+      "test": {
+        "severity": null,
+        "name": "Block credential stealing from the Windows local security authority subsystem",
+        "valueName": "Block",
+        "categoryPath": "Defender",
+        "platform": "windows10",
+        "cspUrl": "https://docs.microsoft.com/en-us/windows/security/threat-protection/microsoft-defender-atp/attack-surface-reduction"
+      }
+    },
+    {
+      "ref": "Defender.19",
+      "target": {
+        "type": "settingsCatalog",
+        "id": "device_vendor_msft_policy_config_defender_attacksurfacereductionrules_blockjavascriptorvbscriptfromlaunchingdownloadedexecutablecontent"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "device_vendor_msft_policy_config_defender_attacksurfacereductionrules_blockjavascriptorvbscriptfromlaunchingdownloadedexecutablecontent_block"
+      },
+      "test": {
+        "severity": null,
+        "name": "Block JavaScript or VBScript from launching downloaded executable content",
+        "valueName": "Block",
+        "categoryPath": "Defender",
+        "platform": "windows10",
+        "cspUrl": "https://docs.microsoft.com/en-us/windows/security/threat-protection/microsoft-defender-atp/attack-surface-reduction"
+      }
+    },
+    {
+      "ref": "Defender.20",
+      "target": {
+        "type": "settingsCatalog",
+        "id": "device_vendor_msft_policy_config_defender_attacksurfacereductionrules_blockwebshellcreationforservers"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "device_vendor_msft_policy_config_defender_attacksurfacereductionrules_blockwebshellcreationforservers_block"
+      },
+      "test": {
+        "severity": null,
+        "name": "Block Webshell creation for Servers",
+        "valueName": "Block",
+        "categoryPath": "Defender",
+        "platform": "windows10",
+        "cspUrl": "https://docs.microsoft.com/en-us/windows/security/threat-protection/microsoft-defender-atp/attack-surface-reduction"
+      }
+    },
+    {
+      "ref": "Defender.21",
+      "target": {
+        "type": "settingsCatalog",
+        "id": "device_vendor_msft_policy_config_defender_attacksurfacereductionrules_blockuntrustedunsignedprocessesthatrunfromusb"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "device_vendor_msft_policy_config_defender_attacksurfacereductionrules_blockuntrustedunsignedprocessesthatrunfromusb_block"
+      },
+      "test": {
+        "severity": null,
+        "name": "Block untrusted and unsigned processes that run from USB",
+        "valueName": "Block",
+        "categoryPath": "Defender",
+        "platform": "windows10",
+        "cspUrl": "https://docs.microsoft.com/en-us/windows/security/threat-protection/microsoft-defender-atp/attack-surface-reduction"
+      }
+    },
+    {
+      "ref": "Defender.22",
+      "target": {
+        "type": "settingsCatalog",
+        "id": "device_vendor_msft_policy_config_defender_attacksurfacereductionrules_blockpersistencethroughwmieventsubscription"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "device_vendor_msft_policy_config_defender_attacksurfacereductionrules_blockpersistencethroughwmieventsubscription_audit"
+      },
+      "test": {
+        "severity": null,
+        "name": "Block persistence through WMI event subscription",
+        "valueName": "Audit",
+        "categoryPath": "Defender",
+        "platform": "windows10",
+        "cspUrl": "https://docs.microsoft.com/en-us/windows/security/threat-protection/microsoft-defender-atp/attack-surface-reduction"
+      }
+    },
+    {
+      "ref": "Defender.23",
+      "target": {
+        "type": "settingsCatalog",
+        "id": "device_vendor_msft_policy_config_defender_attacksurfacereductionrules_blockuseofcopiedorimpersonatedsystemtools"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "device_vendor_msft_policy_config_defender_attacksurfacereductionrules_blockuseofcopiedorimpersonatedsystemtools_block"
+      },
+      "test": {
+        "severity": null,
+        "name": "Block use of copied or impersonated system tools",
+        "valueName": "Block",
+        "categoryPath": "Defender",
+        "platform": "windows10",
+        "cspUrl": "https://docs.microsoft.com/en-us/windows/security/threat-protection/microsoft-defender-atp/attack-surface-reduction"
+      }
+    },
+    {
+      "ref": "Defender.24",
+      "target": {
+        "type": "settingsCatalog",
+        "id": "device_vendor_msft_policy_config_defender_attacksurfacereductionrules_blockabuseofexploitedvulnerablesigneddrivers"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "device_vendor_msft_policy_config_defender_attacksurfacereductionrules_blockabuseofexploitedvulnerablesigneddrivers_block"
+      },
+      "test": {
+        "severity": null,
+        "name": "Block abuse of exploited vulnerable signed drivers (Device)",
+        "valueName": "Block",
+        "categoryPath": "Defender",
+        "platform": "windows10",
+        "cspUrl": "https://docs.microsoft.com/en-us/windows/security/threat-protection/microsoft-defender-atp/attack-surface-reduction"
+      }
+    },
+    {
+      "ref": "Defender.25",
+      "target": {
+        "type": "settingsCatalog",
+        "id": "device_vendor_msft_policy_config_defender_attacksurfacereductionrules_blockprocesscreationsfrompsexecandwmicommands"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "device_vendor_msft_policy_config_defender_attacksurfacereductionrules_blockprocesscreationsfrompsexecandwmicommands_audit"
+      },
+      "test": {
+        "severity": null,
+        "name": "Block process creations originating from PSExec and WMI commands",
+        "valueName": "Audit",
+        "categoryPath": "Defender",
+        "platform": "windows10",
+        "cspUrl": "https://docs.microsoft.com/en-us/windows/security/threat-protection/microsoft-defender-atp/attack-surface-reduction"
+      }
+    },
+    {
+      "ref": "Defender.26",
+      "target": {
+        "type": "settingsCatalog",
+        "id": "device_vendor_msft_policy_config_defender_attacksurfacereductionrules_blockofficeapplicationsfromcreatingexecutablecontent"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "device_vendor_msft_policy_config_defender_attacksurfacereductionrules_blockofficeapplicationsfromcreatingexecutablecontent_block"
+      },
+      "test": {
+        "severity": null,
+        "name": "Block Office applications from creating executable content",
+        "valueName": "Block",
+        "categoryPath": "Defender",
+        "platform": "windows10",
+        "cspUrl": "https://docs.microsoft.com/en-us/windows/security/threat-protection/microsoft-defender-atp/attack-surface-reduction"
+      }
+    },
+    {
+      "ref": "Defender.27",
+      "target": {
+        "type": "settingsCatalog",
+        "id": "device_vendor_msft_policy_config_defender_attacksurfacereductionrules_blockofficeapplicationsfrominjectingcodeintootherprocesses"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "device_vendor_msft_policy_config_defender_attacksurfacereductionrules_blockofficeapplicationsfrominjectingcodeintootherprocesses_block"
+      },
+      "test": {
+        "severity": null,
+        "name": "Block Office applications from injecting code into other processes",
+        "valueName": "Block",
+        "categoryPath": "Defender",
+        "platform": "windows10",
+        "cspUrl": "https://docs.microsoft.com/en-us/windows/security/threat-protection/microsoft-defender-atp/attack-surface-reduction"
+      }
+    },
+    {
+      "ref": "Defender.28",
+      "target": {
+        "type": "settingsCatalog",
+        "id": "device_vendor_msft_policy_config_defender_attacksurfacereductionrules_blockrebootingmachineinsafemode"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "device_vendor_msft_policy_config_defender_attacksurfacereductionrules_blockrebootingmachineinsafemode_block"
+      },
+      "test": {
+        "severity": null,
+        "name": "Block rebooting machine in Safe Mode",
+        "valueName": "Block",
+        "categoryPath": "Defender",
+        "platform": "windows10",
+        "cspUrl": "https://docs.microsoft.com/en-us/windows/security/threat-protection/microsoft-defender-atp/attack-surface-reduction"
+      }
+    },
+    {
+      "ref": "Defender.29",
+      "target": {
+        "type": "settingsCatalog",
+        "id": "device_vendor_msft_policy_config_defender_attacksurfacereductionrules_useadvancedprotectionagainstransomware"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "device_vendor_msft_policy_config_defender_attacksurfacereductionrules_useadvancedprotectionagainstransomware_block"
+      },
+      "test": {
+        "severity": null,
+        "name": "Use advanced protection against ransomware",
+        "valueName": "Block",
+        "categoryPath": "Defender",
+        "platform": "windows10",
+        "cspUrl": "https://docs.microsoft.com/en-us/windows/security/threat-protection/microsoft-defender-atp/attack-surface-reduction"
+      }
+    },
+    {
+      "ref": "Defender.30",
+      "target": {
+        "type": "settingsCatalog",
+        "id": "device_vendor_msft_policy_config_defender_attacksurfacereductionrules_blockexecutablecontentfromemailclientandwebmail"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "device_vendor_msft_policy_config_defender_attacksurfacereductionrules_blockexecutablecontentfromemailclientandwebmail_block"
+      },
+      "test": {
+        "severity": null,
+        "name": "Block executable content from email client and webmail",
+        "valueName": "Block",
+        "categoryPath": "Defender",
+        "platform": "windows10",
+        "cspUrl": "https://docs.microsoft.com/en-us/windows/security/threat-protection/microsoft-defender-atp/attack-surface-reduction"
+      }
+    },
+    {
+      "ref": "Defender.31",
+      "target": {
+        "type": "settingsCatalog",
+        "id": "device_vendor_msft_policy_config_defender_checkforsignaturesbeforerunningscan"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "device_vendor_msft_policy_config_defender_checkforsignaturesbeforerunningscan_1"
+      },
+      "test": {
+        "severity": null,
+        "name": "Check For Signatures Before Running Scan",
+        "valueName": "Enabled",
+        "categoryPath": "Defender",
+        "platform": "windows10",
+        "cspUrl": "https://docs.microsoft.com/en-us/windows/client-management/mdm/policy-csp-defender"
+      }
+    },
+    {
+      "ref": "Defender.32",
+      "target": {
+        "type": "settingsCatalog",
+        "id": "device_vendor_msft_policy_config_defender_cloudblocklevel"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "device_vendor_msft_policy_config_defender_cloudblocklevel_2"
+      },
+      "test": {
+        "severity": null,
+        "name": "Cloud Block Level",
+        "valueName": "High",
+        "categoryPath": "Defender",
+        "platform": "windows10",
+        "cspUrl": "https://docs.microsoft.com/en-us/windows/client-management/mdm/policy-csp-defender"
+      }
+    },
+    {
+      "ref": "Defender.33",
+      "target": {
+        "type": "settingsCatalog",
+        "id": "device_vendor_msft_policy_config_defender_cloudextendedtimeout"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "50"
+      },
+      "test": {
+        "severity": null,
+        "name": "Cloud Extended Timeout",
+        "valueName": "50",
+        "categoryPath": "Defender",
+        "platform": "windows10",
+        "cspUrl": "https://docs.microsoft.com/en-us/windows/client-management/mdm/policy-csp-defender"
+      }
+    },
+    {
+      "ref": "Defender.34",
+      "target": {
+        "type": "settingsCatalog",
+        "id": "device_vendor_msft_defender_configuration_disablelocaladminmerge"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "device_vendor_msft_defender_configuration_disablelocaladminmerge_0"
+      },
+      "test": {
+        "severity": null,
+        "name": "Disable Local Admin Merge",
+        "valueName": "Enable Local Admin Merge",
+        "categoryPath": "Defender",
+        "platform": "windows10",
+        "cspUrl": "https://docs.microsoft.com/windows/client-management/mdm/Defender-csp/"
+      }
+    },
+    {
+      "ref": "Defender.35",
+      "target": {
+        "type": "settingsCatalog",
+        "id": "device_vendor_msft_policy_config_defender_enablenetworkprotection"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "device_vendor_msft_policy_config_defender_enablenetworkprotection_1"
+      },
+      "test": {
+        "severity": null,
+        "name": "Enable Network Protection",
+        "valueName": "Enabled (block mode)",
+        "categoryPath": "Defender",
+        "platform": "windows10",
+        "cspUrl": "https://docs.microsoft.com/en-us/windows/client-management/mdm/policy-csp-defender"
+      }
+    },
+    {
+      "ref": "Defender.36",
+      "target": {
+        "type": "settingsCatalog",
+        "id": "device_vendor_msft_defender_configuration_hideexclusionsfromlocaladmins"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "device_vendor_msft_defender_configuration_hideexclusionsfromlocaladmins_1"
+      },
+      "test": {
+        "severity": null,
+        "name": "Hide Exclusions From Local Admins",
+        "valueName": "If you enable this setting, local admins will no longer be able to see the exclusion list in Windows Security App or via PowerShell.",
+        "categoryPath": "Defender",
+        "platform": "windows10",
+        "cspUrl": "https://docs.microsoft.com/windows/client-management/mdm/Defender-csp/"
+      }
+    },
+    {
+      "ref": "Defender.37",
+      "target": {
+        "type": "settingsCatalog",
+        "id": "device_vendor_msft_defender_configuration_hideexclusionsfromlocalusers"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "device_vendor_msft_defender_configuration_hideexclusionsfromlocalusers_1"
+      },
+      "test": {
+        "severity": null,
+        "name": "Hide Exclusions From Local Users",
+        "valueName": "If you enable this setting, local users will no longer be able to see the exclusion list in Windows Security App or via PowerShell.",
+        "categoryPath": "Defender",
+        "platform": "windows10",
+        "cspUrl": "https://docs.microsoft.com/windows/client-management/mdm/Defender-csp/"
+      }
+    },
+    {
+      "ref": "Defender.38",
+      "target": {
+        "type": "settingsCatalog",
+        "id": "device_vendor_msft_defender_configuration_oobeenablertpandsigupdate"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "device_vendor_msft_defender_configuration_oobeenablertpandsigupdate_1"
+      },
+      "test": {
+        "severity": null,
+        "name": "Oobe Enable Rtp And Sig Update",
+        "valueName": "If you enable this setting, real-time protection and Security Intelligence Updates are enabled during OOBE.",
+        "categoryPath": "Defender",
+        "platform": "windows10",
+        "cspUrl": "https://docs.microsoft.com/windows/client-management/mdm/Defender-csp/"
+      }
+    },
+    {
+      "ref": "Defender.39",
+      "target": {
+        "type": "settingsCatalog",
+        "id": "device_vendor_msft_policy_config_defender_puaprotection"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "device_vendor_msft_policy_config_defender_puaprotection_1"
+      },
+      "test": {
+        "severity": null,
+        "name": "PUA Protection",
+        "valueName": "PUA Protection on. Detected items are blocked. They will show in history along with other threats.",
+        "categoryPath": "Defender",
+        "platform": "windows10",
+        "cspUrl": "https://docs.microsoft.com/en-us/windows/client-management/mdm/policy-csp-defender"
+      }
+    },
+    {
+      "ref": "Defender.40",
+      "target": {
+        "type": "settingsCatalog",
+        "id": "device_vendor_msft_policy_config_defender_realtimescandirection"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "device_vendor_msft_policy_config_defender_realtimescandirection_0"
+      },
+      "test": {
+        "severity": null,
+        "name": "Real Time Scan Direction",
+        "valueName": "Monitor all files (bi-directional).",
+        "categoryPath": "Defender",
+        "platform": "windows10",
+        "cspUrl": "https://docs.microsoft.com/windows/client-management/mdm/policy-csp-Defender#realtimescandirection"
+      }
+    },
+    {
+      "ref": "Defender.41",
+      "target": {
+        "type": "settingsCatalog",
+        "id": "device_vendor_msft_policy_config_defender_scanparameter"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "device_vendor_msft_policy_config_defender_scanparameter_1"
+      },
+      "test": {
+        "severity": null,
+        "name": "Scan Parameter",
+        "valueName": "Quick scan",
+        "categoryPath": "Defender",
+        "platform": "windows10",
+        "cspUrl": "https://docs.microsoft.com/en-us/windows/client-management/mdm/policy-csp-defender"
+      }
+    },
+    {
+      "ref": "Defender.42",
+      "target": {
+        "type": "settingsCatalog",
+        "id": "device_vendor_msft_policy_config_defender_schedulequickscantime"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "120"
+      },
+      "test": {
+        "severity": null,
+        "name": "Schedule Quick Scan Time",
+        "valueName": "120",
+        "categoryPath": "Defender",
+        "platform": "windows10",
+        "cspUrl": "https://docs.microsoft.com/windows/client-management/mdm/policy-csp-Defender#schedulequickscantime"
+      }
+    },
+    {
+      "ref": "Defender.43",
+      "target": {
+        "type": "settingsCatalog",
+        "id": "device_vendor_msft_policy_config_defender_schedulescanday"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "device_vendor_msft_policy_config_defender_schedulescanday_0"
+      },
+      "test": {
+        "severity": null,
+        "name": "Schedule Scan Day",
+        "valueName": "Every day",
+        "categoryPath": "Defender",
+        "platform": "windows10",
+        "cspUrl": "https://docs.microsoft.com/windows/client-management/mdm/policy-csp-Defender#schedulescanday"
+      }
+    },
+    {
+      "ref": "Defender.44",
+      "target": {
+        "type": "settingsCatalog",
+        "id": "device_vendor_msft_policy_config_defender_schedulescantime"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "120"
+      },
+      "test": {
+        "severity": null,
+        "name": "Schedule Scan Time",
+        "valueName": "120",
+        "categoryPath": "Defender",
+        "platform": "windows10",
+        "cspUrl": "https://docs.microsoft.com/windows/client-management/mdm/policy-csp-Defender#schedulescantime"
+      }
+    },
+    {
+      "ref": "Defender.45",
+      "target": {
+        "type": "settingsCatalog",
+        "id": "device_vendor_msft_policy_config_defender_signatureupdateinterval"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "4"
+      },
+      "test": {
+        "severity": null,
+        "name": "Signature Update Interval",
+        "valueName": "4",
+        "categoryPath": "Defender",
+        "platform": "windows10",
+        "cspUrl": "https://docs.microsoft.com/windows/client-management/mdm/policy-csp-Defender#signatureupdateinterval"
+      }
+    },
+    {
+      "ref": "Defender.46",
+      "target": {
+        "type": "settingsCatalog",
+        "id": "device_vendor_msft_policy_config_defender_submitsamplesconsent"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "device_vendor_msft_policy_config_defender_submitsamplesconsent_3"
+      },
+      "test": {
+        "severity": null,
+        "name": "Submit Samples Consent",
+        "valueName": "Send all samples automatically.",
+        "categoryPath": "Defender",
+        "platform": "windows10",
+        "cspUrl": "https://docs.microsoft.com/en-us/windows/client-management/mdm/policy-csp-defender"
+      }
+    },
+    {
+      "ref": "DeviceGuard.1",
+      "target": {
+        "type": "settingsCatalog",
+        "id": "device_vendor_msft_policy_config_deviceguard_lsacfgflags"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "device_vendor_msft_policy_config_deviceguard_lsacfgflags_1"
+      },
+      "test": {
+        "severity": null,
+        "name": "Credential Guard",
+        "valueName": "(Enabled with UEFI lock) Turns on Credential Guard with UEFI lock.",
+        "categoryPath": "Device Guard",
+        "platform": "windows10",
+        "cspUrl": "https://docs.microsoft.com/en-us/windows/client-management/mdm/policy-csp-deviceguard#lsacfgflags"
+      }
+    },
+    {
+      "ref": "DmaGuard.1",
+      "target": {
+        "type": "settingsCatalog",
+        "id": "device_vendor_msft_policy_config_dmaguard_deviceenumerationpolicy"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "device_vendor_msft_policy_config_dmaguard_deviceenumerationpolicy_0"
+      },
+      "test": {
+        "severity": null,
+        "name": "Device Enumeration Policy",
+        "valueName": "Block all (Most restrictive)",
+        "categoryPath": "Dma Guard",
+        "platform": "windows10",
+        "cspUrl": "https://docs.microsoft.com/en-us/windows/client-management/mdm/policy-csp-dmaguard#deviceenumerationpolicy"
+      }
+    },
+    {
+      "ref": "Firewall.1",
+      "target": {
+        "type": "settingsCatalog",
+        "id": "vendor_msft_firewall_mdmstore_global_crlcheck"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "vendor_msft_firewall_mdmstore_global_crlcheck_0"
+      },
+      "test": {
+        "severity": null,
+        "name": "Certificate revocation list verification",
+        "valueName": "None",
+        "categoryPath": "Firewall",
+        "platform": "windows10",
+        "cspUrl": "https://docs.microsoft.com/windows/client-management/mdm/Firewall-csp/"
+      }
+    },
+    {
+      "ref": "Firewall.2",
+      "target": {
+        "type": "settingsCatalog",
+        "id": "vendor_msft_firewall_mdmstore_global_disablestatefulftp"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "vendor_msft_firewall_mdmstore_global_disablestatefulftp_true"
+      },
+      "test": {
+        "severity": null,
+        "name": "Disable Stateful Ftp",
+        "valueName": "True",
+        "categoryPath": "Firewall",
+        "platform": "windows10",
+        "cspUrl": "https://docs.microsoft.com/windows/client-management/mdm/Firewall-csp/"
+      }
+    },
+    {
+      "ref": "Firewall.3",
+      "target": {
+        "type": "settingsCatalog",
+        "id": "vendor_msft_firewall_mdmstore_domainprofile_enablefirewall"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "vendor_msft_firewall_mdmstore_domainprofile_enablefirewall_true"
+      },
+      "test": {
+        "severity": null,
+        "name": "Enable Domain Network Firewall",
+        "valueName": "True",
+        "categoryPath": "Firewall",
+        "platform": "windows10",
+        "cspUrl": "https://docs.microsoft.com/en-us/windows/client-management/mdm/firewall-csp"
+      }
+    },
+    {
+      "ref": "Firewall.4",
+      "target": {
+        "type": "settingsCatalog",
+        "id": "vendor_msft_firewall_mdmstore_domainprofile_enablefirewall"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "vendor_msft_firewall_mdmstore_domainprofile_enablefirewall_true"
+      },
+      "children": [
+        {
+          "id": "vendor_msft_firewall_mdmstore_domainprofile_allowlocalipsecpolicymerge",
+          "rule": {
+            "op": "equals",
+            "value": "vendor_msft_firewall_mdmstore_domainprofile_allowlocalipsecpolicymerge_true"
+          },
+          "name": "Allow Local Ipsec Policy Merge",
+          "valueName": "True"
+        }
+      ],
+      "test": {
+        "severity": null,
+        "name": "Enable Domain Network Firewall",
+        "valueName": "True",
+        "categoryPath": "Firewall",
+        "platform": "windows10",
+        "cspUrl": "https://docs.microsoft.com/en-us/windows/client-management/mdm/firewall-csp",
+        "namedByChild": true
+      }
+    },
+    {
+      "ref": "Firewall.5",
+      "target": {
+        "type": "settingsCatalog",
+        "id": "vendor_msft_firewall_mdmstore_domainprofile_enablefirewall"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "vendor_msft_firewall_mdmstore_domainprofile_enablefirewall_true"
+      },
+      "children": [
+        {
+          "id": "vendor_msft_firewall_mdmstore_domainprofile_disablestealthmode",
+          "rule": {
+            "op": "equals",
+            "value": "vendor_msft_firewall_mdmstore_domainprofile_disablestealthmode_false"
+          },
+          "name": "Disable Stealth Mode",
+          "valueName": "False"
+        }
+      ],
+      "test": {
+        "severity": null,
+        "name": "Enable Domain Network Firewall",
+        "valueName": "True",
+        "categoryPath": "Firewall",
+        "platform": "windows10",
+        "cspUrl": "https://docs.microsoft.com/en-us/windows/client-management/mdm/firewall-csp",
+        "namedByChild": true
+      }
+    },
+    {
+      "ref": "Firewall.6",
+      "target": {
+        "type": "settingsCatalog",
+        "id": "vendor_msft_firewall_mdmstore_domainprofile_enablefirewall"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "vendor_msft_firewall_mdmstore_domainprofile_enablefirewall_true"
+      },
+      "children": [
+        {
+          "id": "vendor_msft_firewall_mdmstore_domainprofile_disableinboundnotifications",
+          "rule": {
+            "op": "equals",
+            "value": "vendor_msft_firewall_mdmstore_domainprofile_disableinboundnotifications_true"
+          },
+          "name": "Disable Inbound Notifications",
+          "valueName": "True"
+        }
+      ],
+      "test": {
+        "severity": null,
+        "name": "Enable Domain Network Firewall",
+        "valueName": "True",
+        "categoryPath": "Firewall",
+        "platform": "windows10",
+        "cspUrl": "https://docs.microsoft.com/en-us/windows/client-management/mdm/firewall-csp",
+        "namedByChild": true
+      }
+    },
+    {
+      "ref": "Firewall.7",
+      "target": {
+        "type": "settingsCatalog",
+        "id": "vendor_msft_firewall_mdmstore_domainprofile_enablefirewall"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "vendor_msft_firewall_mdmstore_domainprofile_enablefirewall_true"
+      },
+      "children": [
+        {
+          "id": "vendor_msft_firewall_mdmstore_domainprofile_disableunicastresponsestomulticastbroadcast",
+          "rule": {
+            "op": "equals",
+            "value": "vendor_msft_firewall_mdmstore_domainprofile_disableunicastresponsestomulticastbroadcast_false"
+          },
+          "name": "Disable Unicast Responses To Multicast Broadcast",
+          "valueName": "False"
+        }
+      ],
+      "test": {
+        "severity": null,
+        "name": "Enable Domain Network Firewall",
+        "valueName": "True",
+        "categoryPath": "Firewall",
+        "platform": "windows10",
+        "cspUrl": "https://docs.microsoft.com/en-us/windows/client-management/mdm/firewall-csp",
+        "namedByChild": true
+      }
+    },
+    {
+      "ref": "Firewall.8",
+      "target": {
+        "type": "settingsCatalog",
+        "id": "vendor_msft_firewall_mdmstore_domainprofile_enablefirewall"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "vendor_msft_firewall_mdmstore_domainprofile_enablefirewall_true"
+      },
+      "children": [
+        {
+          "id": "vendor_msft_firewall_mdmstore_domainprofile_globalportsallowuserprefmerge",
+          "rule": {
+            "op": "equals",
+            "value": "vendor_msft_firewall_mdmstore_domainprofile_globalportsallowuserprefmerge_true"
+          },
+          "name": "Global Ports Allow User Pref Merge",
+          "valueName": "True"
+        }
+      ],
+      "test": {
+        "severity": null,
+        "name": "Enable Domain Network Firewall",
+        "valueName": "True",
+        "categoryPath": "Firewall",
+        "platform": "windows10",
+        "cspUrl": "https://docs.microsoft.com/en-us/windows/client-management/mdm/firewall-csp",
+        "namedByChild": true
+      }
+    },
+    {
+      "ref": "Firewall.9",
+      "target": {
+        "type": "settingsCatalog",
+        "id": "vendor_msft_firewall_mdmstore_domainprofile_enablefirewall"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "vendor_msft_firewall_mdmstore_domainprofile_enablefirewall_true"
+      },
+      "children": [
+        {
+          "id": "vendor_msft_firewall_mdmstore_domainprofile_disablestealthmodeipsecsecuredpacketexemption",
+          "rule": {
+            "op": "equals",
+            "value": "vendor_msft_firewall_mdmstore_domainprofile_disablestealthmodeipsecsecuredpacketexemption_true"
+          },
+          "name": "Disable Stealth Mode Ipsec Secured Packet Exemption",
+          "valueName": "True"
+        }
+      ],
+      "test": {
+        "severity": null,
+        "name": "Enable Domain Network Firewall",
+        "valueName": "True",
+        "categoryPath": "Firewall",
+        "platform": "windows10",
+        "cspUrl": "https://docs.microsoft.com/en-us/windows/client-management/mdm/firewall-csp",
+        "namedByChild": true
+      }
+    },
+    {
+      "ref": "Firewall.10",
+      "target": {
+        "type": "settingsCatalog",
+        "id": "vendor_msft_firewall_mdmstore_domainprofile_enablefirewall"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "vendor_msft_firewall_mdmstore_domainprofile_enablefirewall_true"
+      },
+      "children": [
+        {
+          "id": "vendor_msft_firewall_mdmstore_domainprofile_allowlocalpolicymerge",
+          "rule": {
+            "op": "equals",
+            "value": "vendor_msft_firewall_mdmstore_domainprofile_allowlocalpolicymerge_true"
+          },
+          "name": "Allow Local Policy Merge",
+          "valueName": "True"
+        }
+      ],
+      "test": {
+        "severity": null,
+        "name": "Enable Domain Network Firewall",
+        "valueName": "True",
+        "categoryPath": "Firewall",
+        "platform": "windows10",
+        "cspUrl": "https://docs.microsoft.com/en-us/windows/client-management/mdm/firewall-csp",
+        "namedByChild": true
+      }
+    },
+    {
+      "ref": "Firewall.11",
+      "target": {
+        "type": "settingsCatalog",
+        "id": "vendor_msft_firewall_mdmstore_global_enablepacketqueue"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "vendor_msft_firewall_mdmstore_global_enablepacketqueue_0"
+      },
+      "test": {
+        "severity": null,
+        "name": "Enable Packet Queue",
+        "valueName": "Disabled",
+        "categoryPath": "Firewall",
+        "platform": "windows10",
+        "cspUrl": "https://docs.microsoft.com/windows/client-management/mdm/Firewall-csp/"
+      }
+    },
+    {
+      "ref": "Firewall.12",
+      "target": {
+        "type": "settingsCatalog",
+        "id": "vendor_msft_firewall_mdmstore_privateprofile_enablefirewall"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "vendor_msft_firewall_mdmstore_privateprofile_enablefirewall_true"
+      },
+      "test": {
+        "severity": null,
+        "name": "Enable Private Network Firewall",
+        "valueName": "True",
+        "categoryPath": "Firewall",
+        "platform": "windows10",
+        "cspUrl": "https://docs.microsoft.com/en-us/windows/client-management/mdm/firewall-csp"
+      }
+    },
+    {
+      "ref": "Firewall.13",
+      "target": {
+        "type": "settingsCatalog",
+        "id": "vendor_msft_firewall_mdmstore_privateprofile_enablefirewall"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "vendor_msft_firewall_mdmstore_privateprofile_enablefirewall_true"
+      },
+      "children": [
+        {
+          "id": "vendor_msft_firewall_mdmstore_privateprofile_defaultinboundaction",
+          "rule": {
+            "op": "equals",
+            "value": "vendor_msft_firewall_mdmstore_privateprofile_defaultinboundaction_1"
+          },
+          "name": "Default Inbound Action for Private Profile",
+          "valueName": "Block"
+        }
+      ],
+      "test": {
+        "severity": null,
+        "name": "Enable Private Network Firewall",
+        "valueName": "True",
+        "categoryPath": "Firewall",
+        "platform": "windows10",
+        "cspUrl": "https://docs.microsoft.com/en-us/windows/client-management/mdm/firewall-csp",
+        "namedByChild": true
+      }
+    },
+    {
+      "ref": "Firewall.14",
+      "target": {
+        "type": "settingsCatalog",
+        "id": "vendor_msft_firewall_mdmstore_privateprofile_enablefirewall"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "vendor_msft_firewall_mdmstore_privateprofile_enablefirewall_true"
+      },
+      "children": [
+        {
+          "id": "vendor_msft_firewall_mdmstore_privateprofile_disableunicastresponsestomulticastbroadcast",
+          "rule": {
+            "op": "equals",
+            "value": "vendor_msft_firewall_mdmstore_privateprofile_disableunicastresponsestomulticastbroadcast_false"
+          },
+          "name": "Disable Unicast Responses To Multicast Broadcast",
+          "valueName": "False"
+        }
+      ],
+      "test": {
+        "severity": null,
+        "name": "Enable Private Network Firewall",
+        "valueName": "True",
+        "categoryPath": "Firewall",
+        "platform": "windows10",
+        "cspUrl": "https://docs.microsoft.com/en-us/windows/client-management/mdm/firewall-csp",
+        "namedByChild": true
+      }
+    },
+    {
+      "ref": "Firewall.15",
+      "target": {
+        "type": "settingsCatalog",
+        "id": "vendor_msft_firewall_mdmstore_privateprofile_enablefirewall"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "vendor_msft_firewall_mdmstore_privateprofile_enablefirewall_true"
+      },
+      "children": [
+        {
+          "id": "vendor_msft_firewall_mdmstore_privateprofile_disablestealthmode",
+          "rule": {
+            "op": "equals",
+            "value": "vendor_msft_firewall_mdmstore_privateprofile_disablestealthmode_false"
+          },
+          "name": "Disable Stealth Mode",
+          "valueName": "False"
+        }
+      ],
+      "test": {
+        "severity": null,
+        "name": "Enable Private Network Firewall",
+        "valueName": "True",
+        "categoryPath": "Firewall",
+        "platform": "windows10",
+        "cspUrl": "https://docs.microsoft.com/en-us/windows/client-management/mdm/firewall-csp",
+        "namedByChild": true
+      }
+    },
+    {
+      "ref": "Firewall.16",
+      "target": {
+        "type": "settingsCatalog",
+        "id": "vendor_msft_firewall_mdmstore_privateprofile_enablefirewall"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "vendor_msft_firewall_mdmstore_privateprofile_enablefirewall_true"
+      },
+      "children": [
+        {
+          "id": "vendor_msft_firewall_mdmstore_privateprofile_globalportsallowuserprefmerge",
+          "rule": {
+            "op": "equals",
+            "value": "vendor_msft_firewall_mdmstore_privateprofile_globalportsallowuserprefmerge_true"
+          },
+          "name": "Global Ports Allow User Pref Merge",
+          "valueName": "True"
+        }
+      ],
+      "test": {
+        "severity": null,
+        "name": "Enable Private Network Firewall",
+        "valueName": "True",
+        "categoryPath": "Firewall",
+        "platform": "windows10",
+        "cspUrl": "https://docs.microsoft.com/en-us/windows/client-management/mdm/firewall-csp",
+        "namedByChild": true
+      }
+    },
+    {
+      "ref": "Firewall.17",
+      "target": {
+        "type": "settingsCatalog",
+        "id": "vendor_msft_firewall_mdmstore_privateprofile_enablefirewall"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "vendor_msft_firewall_mdmstore_privateprofile_enablefirewall_true"
+      },
+      "children": [
+        {
+          "id": "vendor_msft_firewall_mdmstore_privateprofile_allowlocalipsecpolicymerge",
+          "rule": {
+            "op": "equals",
+            "value": "vendor_msft_firewall_mdmstore_privateprofile_allowlocalipsecpolicymerge_true"
+          },
+          "name": "Allow Local Ipsec Policy Merge",
+          "valueName": "True"
+        }
+      ],
+      "test": {
+        "severity": null,
+        "name": "Enable Private Network Firewall",
+        "valueName": "True",
+        "categoryPath": "Firewall",
+        "platform": "windows10",
+        "cspUrl": "https://docs.microsoft.com/en-us/windows/client-management/mdm/firewall-csp",
+        "namedByChild": true
+      }
+    },
+    {
+      "ref": "Firewall.18",
+      "target": {
+        "type": "settingsCatalog",
+        "id": "vendor_msft_firewall_mdmstore_privateprofile_enablefirewall"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "vendor_msft_firewall_mdmstore_privateprofile_enablefirewall_true"
+      },
+      "children": [
+        {
+          "id": "vendor_msft_firewall_mdmstore_privateprofile_disablestealthmodeipsecsecuredpacketexemption",
+          "rule": {
+            "op": "equals",
+            "value": "vendor_msft_firewall_mdmstore_privateprofile_disablestealthmodeipsecsecuredpacketexemption_true"
+          },
+          "name": "Disable Stealth Mode Ipsec Secured Packet Exemption",
+          "valueName": "True"
+        }
+      ],
+      "test": {
+        "severity": null,
+        "name": "Enable Private Network Firewall",
+        "valueName": "True",
+        "categoryPath": "Firewall",
+        "platform": "windows10",
+        "cspUrl": "https://docs.microsoft.com/en-us/windows/client-management/mdm/firewall-csp",
+        "namedByChild": true
+      }
+    },
+    {
+      "ref": "Firewall.19",
+      "target": {
+        "type": "settingsCatalog",
+        "id": "vendor_msft_firewall_mdmstore_privateprofile_enablefirewall"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "vendor_msft_firewall_mdmstore_privateprofile_enablefirewall_true"
+      },
+      "children": [
+        {
+          "id": "vendor_msft_firewall_mdmstore_privateprofile_disableinboundnotifications",
+          "rule": {
+            "op": "equals",
+            "value": "vendor_msft_firewall_mdmstore_privateprofile_disableinboundnotifications_true"
+          },
+          "name": "Disable Inbound Notifications",
+          "valueName": "True"
+        }
+      ],
+      "test": {
+        "severity": null,
+        "name": "Enable Private Network Firewall",
+        "valueName": "True",
+        "categoryPath": "Firewall",
+        "platform": "windows10",
+        "cspUrl": "https://docs.microsoft.com/en-us/windows/client-management/mdm/firewall-csp",
+        "namedByChild": true
+      }
+    },
+    {
+      "ref": "Firewall.20",
+      "target": {
+        "type": "settingsCatalog",
+        "id": "vendor_msft_firewall_mdmstore_privateprofile_enablefirewall"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "vendor_msft_firewall_mdmstore_privateprofile_enablefirewall_true"
+      },
+      "children": [
+        {
+          "id": "vendor_msft_firewall_mdmstore_privateprofile_allowlocalpolicymerge",
+          "rule": {
+            "op": "equals",
+            "value": "vendor_msft_firewall_mdmstore_privateprofile_allowlocalpolicymerge_true"
+          },
+          "name": "Allow Local Policy Merge",
+          "valueName": "True"
+        }
+      ],
+      "test": {
+        "severity": null,
+        "name": "Enable Private Network Firewall",
+        "valueName": "True",
+        "categoryPath": "Firewall",
+        "platform": "windows10",
+        "cspUrl": "https://docs.microsoft.com/en-us/windows/client-management/mdm/firewall-csp",
+        "namedByChild": true
+      }
+    },
+    {
+      "ref": "Firewall.21",
+      "target": {
+        "type": "settingsCatalog",
+        "id": "vendor_msft_firewall_mdmstore_privateprofile_enablefirewall"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "vendor_msft_firewall_mdmstore_privateprofile_enablefirewall_true"
+      },
+      "children": [
+        {
+          "id": "vendor_msft_firewall_mdmstore_privateprofile_defaultoutboundaction",
+          "rule": {
+            "op": "equals",
+            "value": "vendor_msft_firewall_mdmstore_privateprofile_defaultoutboundaction_0"
+          },
+          "name": "Default Outbound Action",
+          "valueName": "Allow"
+        }
+      ],
+      "test": {
+        "severity": null,
+        "name": "Enable Private Network Firewall",
+        "valueName": "True",
+        "categoryPath": "Firewall",
+        "platform": "windows10",
+        "cspUrl": "https://docs.microsoft.com/en-us/windows/client-management/mdm/firewall-csp",
+        "namedByChild": true
+      }
+    },
+    {
+      "ref": "Firewall.22",
+      "target": {
+        "type": "settingsCatalog",
+        "id": "vendor_msft_firewall_mdmstore_privateprofile_enablefirewall"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "vendor_msft_firewall_mdmstore_privateprofile_enablefirewall_true"
+      },
+      "children": [
+        {
+          "id": "vendor_msft_firewall_mdmstore_privateprofile_authappsallowuserprefmerge",
+          "rule": {
+            "op": "equals",
+            "value": "vendor_msft_firewall_mdmstore_privateprofile_authappsallowuserprefmerge_true"
+          },
+          "name": "Auth Apps Allow User Pref Merge",
+          "valueName": "True"
+        }
+      ],
+      "test": {
+        "severity": null,
+        "name": "Enable Private Network Firewall",
+        "valueName": "True",
+        "categoryPath": "Firewall",
+        "platform": "windows10",
+        "cspUrl": "https://docs.microsoft.com/en-us/windows/client-management/mdm/firewall-csp",
+        "namedByChild": true
+      }
+    },
+    {
+      "ref": "Firewall.23",
+      "target": {
+        "type": "settingsCatalog",
+        "id": "vendor_msft_firewall_mdmstore_publicprofile_enablefirewall"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "vendor_msft_firewall_mdmstore_publicprofile_enablefirewall_true"
+      },
+      "test": {
+        "severity": null,
+        "name": "Enable Public Network Firewall",
+        "valueName": "True",
+        "categoryPath": "Firewall",
+        "platform": "windows10",
+        "cspUrl": "https://docs.microsoft.com/en-us/windows/client-management/mdm/firewall-csp"
+      }
+    },
+    {
+      "ref": "Firewall.24",
+      "target": {
+        "type": "settingsCatalog",
+        "id": "vendor_msft_firewall_mdmstore_publicprofile_enablefirewall"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "vendor_msft_firewall_mdmstore_publicprofile_enablefirewall_true"
+      },
+      "children": [
+        {
+          "id": "vendor_msft_firewall_mdmstore_publicprofile_disablestealthmode",
+          "rule": {
+            "op": "equals",
+            "value": "vendor_msft_firewall_mdmstore_publicprofile_disablestealthmode_false"
+          },
+          "name": "Disable Stealth Mode",
+          "valueName": "False"
+        }
+      ],
+      "test": {
+        "severity": null,
+        "name": "Enable Public Network Firewall",
+        "valueName": "True",
+        "categoryPath": "Firewall",
+        "platform": "windows10",
+        "cspUrl": "https://docs.microsoft.com/en-us/windows/client-management/mdm/firewall-csp",
+        "namedByChild": true
+      }
+    },
+    {
+      "ref": "Firewall.25",
+      "target": {
+        "type": "settingsCatalog",
+        "id": "vendor_msft_firewall_mdmstore_publicprofile_enablefirewall"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "vendor_msft_firewall_mdmstore_publicprofile_enablefirewall_true"
+      },
+      "children": [
+        {
+          "id": "vendor_msft_firewall_mdmstore_publicprofile_defaultoutboundaction",
+          "rule": {
+            "op": "equals",
+            "value": "vendor_msft_firewall_mdmstore_publicprofile_defaultoutboundaction_0"
+          },
+          "name": "Default Outbound Action",
+          "valueName": "Allow"
+        }
+      ],
+      "test": {
+        "severity": null,
+        "name": "Enable Public Network Firewall",
+        "valueName": "True",
+        "categoryPath": "Firewall",
+        "platform": "windows10",
+        "cspUrl": "https://docs.microsoft.com/en-us/windows/client-management/mdm/firewall-csp",
+        "namedByChild": true
+      }
+    },
+    {
+      "ref": "Firewall.26",
+      "target": {
+        "type": "settingsCatalog",
+        "id": "vendor_msft_firewall_mdmstore_publicprofile_enablefirewall"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "vendor_msft_firewall_mdmstore_publicprofile_enablefirewall_true"
+      },
+      "children": [
+        {
+          "id": "vendor_msft_firewall_mdmstore_publicprofile_disableinboundnotifications",
+          "rule": {
+            "op": "equals",
+            "value": "vendor_msft_firewall_mdmstore_publicprofile_disableinboundnotifications_true"
+          },
+          "name": "Disable Inbound Notifications",
+          "valueName": "True"
+        }
+      ],
+      "test": {
+        "severity": null,
+        "name": "Enable Public Network Firewall",
+        "valueName": "True",
+        "categoryPath": "Firewall",
+        "platform": "windows10",
+        "cspUrl": "https://docs.microsoft.com/en-us/windows/client-management/mdm/firewall-csp",
+        "namedByChild": true
+      }
+    },
+    {
+      "ref": "Firewall.27",
+      "target": {
+        "type": "settingsCatalog",
+        "id": "vendor_msft_firewall_mdmstore_publicprofile_enablefirewall"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "vendor_msft_firewall_mdmstore_publicprofile_enablefirewall_true"
+      },
+      "children": [
+        {
+          "id": "vendor_msft_firewall_mdmstore_publicprofile_disablestealthmodeipsecsecuredpacketexemption",
+          "rule": {
+            "op": "equals",
+            "value": "vendor_msft_firewall_mdmstore_publicprofile_disablestealthmodeipsecsecuredpacketexemption_true"
+          },
+          "name": "Disable Stealth Mode Ipsec Secured Packet Exemption",
+          "valueName": "True"
+        }
+      ],
+      "test": {
+        "severity": null,
+        "name": "Enable Public Network Firewall",
+        "valueName": "True",
+        "categoryPath": "Firewall",
+        "platform": "windows10",
+        "cspUrl": "https://docs.microsoft.com/en-us/windows/client-management/mdm/firewall-csp",
+        "namedByChild": true
+      }
+    },
+    {
+      "ref": "Firewall.28",
+      "target": {
+        "type": "settingsCatalog",
+        "id": "vendor_msft_firewall_mdmstore_publicprofile_enablefirewall"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "vendor_msft_firewall_mdmstore_publicprofile_enablefirewall_true"
+      },
+      "children": [
+        {
+          "id": "vendor_msft_firewall_mdmstore_publicprofile_allowlocalpolicymerge",
+          "rule": {
+            "op": "equals",
+            "value": "vendor_msft_firewall_mdmstore_publicprofile_allowlocalpolicymerge_true"
+          },
+          "name": "Allow Local Policy Merge",
+          "valueName": "True"
+        }
+      ],
+      "test": {
+        "severity": null,
+        "name": "Enable Public Network Firewall",
+        "valueName": "True",
+        "categoryPath": "Firewall",
+        "platform": "windows10",
+        "cspUrl": "https://docs.microsoft.com/en-us/windows/client-management/mdm/firewall-csp",
+        "namedByChild": true
+      }
+    },
+    {
+      "ref": "Firewall.29",
+      "target": {
+        "type": "settingsCatalog",
+        "id": "vendor_msft_firewall_mdmstore_publicprofile_enablefirewall"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "vendor_msft_firewall_mdmstore_publicprofile_enablefirewall_true"
+      },
+      "children": [
+        {
+          "id": "vendor_msft_firewall_mdmstore_publicprofile_authappsallowuserprefmerge",
+          "rule": {
+            "op": "equals",
+            "value": "vendor_msft_firewall_mdmstore_publicprofile_authappsallowuserprefmerge_true"
+          },
+          "name": "Auth Apps Allow User Pref Merge",
+          "valueName": "True"
+        }
+      ],
+      "test": {
+        "severity": null,
+        "name": "Enable Public Network Firewall",
+        "valueName": "True",
+        "categoryPath": "Firewall",
+        "platform": "windows10",
+        "cspUrl": "https://docs.microsoft.com/en-us/windows/client-management/mdm/firewall-csp",
+        "namedByChild": true
+      }
+    },
+    {
+      "ref": "Firewall.30",
+      "target": {
+        "type": "settingsCatalog",
+        "id": "vendor_msft_firewall_mdmstore_publicprofile_enablefirewall"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "vendor_msft_firewall_mdmstore_publicprofile_enablefirewall_true"
+      },
+      "children": [
+        {
+          "id": "vendor_msft_firewall_mdmstore_publicprofile_defaultinboundaction",
+          "rule": {
+            "op": "equals",
+            "value": "vendor_msft_firewall_mdmstore_publicprofile_defaultinboundaction_1"
+          },
+          "name": "Default Inbound Action for Public Profile",
+          "valueName": "Block"
+        }
+      ],
+      "test": {
+        "severity": null,
+        "name": "Enable Public Network Firewall",
+        "valueName": "True",
+        "categoryPath": "Firewall",
+        "platform": "windows10",
+        "cspUrl": "https://docs.microsoft.com/en-us/windows/client-management/mdm/firewall-csp",
+        "namedByChild": true
+      }
+    },
+    {
+      "ref": "Firewall.31",
+      "target": {
+        "type": "settingsCatalog",
+        "id": "vendor_msft_firewall_mdmstore_publicprofile_enablefirewall"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "vendor_msft_firewall_mdmstore_publicprofile_enablefirewall_true"
+      },
+      "children": [
+        {
+          "id": "vendor_msft_firewall_mdmstore_publicprofile_disableunicastresponsestomulticastbroadcast",
+          "rule": {
+            "op": "equals",
+            "value": "vendor_msft_firewall_mdmstore_publicprofile_disableunicastresponsestomulticastbroadcast_false"
+          },
+          "name": "Disable Unicast Responses To Multicast Broadcast",
+          "valueName": "False"
+        }
+      ],
+      "test": {
+        "severity": null,
+        "name": "Enable Public Network Firewall",
+        "valueName": "True",
+        "categoryPath": "Firewall",
+        "platform": "windows10",
+        "cspUrl": "https://docs.microsoft.com/en-us/windows/client-management/mdm/firewall-csp",
+        "namedByChild": true
+      }
+    },
+    {
+      "ref": "Firewall.32",
+      "target": {
+        "type": "settingsCatalog",
+        "id": "vendor_msft_firewall_mdmstore_publicprofile_enablefirewall"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "vendor_msft_firewall_mdmstore_publicprofile_enablefirewall_true"
+      },
+      "children": [
+        {
+          "id": "vendor_msft_firewall_mdmstore_publicprofile_globalportsallowuserprefmerge",
+          "rule": {
+            "op": "equals",
+            "value": "vendor_msft_firewall_mdmstore_publicprofile_globalportsallowuserprefmerge_true"
+          },
+          "name": "Global Ports Allow User Pref Merge",
+          "valueName": "True"
+        }
+      ],
+      "test": {
+        "severity": null,
+        "name": "Enable Public Network Firewall",
+        "valueName": "True",
+        "categoryPath": "Firewall",
+        "platform": "windows10",
+        "cspUrl": "https://docs.microsoft.com/en-us/windows/client-management/mdm/firewall-csp",
+        "namedByChild": true
+      }
+    },
+    {
+      "ref": "Firewall.33",
+      "target": {
+        "type": "settingsCatalog",
+        "id": "vendor_msft_firewall_mdmstore_publicprofile_enablefirewall"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "vendor_msft_firewall_mdmstore_publicprofile_enablefirewall_true"
+      },
+      "children": [
+        {
+          "id": "vendor_msft_firewall_mdmstore_publicprofile_allowlocalipsecpolicymerge",
+          "rule": {
+            "op": "equals",
+            "value": "vendor_msft_firewall_mdmstore_publicprofile_allowlocalipsecpolicymerge_true"
+          },
+          "name": "Allow Local Ipsec Policy Merge",
+          "valueName": "True"
+        }
+      ],
+      "test": {
+        "severity": null,
+        "name": "Enable Public Network Firewall",
+        "valueName": "True",
+        "categoryPath": "Firewall",
+        "platform": "windows10",
+        "cspUrl": "https://docs.microsoft.com/en-us/windows/client-management/mdm/firewall-csp",
+        "namedByChild": true
+      }
+    },
+    {
+      "ref": "Firewall.34",
+      "target": {
+        "type": "settingsCatalog",
+        "id": "vendor_msft_firewall_mdmstore_global_presharedkeyencoding"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "vendor_msft_firewall_mdmstore_global_presharedkeyencoding_1"
+      },
+      "test": {
+        "severity": null,
+        "name": "Preshared Key Encoding",
+        "valueName": "UTF8",
+        "categoryPath": "Firewall",
+        "platform": "windows10",
+        "cspUrl": "https://docs.microsoft.com/windows/client-management/mdm/Firewall-csp/"
+      }
+    },
+    {
+      "ref": "Firewall.35",
+      "target": {
+        "type": "settingsCatalog",
+        "id": "vendor_msft_firewall_mdmstore_global_saidletime"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "300"
+      },
+      "test": {
+        "severity": null,
+        "name": "Security association idle time",
+        "valueName": "300",
+        "categoryPath": "Firewall",
+        "platform": "windows10",
+        "cspUrl": "https://docs.microsoft.com/windows/client-management/mdm/Firewall-csp/"
+      }
+    },
+    {
+      "ref": "SmartScreen.1",
+      "target": {
+        "type": "settingsCatalog",
+        "id": "device_vendor_msft_policy_config_microsoft_edge~policy~microsoft_edge~smartscreen_smartscreenenabled"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "device_vendor_msft_policy_config_microsoft_edge~policy~microsoft_edge~smartscreen_smartscreenenabled_1"
+      },
+      "test": {
+        "severity": null,
+        "name": "Configure Microsoft Defender SmartScreen",
+        "valueName": "Enabled",
+        "categoryPath": "Microsoft Edge > SmartScreen settings",
+        "platform": "windows10"
+      }
+    },
+    {
+      "ref": "SmartScreen.2",
+      "target": {
+        "type": "settingsCatalog",
+        "id": "device_vendor_msft_policy_config_microsoft_edgev80diff~policy~microsoft_edge~smartscreen_smartscreenpuaenabled"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "device_vendor_msft_policy_config_microsoft_edgev80diff~policy~microsoft_edge~smartscreen_smartscreenpuaenabled_1"
+      },
+      "test": {
+        "severity": null,
+        "name": "Configure Microsoft Defender SmartScreen to block potentially unwanted apps",
+        "valueName": "Enabled",
+        "categoryPath": "Microsoft Edge > SmartScreen settings",
+        "platform": "windows10"
+      }
+    },
+    {
+      "ref": "SmartScreen.3",
+      "target": {
+        "type": "settingsCatalog",
+        "id": "device_vendor_msft_policy_config_microsoft_edgev97~policy~microsoft_edge~smartscreen_smartscreendnsrequestsenabled"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "device_vendor_msft_policy_config_microsoft_edgev97~policy~microsoft_edge~smartscreen_smartscreendnsrequestsenabled_1"
+      },
+      "test": {
+        "severity": null,
+        "name": "Enable Microsoft Defender SmartScreen DNS requests",
+        "valueName": "Enabled",
+        "categoryPath": "Microsoft Edge > SmartScreen settings",
+        "platform": "windows10"
+      }
+    },
+    {
+      "ref": "SmartScreen.4",
+      "target": {
+        "type": "settingsCatalog",
+        "id": "device_vendor_msft_policy_config_microsoft_edgev95~policy~microsoft_edge~smartscreen_newsmartscreenlibraryenabled"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "device_vendor_msft_policy_config_microsoft_edgev95~policy~microsoft_edge~smartscreen_newsmartscreenlibraryenabled_1"
+      },
+      "test": {
+        "severity": null,
+        "name": "Enable new SmartScreen library (obsolete)",
+        "valueName": "Enabled",
+        "categoryPath": "Microsoft Edge > SmartScreen settings",
+        "platform": "windows10"
+      }
+    },
+    {
+      "ref": "SmartScreen.5",
+      "target": {
+        "type": "settingsCatalog",
+        "id": "device_vendor_msft_policy_config_microsoft_edgev78diff~policy~microsoft_edge~smartscreen_smartscreenfortrusteddownloadsenabled"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "device_vendor_msft_policy_config_microsoft_edgev78diff~policy~microsoft_edge~smartscreen_smartscreenfortrusteddownloadsenabled_1"
+      },
+      "test": {
+        "severity": null,
+        "name": "Force Microsoft Defender SmartScreen checks on downloads from trusted sources",
+        "valueName": "Enabled",
+        "categoryPath": "Microsoft Edge > SmartScreen settings",
+        "platform": "windows10"
+      }
+    },
+    {
+      "ref": "SmartScreen.6",
+      "target": {
+        "type": "settingsCatalog",
+        "id": "device_vendor_msft_policy_config_microsoft_edge~policy~microsoft_edge~smartscreen_preventsmartscreenpromptoverride"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "device_vendor_msft_policy_config_microsoft_edge~policy~microsoft_edge~smartscreen_preventsmartscreenpromptoverride_1"
+      },
+      "test": {
+        "severity": null,
+        "name": "Prevent bypassing Microsoft Defender SmartScreen prompts for sites",
+        "valueName": "Enabled",
+        "categoryPath": "Microsoft Edge > SmartScreen settings",
+        "platform": "windows10"
+      }
+    },
+    {
+      "ref": "SmartScreen.7",
+      "target": {
+        "type": "settingsCatalog",
+        "id": "device_vendor_msft_policy_config_microsoft_edge~policy~microsoft_edge~smartscreen_preventsmartscreenpromptoverrideforfiles"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "device_vendor_msft_policy_config_microsoft_edge~policy~microsoft_edge~smartscreen_preventsmartscreenpromptoverrideforfiles_1"
+      },
+      "test": {
+        "severity": null,
+        "name": "Prevent bypassing of Microsoft Defender SmartScreen warnings about downloads",
+        "valueName": "Enabled",
+        "categoryPath": "Microsoft Edge > SmartScreen settings",
+        "platform": "windows10"
+      }
+    }
+  ]
+}
