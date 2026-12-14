@@ -28,5 +28,7 @@
   { "id": "msft-defender-baseline", "os": "windows", "product": "Windows", "label": "Microsoft Defender for Endpoint Security Baseline", "version": "24H1",
     "definition": "msft-defender-baseline.json" },
   { "id": "dod-defender-stig", "os": "windows", "product": "Windows", "label": "DoD Microsoft Defender Antivirus STIG", "version": "2.10",
-    "definition": "dod-defender-stig.json" }
+    "definition": "dod-defender-stig.json" },
+  { "id": "dod-edge-stig", "os": "windows", "product": "Windows", "label": "DoD Microsoft Edge STIG", "version": "2.5",
+    "definition": "dod-edge-intune.json" }
 ]

@@ -169,3 +169,13 @@ test('custom profile rows compare by payload type and key, and show readable nam
     values: ['false', 'true'],
   });
 });
+
+test('an exists rule is read, described, equal to itself, and otherwise needs review', () => {
+  const file = fromDefinition(definition(profile('a', { op: 'exists' })), 'x.json');
+  assert.deepEqual(file.recommendations[0]?.rule, { op: 'exists' });
+  const exists = file.recommendations[0]!.rule!;
+  assert.equal(describeRule(exists, undefined), 'Any value');
+  assert.equal(compareRules(exists, exists), 'same');
+  assert.equal(compareRules(exists, { op: 'equals', value: '3' }), 'needsReview');
+  assert.equal(compareRules({ op: 'includes', values: ['a'] }, exists), 'needsReview');
+});
