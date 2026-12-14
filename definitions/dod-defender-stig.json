@@ -1,0 +1,1154 @@
+{
+  "schemaVersion": 1,
+  "baseline": {
+    "id": "dod-defender-stig",
+    "name": "DoD Microsoft Defender Antivirus STIG",
+    "version": "2.10",
+    "sourceUrl": null,
+    "license": null,
+    "retrieved": "2026-12-14"
+  },
+  "pack": "dod-defender-intune",
+  "policies": [
+    "W11_D_DoD_MicrosoftDefenderAntivirus*"
+  ],
+  "recommendations": [
+    {
+      "ref": "Defender.1",
+      "target": {
+        "type": "settingsCatalog",
+        "id": "device_vendor_msft_policy_config_defender_attacksurfacereductionrules_blockcredentialstealingfromwindowslocalsecurityauthoritysubsystem"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "device_vendor_msft_policy_config_defender_attacksurfacereductionrules_blockcredentialstealingfromwindowslocalsecurityauthoritysubsystem_block"
+      },
+      "test": {
+        "severity": null,
+        "name": "Block credential stealing from the Windows local security authority subsystem",
+        "valueName": "Block",
+        "categoryPath": "Defender",
+        "platform": "windows10",
+        "cspUrl": "https://docs.microsoft.com/en-us/windows/security/threat-protection/microsoft-defender-atp/attack-surface-reduction",
+        "feature": "Endpoint security"
+      }
+    },
+    {
+      "ref": "Defender.2",
+      "target": {
+        "type": "settingsCatalog",
+        "id": "device_vendor_msft_policy_config_defender_attacksurfacereductionrules_blockuntrustedunsignedprocessesthatrunfromusb"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "device_vendor_msft_policy_config_defender_attacksurfacereductionrules_blockuntrustedunsignedprocessesthatrunfromusb_block"
+      },
+      "test": {
+        "severity": null,
+        "name": "Block untrusted and unsigned processes that run from USB",
+        "valueName": "Block",
+        "categoryPath": "Defender",
+        "platform": "windows10",
+        "cspUrl": "https://docs.microsoft.com/en-us/windows/security/threat-protection/microsoft-defender-atp/attack-surface-reduction",
+        "feature": "Endpoint security"
+      }
+    },
+    {
+      "ref": "Defender.3",
+      "target": {
+        "type": "settingsCatalog",
+        "id": "device_vendor_msft_policy_config_defender_attacksurfacereductionrules_useadvancedprotectionagainstransomware"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "device_vendor_msft_policy_config_defender_attacksurfacereductionrules_useadvancedprotectionagainstransomware_block"
+      },
+      "test": {
+        "severity": null,
+        "name": "Use advanced protection against ransomware",
+        "valueName": "Block",
+        "categoryPath": "Defender",
+        "platform": "windows10",
+        "cspUrl": "https://docs.microsoft.com/en-us/windows/security/threat-protection/microsoft-defender-atp/attack-surface-reduction",
+        "feature": "Endpoint security"
+      }
+    },
+    {
+      "ref": "Defender.4",
+      "target": {
+        "type": "settingsCatalog",
+        "id": "device_vendor_msft_policy_config_defender_attacksurfacereductionrules_blockprocesscreationsfrompsexecandwmicommands"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "device_vendor_msft_policy_config_defender_attacksurfacereductionrules_blockprocesscreationsfrompsexecandwmicommands_block"
+      },
+      "test": {
+        "severity": null,
+        "name": "Block process creations originating from PSExec and WMI commands",
+        "valueName": "Block",
+        "categoryPath": "Defender",
+        "platform": "windows10",
+        "cspUrl": "https://docs.microsoft.com/en-us/windows/security/threat-protection/microsoft-defender-atp/attack-surface-reduction",
+        "feature": "Endpoint security"
+      }
+    },
+    {
+      "ref": "Defender.5",
+      "target": {
+        "type": "settingsCatalog",
+        "id": "device_vendor_msft_policy_config_defender_attacksurfacereductionrules_blockpersistencethroughwmieventsubscription"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "device_vendor_msft_policy_config_defender_attacksurfacereductionrules_blockpersistencethroughwmieventsubscription_block"
+      },
+      "test": {
+        "severity": null,
+        "name": "Block persistence through WMI event subscription",
+        "valueName": "Block",
+        "categoryPath": "Defender",
+        "platform": "windows10",
+        "cspUrl": "https://docs.microsoft.com/en-us/windows/security/threat-protection/microsoft-defender-atp/attack-surface-reduction",
+        "feature": "Endpoint security"
+      }
+    },
+    {
+      "ref": "Defender.6",
+      "target": {
+        "type": "settingsCatalog",
+        "id": "device_vendor_msft_policy_config_defender_attacksurfacereductionrules_blockexecutablefilesrunningunlesstheymeetprevalenceagetrustedlistcriterion"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "device_vendor_msft_policy_config_defender_attacksurfacereductionrules_blockexecutablefilesrunningunlesstheymeetprevalenceagetrustedlistcriterion_block"
+      },
+      "test": {
+        "severity": null,
+        "name": "Block executable files from running unless they meet a prevalence, age, or trusted list criterion",
+        "valueName": "Block",
+        "categoryPath": "Defender",
+        "platform": "windows10",
+        "cspUrl": "https://docs.microsoft.com/en-us/windows/security/threat-protection/microsoft-defender-atp/attack-surface-reduction",
+        "feature": "Endpoint security"
+      }
+    },
+    {
+      "ref": "Defender.7",
+      "target": {
+        "type": "settingsCatalog",
+        "id": "device_vendor_msft_policy_config_defender_attacksurfacereductionrules_blockofficecommunicationappfromcreatingchildprocesses"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "device_vendor_msft_policy_config_defender_attacksurfacereductionrules_blockofficecommunicationappfromcreatingchildprocesses_block"
+      },
+      "test": {
+        "severity": null,
+        "name": "Block Office communication application from creating child processes",
+        "valueName": "Block",
+        "categoryPath": "Defender",
+        "platform": "windows10",
+        "cspUrl": "https://docs.microsoft.com/en-us/windows/security/threat-protection/microsoft-defender-atp/attack-surface-reduction",
+        "feature": "Endpoint security"
+      }
+    },
+    {
+      "ref": "Defender.8",
+      "target": {
+        "type": "settingsCatalog",
+        "id": "device_vendor_msft_policy_config_defender_attacksurfacereductionrules_blockabuseofexploitedvulnerablesigneddrivers"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "device_vendor_msft_policy_config_defender_attacksurfacereductionrules_blockabuseofexploitedvulnerablesigneddrivers_block"
+      },
+      "test": {
+        "severity": null,
+        "name": "Block abuse of exploited vulnerable signed drivers (Device)",
+        "valueName": "Block",
+        "categoryPath": "Defender",
+        "platform": "windows10",
+        "cspUrl": "https://docs.microsoft.com/en-us/windows/security/threat-protection/microsoft-defender-atp/attack-surface-reduction",
+        "feature": "Endpoint security"
+      }
+    },
+    {
+      "ref": "Defender.9",
+      "target": {
+        "type": "settingsCatalog",
+        "id": "device_vendor_msft_policy_config_defender_attacksurfacereductionrules_blockwin32apicallsfromofficemacros"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "device_vendor_msft_policy_config_defender_attacksurfacereductionrules_blockwin32apicallsfromofficemacros_block"
+      },
+      "test": {
+        "severity": null,
+        "name": "Block Win32 API calls from Office macros",
+        "valueName": "Block",
+        "categoryPath": "Defender",
+        "platform": "windows10",
+        "cspUrl": "https://docs.microsoft.com/en-us/windows/security/threat-protection/microsoft-defender-atp/attack-surface-reduction",
+        "feature": "Endpoint security"
+      }
+    },
+    {
+      "ref": "Defender.10",
+      "target": {
+        "type": "settingsCatalog",
+        "id": "device_vendor_msft_policy_config_defender_attacksurfacereductionrules_blockofficeapplicationsfrominjectingcodeintootherprocesses"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "device_vendor_msft_policy_config_defender_attacksurfacereductionrules_blockofficeapplicationsfrominjectingcodeintootherprocesses_block"
+      },
+      "test": {
+        "severity": null,
+        "name": "Block Office applications from injecting code into other processes",
+        "valueName": "Block",
+        "categoryPath": "Defender",
+        "platform": "windows10",
+        "cspUrl": "https://docs.microsoft.com/en-us/windows/security/threat-protection/microsoft-defender-atp/attack-surface-reduction",
+        "feature": "Endpoint security"
+      }
+    },
+    {
+      "ref": "Defender.11",
+      "target": {
+        "type": "settingsCatalog",
+        "id": "device_vendor_msft_policy_config_defender_attacksurfacereductionrules_blockofficeapplicationsfromcreatingexecutablecontent"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "device_vendor_msft_policy_config_defender_attacksurfacereductionrules_blockofficeapplicationsfromcreatingexecutablecontent_block"
+      },
+      "test": {
+        "severity": null,
+        "name": "Block Office applications from creating executable content",
+        "valueName": "Block",
+        "categoryPath": "Defender",
+        "platform": "windows10",
+        "cspUrl": "https://docs.microsoft.com/en-us/windows/security/threat-protection/microsoft-defender-atp/attack-surface-reduction",
+        "feature": "Endpoint security"
+      }
+    },
+    {
+      "ref": "Defender.12",
+      "target": {
+        "type": "settingsCatalog",
+        "id": "device_vendor_msft_policy_config_defender_attacksurfacereductionrules_blockjavascriptorvbscriptfromlaunchingdownloadedexecutablecontent"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "device_vendor_msft_policy_config_defender_attacksurfacereductionrules_blockjavascriptorvbscriptfromlaunchingdownloadedexecutablecontent_block"
+      },
+      "test": {
+        "severity": null,
+        "name": "Block JavaScript or VBScript from launching downloaded executable content",
+        "valueName": "Block",
+        "categoryPath": "Defender",
+        "platform": "windows10",
+        "cspUrl": "https://docs.microsoft.com/en-us/windows/security/threat-protection/microsoft-defender-atp/attack-surface-reduction",
+        "feature": "Endpoint security"
+      }
+    },
+    {
+      "ref": "Defender.13",
+      "target": {
+        "type": "settingsCatalog",
+        "id": "device_vendor_msft_policy_config_defender_attacksurfacereductionrules_blockexecutionofpotentiallyobfuscatedscripts"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "device_vendor_msft_policy_config_defender_attacksurfacereductionrules_blockexecutionofpotentiallyobfuscatedscripts_block"
+      },
+      "test": {
+        "severity": null,
+        "name": "Block execution of potentially obfuscated scripts",
+        "valueName": "Block",
+        "categoryPath": "Defender",
+        "platform": "windows10",
+        "cspUrl": "https://docs.microsoft.com/en-us/windows/security/threat-protection/microsoft-defender-atp/attack-surface-reduction",
+        "feature": "Endpoint security"
+      }
+    },
+    {
+      "ref": "Defender.14",
+      "target": {
+        "type": "settingsCatalog",
+        "id": "device_vendor_msft_policy_config_defender_attacksurfacereductionrules_blockexecutablecontentfromemailclientandwebmail"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "device_vendor_msft_policy_config_defender_attacksurfacereductionrules_blockexecutablecontentfromemailclientandwebmail_block"
+      },
+      "test": {
+        "severity": null,
+        "name": "Block executable content from email client and webmail",
+        "valueName": "Block",
+        "categoryPath": "Defender",
+        "platform": "windows10",
+        "cspUrl": "https://docs.microsoft.com/en-us/windows/security/threat-protection/microsoft-defender-atp/attack-surface-reduction",
+        "feature": "Endpoint security"
+      }
+    },
+    {
+      "ref": "Defender.15",
+      "target": {
+        "type": "settingsCatalog",
+        "id": "device_vendor_msft_policy_config_defender_attacksurfacereductionrules_blockallofficeapplicationsfromcreatingchildprocesses"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "device_vendor_msft_policy_config_defender_attacksurfacereductionrules_blockallofficeapplicationsfromcreatingchildprocesses_block"
+      },
+      "test": {
+        "severity": null,
+        "name": "Block all Office applications from creating child processes",
+        "valueName": "Block",
+        "categoryPath": "Defender",
+        "platform": "windows10",
+        "cspUrl": "https://docs.microsoft.com/en-us/windows/security/threat-protection/microsoft-defender-atp/attack-surface-reduction",
+        "feature": "Endpoint security"
+      }
+    },
+    {
+      "ref": "Defender.16",
+      "target": {
+        "type": "settingsCatalog",
+        "id": "device_vendor_msft_policy_config_defender_attacksurfacereductionrules_blockadobereaderfromcreatingchildprocesses"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "device_vendor_msft_policy_config_defender_attacksurfacereductionrules_blockadobereaderfromcreatingchildprocesses_block"
+      },
+      "test": {
+        "severity": null,
+        "name": "Block Adobe Reader from creating child processes",
+        "valueName": "Block",
+        "categoryPath": "Defender",
+        "platform": "windows10",
+        "cspUrl": "https://docs.microsoft.com/en-us/windows/security/threat-protection/microsoft-defender-atp/attack-surface-reduction",
+        "feature": "Endpoint security"
+      }
+    },
+    {
+      "ref": "Defender.17",
+      "target": {
+        "type": "settingsCatalog",
+        "id": "device_vendor_msft_policy_config_defender_attacksurfacereductiononlyexclusions"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "C:\\Windows\\System32\\SecEdit.exe"
+      },
+      "test": {
+        "severity": null,
+        "name": "Attack Surface Reduction Only Exclusions",
+        "valueName": "C:\\Windows\\System32\\SecEdit.exe",
+        "categoryPath": "Defender",
+        "platform": "windows10",
+        "cspUrl": "https://docs.microsoft.com/windows/client-management/mdm/policy-csp-Defender#attacksurfacereductiononlyexclusions",
+        "feature": "Endpoint security"
+      }
+    },
+    {
+      "ref": "MicrosoftDefenderAntivirus.1",
+      "target": {
+        "type": "settingsCatalog",
+        "id": "device_vendor_msft_policy_config_admx_microsoftdefenderantivirus_disablelocaladminmerge"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "device_vendor_msft_policy_config_admx_microsoftdefenderantivirus_disablelocaladminmerge_1"
+      },
+      "test": {
+        "severity": null,
+        "name": "Configure local administrator merge behavior for lists",
+        "valueName": "Enabled",
+        "categoryPath": "Administrative Templates > Windows Components > Microsoft Defender Antivirus",
+        "platform": "windows10",
+        "cspUrl": "https://docs.microsoft.com/windows/client-management/mdm/policy-csp-admx-microsoftdefenderantivirus#admx-microsoftdefenderantivirus-disablelocaladminmerge"
+      }
+    },
+    {
+      "ref": "Exclusions.1",
+      "target": {
+        "type": "settingsCatalog",
+        "id": "device_vendor_msft_policy_config_admx_microsoftdefenderantivirus_exclusions_paths"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "device_vendor_msft_policy_config_admx_microsoftdefenderantivirus_exclusions_paths_0"
+      },
+      "test": {
+        "severity": null,
+        "name": "Path Exclusions",
+        "valueName": "Disabled",
+        "categoryPath": "Administrative Templates > Windows Components > Microsoft Defender Antivirus > Exclusions",
+        "platform": "windows10",
+        "cspUrl": "https://docs.microsoft.com/windows/client-management/mdm/policy-csp-admx-microsoftdefenderantivirus#admx-microsoftdefenderantivirus-exclusions-paths"
+      }
+    },
+    {
+      "ref": "Exclusions.2",
+      "target": {
+        "type": "settingsCatalog",
+        "id": "device_vendor_msft_policy_config_admx_microsoftdefenderantivirus_exclusions_processes"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "device_vendor_msft_policy_config_admx_microsoftdefenderantivirus_exclusions_processes_0"
+      },
+      "test": {
+        "severity": null,
+        "name": "Process Exclusions",
+        "valueName": "Disabled",
+        "categoryPath": "Administrative Templates > Windows Components > Microsoft Defender Antivirus > Exclusions",
+        "platform": "windows10",
+        "cspUrl": "https://docs.microsoft.com/windows/client-management/mdm/policy-csp-admx-microsoftdefenderantivirus#admx-microsoftdefenderantivirus-exclusions-processes"
+      }
+    },
+    {
+      "ref": "Exclusions.3",
+      "target": {
+        "type": "settingsCatalog",
+        "id": "device_vendor_msft_policy_config_admx_microsoftdefenderantivirus_disableautoexclusions"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "device_vendor_msft_policy_config_admx_microsoftdefenderantivirus_disableautoexclusions_0"
+      },
+      "test": {
+        "severity": null,
+        "name": "Turn off Auto Exclusions",
+        "valueName": "Disabled",
+        "categoryPath": "Administrative Templates > Windows Components > Microsoft Defender Antivirus > Exclusions",
+        "platform": "windows10",
+        "cspUrl": "https://docs.microsoft.com/windows/client-management/mdm/policy-csp-admx-microsoftdefenderantivirus#admx-microsoftdefenderantivirus-disableautoexclusions"
+      }
+    },
+    {
+      "ref": "MAPS.1",
+      "target": {
+        "type": "settingsCatalog",
+        "id": "device_vendor_msft_policy_config_admx_microsoftdefenderantivirus_disableblockatfirstseen"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "device_vendor_msft_policy_config_admx_microsoftdefenderantivirus_disableblockatfirstseen_1"
+      },
+      "test": {
+        "severity": null,
+        "name": "Configure the 'Block at First Sight' feature",
+        "valueName": "Enabled",
+        "categoryPath": "Administrative Templates > Windows Components > Microsoft Defender Antivirus > MAPS",
+        "platform": "windows10",
+        "cspUrl": "https://docs.microsoft.com/windows/client-management/mdm/policy-csp-admx-microsoftdefenderantivirus#admx-microsoftdefenderantivirus-disableblockatfirstseen"
+      }
+    },
+    {
+      "ref": "MAPS.2",
+      "target": {
+        "type": "settingsCatalog",
+        "id": "device_vendor_msft_policy_config_admx_microsoftdefenderantivirus_spynetreporting"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "device_vendor_msft_policy_config_admx_microsoftdefenderantivirus_spynetreporting_1"
+      },
+      "test": {
+        "severity": null,
+        "name": "Join Microsoft MAPS",
+        "valueName": "Enabled",
+        "categoryPath": "Administrative Templates > Windows Components > Microsoft Defender Antivirus > MAPS",
+        "platform": "windows10",
+        "cspUrl": "https://docs.microsoft.com/windows/client-management/mdm/policy-csp-admx-microsoftdefenderantivirus#admx-microsoftdefenderantivirus-spynetreporting"
+      }
+    },
+    {
+      "ref": "MAPS.3",
+      "target": {
+        "type": "settingsCatalog",
+        "id": "device_vendor_msft_policy_config_admx_microsoftdefenderantivirus_spynetreporting"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "device_vendor_msft_policy_config_admx_microsoftdefenderantivirus_spynetreporting_1"
+      },
+      "children": [
+        {
+          "id": "device_vendor_msft_policy_config_admx_microsoftdefenderantivirus_spynetreporting_spynetreporting",
+          "rule": {
+            "op": "equals",
+            "value": "device_vendor_msft_policy_config_admx_microsoftdefenderantivirus_spynetreporting_spynetreporting_2"
+          },
+          "name": "Join Microsoft MAPS",
+          "valueName": "Advanced MAPS"
+        }
+      ],
+      "test": {
+        "severity": null,
+        "name": "Join Microsoft MAPS",
+        "valueName": "Enabled",
+        "categoryPath": "Administrative Templates > Windows Components > Microsoft Defender Antivirus > MAPS",
+        "platform": "windows10",
+        "cspUrl": "https://docs.microsoft.com/windows/client-management/mdm/policy-csp-admx-microsoftdefenderantivirus#admx-microsoftdefenderantivirus-spynetreporting",
+        "namedByChild": true
+      }
+    },
+    {
+      "ref": "MpEngine.1",
+      "target": {
+        "type": "settingsCatalog",
+        "id": "device_vendor_msft_policy_config_admx_microsoftdefenderantivirus_mpengine_enablefilehashcomputation"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "device_vendor_msft_policy_config_admx_microsoftdefenderantivirus_mpengine_enablefilehashcomputation_1"
+      },
+      "test": {
+        "severity": null,
+        "name": "Enable file hash computation feature",
+        "valueName": "Enabled",
+        "categoryPath": "Administrative Templates > Windows Components > Microsoft Defender Antivirus > Mp Engine",
+        "platform": "windows10",
+        "cspUrl": "https://docs.microsoft.com/windows/client-management/mdm/policy-csp-admx-microsoftdefenderantivirus#admx-microsoftdefenderantivirus-mpengine-enablefilehashcomputation"
+      }
+    },
+    {
+      "ref": "MicrosoftDefenderAntivirus.2",
+      "target": {
+        "type": "settingsCatalog",
+        "id": "device_vendor_msft_policy_config_admx_microsoftdefenderantivirus_randomizescheduletasktimes"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "device_vendor_msft_policy_config_admx_microsoftdefenderantivirus_randomizescheduletasktimes_1"
+      },
+      "test": {
+        "severity": null,
+        "name": "Randomize scheduled task times",
+        "valueName": "Enabled",
+        "categoryPath": "Administrative Templates > Windows Components > Microsoft Defender Antivirus",
+        "platform": "windows10",
+        "cspUrl": "https://docs.microsoft.com/windows/client-management/mdm/policy-csp-admx-microsoftdefenderantivirus#admx-microsoftdefenderantivirus-randomizescheduletasktimes"
+      }
+    },
+    {
+      "ref": "Scan.1",
+      "target": {
+        "type": "settingsCatalog",
+        "id": "device_vendor_msft_policy_config_admx_microsoftdefenderantivirus_scan_disablepackedexescanning"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "device_vendor_msft_policy_config_admx_microsoftdefenderantivirus_scan_disablepackedexescanning_1"
+      },
+      "test": {
+        "severity": null,
+        "name": "Scan packed executables",
+        "valueName": "Enabled",
+        "categoryPath": "Administrative Templates > Windows Components > Microsoft Defender Antivirus > Scan",
+        "platform": "windows10",
+        "cspUrl": "https://docs.microsoft.com/windows/client-management/mdm/policy-csp-admx-microsoftdefenderantivirus#admx-microsoftdefenderantivirus-scan-disablepackedexescanning"
+      }
+    },
+    {
+      "ref": "Scan.2",
+      "target": {
+        "type": "settingsCatalog",
+        "id": "device_vendor_msft_policy_config_admx_microsoftdefenderantivirus_scan_disableremovabledrivescanning"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "device_vendor_msft_policy_config_admx_microsoftdefenderantivirus_scan_disableremovabledrivescanning_1"
+      },
+      "test": {
+        "severity": null,
+        "name": "Scan removable drives",
+        "valueName": "Enabled",
+        "categoryPath": "Administrative Templates > Windows Components > Microsoft Defender Antivirus > Scan",
+        "platform": "windows10",
+        "cspUrl": "https://docs.microsoft.com/windows/client-management/mdm/policy-csp-admx-microsoftdefenderantivirus#admx-microsoftdefenderantivirus-scan-disableremovabledrivescanning"
+      }
+    },
+    {
+      "ref": "Scan.3",
+      "target": {
+        "type": "settingsCatalog",
+        "id": "device_vendor_msft_policy_config_admx_microsoftdefenderantivirus_scan_scheduleday"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "device_vendor_msft_policy_config_admx_microsoftdefenderantivirus_scan_scheduleday_1"
+      },
+      "test": {
+        "severity": null,
+        "name": "Specify the day of the week to run a scheduled scan",
+        "valueName": "Enabled",
+        "categoryPath": "Administrative Templates > Windows Components > Microsoft Defender Antivirus > Scan",
+        "platform": "windows10",
+        "cspUrl": "https://docs.microsoft.com/windows/client-management/mdm/policy-csp-admx-microsoftdefenderantivirus#admx-microsoftdefenderantivirus-scan-scheduleday"
+      }
+    },
+    {
+      "ref": "Scan.4",
+      "target": {
+        "type": "settingsCatalog",
+        "id": "device_vendor_msft_policy_config_admx_microsoftdefenderantivirus_scan_scheduleday"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "device_vendor_msft_policy_config_admx_microsoftdefenderantivirus_scan_scheduleday_1"
+      },
+      "children": [
+        {
+          "id": "device_vendor_msft_policy_config_admx_microsoftdefenderantivirus_scan_scheduleday_scan_scheduleday",
+          "rule": {
+            "op": "equals",
+            "value": "device_vendor_msft_policy_config_admx_microsoftdefenderantivirus_scan_scheduleday_scan_scheduleday_0"
+          },
+          "name": "Specify the day of the week to run a scheduled scan",
+          "valueName": "Every Day"
+        }
+      ],
+      "test": {
+        "severity": null,
+        "name": "Specify the day of the week to run a scheduled scan",
+        "valueName": "Enabled",
+        "categoryPath": "Administrative Templates > Windows Components > Microsoft Defender Antivirus > Scan",
+        "platform": "windows10",
+        "cspUrl": "https://docs.microsoft.com/windows/client-management/mdm/policy-csp-admx-microsoftdefenderantivirus#admx-microsoftdefenderantivirus-scan-scheduleday",
+        "namedByChild": true
+      }
+    },
+    {
+      "ref": "Scan.5",
+      "target": {
+        "type": "settingsCatalog",
+        "id": "device_vendor_msft_policy_config_admx_microsoftdefenderantivirus_scan_disableemailscanning"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "device_vendor_msft_policy_config_admx_microsoftdefenderantivirus_scan_disableemailscanning_1"
+      },
+      "test": {
+        "severity": null,
+        "name": "Turn on e-mail scanning",
+        "valueName": "Enabled",
+        "categoryPath": "Administrative Templates > Windows Components > Microsoft Defender Antivirus > Scan",
+        "platform": "windows10",
+        "cspUrl": "https://docs.microsoft.com/windows/client-management/mdm/policy-csp-admx-microsoftdefenderantivirus#admx-microsoftdefenderantivirus-scan-disableemailscanning"
+      }
+    },
+    {
+      "ref": "Scan.6",
+      "target": {
+        "type": "settingsCatalog",
+        "id": "device_vendor_msft_policy_config_admx_microsoftdefenderantivirus_scan_disableheuristics"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "device_vendor_msft_policy_config_admx_microsoftdefenderantivirus_scan_disableheuristics_1"
+      },
+      "test": {
+        "severity": null,
+        "name": "Turn on heuristics",
+        "valueName": "Enabled",
+        "categoryPath": "Administrative Templates > Windows Components > Microsoft Defender Antivirus > Scan",
+        "platform": "windows10",
+        "cspUrl": "https://docs.microsoft.com/windows/client-management/mdm/policy-csp-admx-microsoftdefenderantivirus#admx-microsoftdefenderantivirus-scan-disableheuristics"
+      }
+    },
+    {
+      "ref": "SecurityIntelligenceUpdates.1",
+      "target": {
+        "type": "settingsCatalog",
+        "id": "device_vendor_msft_policy_config_admx_microsoftdefenderantivirus_signatureupdate_assignaturedue"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "device_vendor_msft_policy_config_admx_microsoftdefenderantivirus_signatureupdate_assignaturedue_1"
+      },
+      "test": {
+        "severity": null,
+        "name": "Define the number of days before spyware security intelligence is considered out of date",
+        "valueName": "Enabled",
+        "categoryPath": "Administrative Templates > Windows Components > Microsoft Defender Antivirus > Security Intelligence Updates",
+        "platform": "windows10",
+        "cspUrl": "https://docs.microsoft.com/windows/client-management/mdm/policy-csp-admx-microsoftdefenderantivirus#admx-microsoftdefenderantivirus-signatureupdate-assignaturedue"
+      }
+    },
+    {
+      "ref": "SecurityIntelligenceUpdates.2",
+      "target": {
+        "type": "settingsCatalog",
+        "id": "device_vendor_msft_policy_config_admx_microsoftdefenderantivirus_signatureupdate_assignaturedue"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "device_vendor_msft_policy_config_admx_microsoftdefenderantivirus_signatureupdate_assignaturedue_1"
+      },
+      "children": [
+        {
+          "id": "device_vendor_msft_policy_config_admx_microsoftdefenderantivirus_signatureupdate_assignaturedue_signatureupdate_assignaturedue",
+          "rule": {
+            "op": "equals",
+            "value": "7"
+          },
+          "name": "Define the number of days before spyware security intelligence is considered out of date",
+          "valueName": "7"
+        }
+      ],
+      "test": {
+        "severity": null,
+        "name": "Define the number of days before spyware security intelligence is considered out of date",
+        "valueName": "Enabled",
+        "categoryPath": "Administrative Templates > Windows Components > Microsoft Defender Antivirus > Security Intelligence Updates",
+        "platform": "windows10",
+        "cspUrl": "https://docs.microsoft.com/windows/client-management/mdm/policy-csp-admx-microsoftdefenderantivirus#admx-microsoftdefenderantivirus-signatureupdate-assignaturedue",
+        "namedByChild": true
+      }
+    },
+    {
+      "ref": "SecurityIntelligenceUpdates.3",
+      "target": {
+        "type": "settingsCatalog",
+        "id": "device_vendor_msft_policy_config_admx_microsoftdefenderantivirus_signatureupdate_avsignaturedue"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "device_vendor_msft_policy_config_admx_microsoftdefenderantivirus_signatureupdate_avsignaturedue_1"
+      },
+      "test": {
+        "severity": null,
+        "name": "Define the number of days before virus security intelligence is considered out of date",
+        "valueName": "Enabled",
+        "categoryPath": "Administrative Templates > Windows Components > Microsoft Defender Antivirus > Security Intelligence Updates",
+        "platform": "windows10",
+        "cspUrl": "https://docs.microsoft.com/windows/client-management/mdm/policy-csp-admx-microsoftdefenderantivirus#admx-microsoftdefenderantivirus-signatureupdate-avsignaturedue"
+      }
+    },
+    {
+      "ref": "SecurityIntelligenceUpdates.4",
+      "target": {
+        "type": "settingsCatalog",
+        "id": "device_vendor_msft_policy_config_admx_microsoftdefenderantivirus_signatureupdate_avsignaturedue"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "device_vendor_msft_policy_config_admx_microsoftdefenderantivirus_signatureupdate_avsignaturedue_1"
+      },
+      "children": [
+        {
+          "id": "device_vendor_msft_policy_config_admx_microsoftdefenderantivirus_signatureupdate_avsignaturedue_signatureupdate_avsignaturedue",
+          "rule": {
+            "op": "equals",
+            "value": "7"
+          },
+          "name": "Define the number of days before virus security intelligence is considered out of date",
+          "valueName": "7"
+        }
+      ],
+      "test": {
+        "severity": null,
+        "name": "Define the number of days before virus security intelligence is considered out of date",
+        "valueName": "Enabled",
+        "categoryPath": "Administrative Templates > Windows Components > Microsoft Defender Antivirus > Security Intelligence Updates",
+        "platform": "windows10",
+        "cspUrl": "https://docs.microsoft.com/windows/client-management/mdm/policy-csp-admx-microsoftdefenderantivirus#admx-microsoftdefenderantivirus-signatureupdate-avsignaturedue",
+        "namedByChild": true
+      }
+    },
+    {
+      "ref": "SecurityIntelligenceUpdates.5",
+      "target": {
+        "type": "settingsCatalog",
+        "id": "device_vendor_msft_policy_config_admx_microsoftdefenderantivirus_signatureupdate_scheduleday"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "device_vendor_msft_policy_config_admx_microsoftdefenderantivirus_signatureupdate_scheduleday_1"
+      },
+      "test": {
+        "severity": null,
+        "name": "Specify the day of the week to check for security intelligence updates",
+        "valueName": "Enabled",
+        "categoryPath": "Administrative Templates > Windows Components > Microsoft Defender Antivirus > Security Intelligence Updates",
+        "platform": "windows10",
+        "cspUrl": "https://docs.microsoft.com/windows/client-management/mdm/policy-csp-admx-microsoftdefenderantivirus#admx-microsoftdefenderantivirus-signatureupdate-scheduleday"
+      }
+    },
+    {
+      "ref": "SecurityIntelligenceUpdates.6",
+      "target": {
+        "type": "settingsCatalog",
+        "id": "device_vendor_msft_policy_config_admx_microsoftdefenderantivirus_signatureupdate_scheduleday"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "device_vendor_msft_policy_config_admx_microsoftdefenderantivirus_signatureupdate_scheduleday_1"
+      },
+      "children": [
+        {
+          "id": "device_vendor_msft_policy_config_admx_microsoftdefenderantivirus_signatureupdate_scheduleday_signatureupdate_scheduleday",
+          "rule": {
+            "op": "equals",
+            "value": "device_vendor_msft_policy_config_admx_microsoftdefenderantivirus_signatureupdate_scheduleday_signatureupdate_scheduleday_0"
+          },
+          "name": "Specify the day of the week to check for security intelligence updates",
+          "valueName": "Every Day"
+        }
+      ],
+      "test": {
+        "severity": null,
+        "name": "Specify the day of the week to check for security intelligence updates",
+        "valueName": "Enabled",
+        "categoryPath": "Administrative Templates > Windows Components > Microsoft Defender Antivirus > Security Intelligence Updates",
+        "platform": "windows10",
+        "cspUrl": "https://docs.microsoft.com/windows/client-management/mdm/policy-csp-admx-microsoftdefenderantivirus#admx-microsoftdefenderantivirus-signatureupdate-scheduleday",
+        "namedByChild": true
+      }
+    },
+    {
+      "ref": "Defender.18",
+      "target": {
+        "type": "settingsCatalog",
+        "id": "device_vendor_msft_policy_config_defender_allowscriptscanning"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "device_vendor_msft_policy_config_defender_allowscriptscanning_1"
+      },
+      "test": {
+        "severity": null,
+        "name": "Allow Script Scanning",
+        "valueName": "Allowed.",
+        "categoryPath": "Defender",
+        "platform": "windows10",
+        "cspUrl": "https://docs.microsoft.com/en-us/windows/client-management/mdm/policy-csp-defender"
+      }
+    },
+    {
+      "ref": "Defender.19",
+      "target": {
+        "type": "settingsCatalog",
+        "id": "device_vendor_msft_defender_configuration_allowswitchtoasyncinspection"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "device_vendor_msft_defender_configuration_allowswitchtoasyncinspection_1"
+      },
+      "test": {
+        "severity": null,
+        "name": "Allow Switch To Async Inspection",
+        "valueName": "Allow switching to asynchronous inspection",
+        "categoryPath": "Defender",
+        "platform": "windows10",
+        "cspUrl": "https://docs.microsoft.com/windows/client-management/mdm/Defender-csp/"
+      }
+    },
+    {
+      "ref": "Defender.20",
+      "target": {
+        "type": "settingsCatalog",
+        "id": "device_vendor_msft_policy_config_defender_cloudblocklevel"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "device_vendor_msft_policy_config_defender_cloudblocklevel_2"
+      },
+      "test": {
+        "severity": null,
+        "name": "Cloud Block Level",
+        "valueName": "High, High Plus, or Zero Tolerance",
+        "categoryPath": "Defender",
+        "platform": "windows10",
+        "cspUrl": "https://docs.microsoft.com/en-us/windows/client-management/mdm/policy-csp-defender"
+      }
+    },
+    {
+      "ref": "Defender.21",
+      "target": {
+        "type": "settingsCatalog",
+        "id": "device_vendor_msft_policy_config_defender_cloudextendedtimeout"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "50"
+      },
+      "test": {
+        "severity": null,
+        "name": "Cloud Extended Timeout",
+        "valueName": "50",
+        "categoryPath": "Defender",
+        "platform": "windows10",
+        "cspUrl": "https://docs.microsoft.com/en-us/windows/client-management/mdm/policy-csp-defender"
+      }
+    },
+    {
+      "ref": "Defender.22",
+      "target": {
+        "type": "settingsCatalog",
+        "id": "device_vendor_msft_defender_configuration_enableconvertwarntoblock"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "device_vendor_msft_defender_configuration_enableconvertwarntoblock_1"
+      },
+      "test": {
+        "severity": null,
+        "name": "Enable Convert Warn To Block",
+        "valueName": "Warn verdicts are converted to block",
+        "categoryPath": "Defender",
+        "platform": "windows10",
+        "cspUrl": "https://docs.microsoft.com/windows/client-management/mdm/Defender-csp/"
+      }
+    },
+    {
+      "ref": "Defender.23",
+      "target": {
+        "type": "settingsCatalog",
+        "id": "device_vendor_msft_defender_configuration_reporting_enabledynamicsignaturedroppedeventreporting"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "device_vendor_msft_defender_configuration_reporting_enabledynamicsignaturedroppedeventreporting_1"
+      },
+      "test": {
+        "severity": null,
+        "name": "Enable Dynamic Signature Dropped Event Reporting",
+        "valueName": "Dynamic Security intelligence update events will be reported.",
+        "categoryPath": "Defender",
+        "platform": "windows10",
+        "cspUrl": "https://docs.microsoft.com/windows/client-management/mdm/Defender-csp/"
+      }
+    },
+    {
+      "ref": "Defender.24",
+      "target": {
+        "type": "settingsCatalog",
+        "id": "device_vendor_msft_policy_config_defender_enablenetworkprotection"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "device_vendor_msft_policy_config_defender_enablenetworkprotection_1"
+      },
+      "test": {
+        "severity": null,
+        "name": "Enable Network Protection",
+        "valueName": "Enabled (block mode)",
+        "categoryPath": "Defender",
+        "platform": "windows10",
+        "cspUrl": "https://docs.microsoft.com/en-us/windows/client-management/mdm/policy-csp-defender"
+      }
+    },
+    {
+      "ref": "Defender.25",
+      "target": {
+        "type": "settingsCatalog",
+        "id": "device_vendor_msft_defender_configuration_hideexclusionsfromlocaladmins"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "device_vendor_msft_defender_configuration_hideexclusionsfromlocaladmins_1"
+      },
+      "test": {
+        "severity": null,
+        "name": "Hide Exclusions From Local Admins",
+        "valueName": "If you enable this setting, local admins will no longer be able to see the exclusion list in Windows Security App or via PowerShell.",
+        "categoryPath": "Defender",
+        "platform": "windows10",
+        "cspUrl": "https://docs.microsoft.com/windows/client-management/mdm/Defender-csp/"
+      }
+    },
+    {
+      "ref": "Defender.26",
+      "target": {
+        "type": "settingsCatalog",
+        "id": "device_vendor_msft_defender_configuration_hideexclusionsfromlocalusers"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "device_vendor_msft_defender_configuration_hideexclusionsfromlocalusers_1"
+      },
+      "test": {
+        "severity": null,
+        "name": "Hide Exclusions From Local Users",
+        "valueName": "If you enable this setting, local users will no longer be able to see the exclusion list in Windows Security App or via PowerShell.",
+        "categoryPath": "Defender",
+        "platform": "windows10",
+        "cspUrl": "https://docs.microsoft.com/windows/client-management/mdm/Defender-csp/"
+      }
+    },
+    {
+      "ref": "Defender.27",
+      "target": {
+        "type": "settingsCatalog",
+        "id": "device_vendor_msft_defender_configuration_oobeenablertpandsigupdate"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "device_vendor_msft_defender_configuration_oobeenablertpandsigupdate_1"
+      },
+      "test": {
+        "severity": null,
+        "name": "Oobe Enable Rtp And Sig Update",
+        "valueName": "If you enable this setting, real-time protection and Security Intelligence Updates are enabled during OOBE.",
+        "categoryPath": "Defender",
+        "platform": "windows10",
+        "cspUrl": "https://docs.microsoft.com/windows/client-management/mdm/Defender-csp/"
+      }
+    },
+    {
+      "ref": "Defender.28",
+      "target": {
+        "type": "settingsCatalog",
+        "id": "device_vendor_msft_policy_config_defender_puaprotection"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "device_vendor_msft_policy_config_defender_puaprotection_1"
+      },
+      "test": {
+        "severity": null,
+        "name": "PUA Protection",
+        "valueName": "PUA Protection on. Detected items are blocked. They will show in history along with other threats.",
+        "categoryPath": "Defender",
+        "platform": "windows10",
+        "cspUrl": "https://docs.microsoft.com/en-us/windows/client-management/mdm/policy-csp-defender"
+      }
+    },
+    {
+      "ref": "Defender.29",
+      "target": {
+        "type": "settingsCatalog",
+        "id": "device_vendor_msft_defender_configuration_quickscanincludeexclusions"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "device_vendor_msft_defender_configuration_quickscanincludeexclusions_1"
+      },
+      "test": {
+        "severity": null,
+        "name": "Quick Scan Include Exclusions",
+        "valueName": "If you set this setting to 1, all files and directories that are excluded from real-time protection using contextual exclusions are scanned during a quick scan.",
+        "categoryPath": "Defender",
+        "platform": "windows10",
+        "cspUrl": "https://docs.microsoft.com/windows/client-management/mdm/Defender-csp/"
+      }
+    },
+    {
+      "ref": "Defender.30",
+      "target": {
+        "type": "settingsCatalog",
+        "id": "device_vendor_msft_policy_config_defender_submitsamplesconsent"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "device_vendor_msft_policy_config_defender_submitsamplesconsent_1"
+      },
+      "test": {
+        "severity": null,
+        "name": "Submit Samples Consent",
+        "valueName": "Send safe samples automatically.",
+        "categoryPath": "Defender",
+        "platform": "windows10",
+        "cspUrl": "https://docs.microsoft.com/en-us/windows/client-management/mdm/policy-csp-defender"
+      }
+    },
+    {
+      "ref": "Defender.31",
+      "target": {
+        "type": "settingsCatalog",
+        "id": "device_vendor_msft_policy_config_defender_threatseveritydefaultaction_highseveritythreats"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "device_vendor_msft_policy_config_defender_threatseveritydefaultaction_highseveritythreats_quarantine"
+      },
+      "test": {
+        "severity": null,
+        "name": "Remediation action for High severity threats",
+        "valueName": "Quarantine. Moves files to quarantine.",
+        "categoryPath": "Defender",
+        "platform": "windows10"
+      }
+    },
+    {
+      "ref": "Defender.32",
+      "target": {
+        "type": "settingsCatalog",
+        "id": "device_vendor_msft_policy_config_defender_threatseveritydefaultaction_lowseveritythreats"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "device_vendor_msft_policy_config_defender_threatseveritydefaultaction_lowseveritythreats_quarantine"
+      },
+      "test": {
+        "severity": null,
+        "name": "Remediation action for Low severity threats",
+        "valueName": "Quarantine. Moves files to quarantine.",
+        "categoryPath": "Defender",
+        "platform": "windows10"
+      }
+    },
+    {
+      "ref": "Defender.33",
+      "target": {
+        "type": "settingsCatalog",
+        "id": "device_vendor_msft_policy_config_defender_threatseveritydefaultaction_moderateseveritythreats"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "device_vendor_msft_policy_config_defender_threatseveritydefaultaction_moderateseveritythreats_quarantine"
+      },
+      "test": {
+        "severity": null,
+        "name": "Remediation action for Moderate severity threats",
+        "valueName": "Quarantine. Moves files to quarantine.",
+        "categoryPath": "Defender",
+        "platform": "windows10"
+      }
+    },
+    {
+      "ref": "Defender.34",
+      "target": {
+        "type": "settingsCatalog",
+        "id": "device_vendor_msft_policy_config_defender_threatseveritydefaultaction_severethreats"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "device_vendor_msft_policy_config_defender_threatseveritydefaultaction_severethreats_quarantine"
+      },
+      "test": {
+        "severity": null,
+        "name": "Remediation action for Severe threats",
+        "valueName": "Quarantine. Moves files to quarantine.",
+        "categoryPath": "Defender",
+        "platform": "windows10"
+      }
+    },
+    {
+      "ref": "WindowsDefenderSecurityCenter.1",
+      "target": {
+        "type": "settingsCatalog",
+        "id": "device_vendor_msft_policy_config_windowsdefendersecuritycenter_disablefamilyui"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "device_vendor_msft_policy_config_windowsdefendersecuritycenter_disablefamilyui_1"
+      },
+      "test": {
+        "severity": null,
+        "name": "Disable Family UI",
+        "valueName": "(Enable) The users cannot see the display of the family options area in Windows Defender Security Center.",
+        "categoryPath": "Windows Defender Security Center",
+        "platform": "windows10",
+        "cspUrl": "https://docs.microsoft.com/windows/client-management/mdm/policy-csp-WindowsDefenderSecurityCenter#disablefamilyui"
+      }
+    }
+  ]
+}
