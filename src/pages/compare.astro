@@ -64,6 +64,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
         <input type="search" id="search" placeholder="Search settings" aria-label="Search settings" autocomplete="off" />
         <span id="shown" role="status"></span>
         <button type="button" id="export" disabled>Export CSV</button>
+        <button type="button" id="clear" hidden>Clear filters</button>
         <ul class="legend">
           <li class="match">✓ Match</li>
           <li class="differs">≠ Conflict</li>
@@ -71,6 +72,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
         </ul>
       </div>
       <p id="message" role="status"></p>
+      <div id="filter-menu" popover role="dialog"></div>
 
       <section id="results" hidden>
         <table>
@@ -141,11 +143,28 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
     border: 1px solid var(--soft); border-radius: 4px;
   }
   #shown { font-size: 13px; color: var(--soft); white-space: nowrap; }
-  #export {
+  #export, #clear, #filter-menu button {
     padding: 7px 12px; font: inherit; font-size: 13px; color: var(--ink); background: var(--paper);
     border: 1px solid var(--soft); border-radius: 4px; cursor: pointer; white-space: nowrap;
   }
   #export:disabled { opacity: 0.5; cursor: default; }
+  .filter {
+    display: block; margin-top: 4px; padding: 2px 6px; white-space: nowrap; font: inherit; font-size: 12px; font-weight: 400;
+    color: var(--soft); background: var(--paper); border: 1px solid var(--line); border-radius: 4px; cursor: pointer;
+  }
+  .filter.on { color: var(--paper); background: var(--ink); border-color: var(--ink); font-weight: 500; }
+  #filter-menu {
+    position: fixed; inset: auto; margin: 0; width: 18rem; padding: 10px; color: var(--ink); background: var(--paper);
+    border: 1px solid var(--soft); border-radius: 4px; box-shadow: 0 8px 24px rgb(0 0 0 / 0.3); font-size: 13px;
+  }
+  #filter-menu:popover-open { display: flex; flex-direction: column; gap: 8px; }
+  #filter-menu input[type='search'] { padding: 5px 8px; color: var(--ink); background: var(--paper); border: 1px solid var(--soft); border-radius: 4px; }
+  .values { overflow-y: auto; min-height: 0; padding-right: 6px; }
+  .values label { display: flex; gap: 8px; align-items: flex-start; padding: 3px 0; cursor: pointer; }
+  .values label[hidden] { display: none; }
+  .values input { margin: 3px 0 0; }
+  .value { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: anywhere; }
+  .values small { margin-left: auto; color: var(--soft); }
   .legend { display: flex; gap: 8px; margin: 0 0 0 auto; padding: 0; list-style: none; font-size: 13px; white-space: nowrap; }
   .legend li { padding: 3px 9px; border-radius: 4px; }
   #message { margin: 0; padding: 12px 22px; }

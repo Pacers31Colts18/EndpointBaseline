@@ -2,6 +2,7 @@ import type { BaselineFile } from '../lib/baseline.ts';
 import type { NameCatalog } from '../lib/catalog.ts';
 import { compareBaselines, type Status } from '../lib/compare.ts';
 import { toCsv } from '../lib/csv.ts';
+import { columnValues, passesColumns } from '../lib/filter.ts';
 import { operatingSystems, type IndexEntry } from '../lib/index.ts';
 import { compareHref, hiddenFrom, readSelection, type Selection } from '../lib/links.ts';
 import { decode, readPolicies } from '../lib/policy.ts';
@@ -15,10 +16,18 @@ const chosen = (name: string) => document.querySelector<HTMLInputElement>(`input
 const baselines = $<HTMLDivElement>('baselines');
 const search = $<HTMLInputElement>('search');
 const exportButton = $<HTMLButtonElement>('export');
+const clearButton = $<HTMLButtonElement>('clear');
+const menu = $<HTMLDivElement>('filter-menu');
 
 let index: IndexEntry[] = [];
 /** What the table last drew, kept so Export CSV can write the same thing. */
-let current: { rows: ViewRow[]; sources: { label: string; version: string }[]; name: string } | null = null;
+let current: { rows: ViewRow[]; ids: string[]; sources: { label: string; version: string }[]; name: string } | null = null;
+/** Ticked values by baseline id. */
+const filters = new Map<string, Set<string | null>>();
+/** The row each table line was drawn from. */
+const drawn = new WeakMap<HTMLTableRowElement, ViewRow>();
+/** The header button whose menu is open or was last open. */
+let opener: HTMLButtonElement | null = null;
 let imported: BaselineFile | null = null;
 let latest = 0;
 /** Unticked baselines, remembered while you switch around. */
@@ -66,10 +75,14 @@ function fillProducts(preferred?: string) {
     ...system.products.map((name) => {
       const { label, input } = choice('radio', name, name, name === pick);
       input.name = 'product';
-      input.addEventListener('change', fillBaselines);
+      input.addEventListener('change', () => {
+        filters.clear();
+        fillBaselines();
+      });
       return label;
     }),
   );
+  filters.clear();
   fillBaselines();
 }
 
@@ -97,6 +110,9 @@ async function show() {
   const results = $('results');
   const boxes = [...baselines.querySelectorAll('input')];
   const ids = boxes.filter((box) => box.checked).map((box) => box.value);
+  // A baseline that is no longer compared takes its filter with it.
+  for (const id of filters.keys()) if (!ids.includes(id)) filters.delete(id);
+  clearButton.hidden = filters.size === 0;
   if (ids.length === 0) {
     results.hidden = true;
     exportButton.disabled = true;
@@ -115,7 +131,7 @@ async function show() {
     ]);
     // A slower, older request must not overwrite a newer choice.
     if (request !== latest) return;
-    render(toViewRows(compareBaselines(files as BaselineFile[]), catalog as NameCatalog), ids.map(describe));
+    render(toViewRows(compareBaselines(files as BaselineFile[]), catalog as NameCatalog), ids);
     message.textContent = '';
     results.hidden = false;
   } catch (error) {
@@ -143,16 +159,110 @@ function valueCell(value: string | null, status: Status) {
   return cell;
 }
 
-/** The words the search box looks in, for both the table and the CSV. */
-const searchText = (row: ViewRow) => `${row.name} ${row.parent ?? ''} ${row.category} ${row.id}`.toLowerCase();
+const searched = (row: ViewRow) =>
+  `${row.name} ${row.parent ?? ''} ${row.category} ${row.id}`.toLowerCase().includes(search.value.trim().toLowerCase());
 
-function render(rows: ViewRow[], sources: { label: string; version: string }[]) {
+/** The ticked values of each column, in table order. */
+const pickedByColumn = () => current!.ids.map((id) => filters.get(id));
+
+/** Whether the search box and the column filters leave this row showing, for both the table and the CSV. */
+const showing = (row: ViewRow) => searched(row) && passesColumns(row.values, pickedByColumn());
+
+/** Says on the button itself how many values are ticked, so it does not rely on colour. */
+function labelFilterButton(button: HTMLButtonElement, label: string, id: string) {
+  const count = filters.get(id)?.size ?? 0;
+  button.textContent = count ? `${count} picked ▾` : 'Filter ▾';
+  button.ariaLabel = count ? `Filter ${label}, ${count} selected` : `Filter ${label}`;
+  button.classList.toggle('on', count > 0);
+}
+
+/** Keeps the menu under its button and inside the window. */
+function placeMenu() {
+  if (!opener?.isConnected) return;
+  const rect = opener.getBoundingClientRect();
+  const top = Math.max(8, Math.min(rect.bottom + 4, window.innerHeight - 240));
+  menu.style.top = `${top}px`;
+  menu.style.left = `${Math.max(8, Math.min(rect.left, document.documentElement.clientWidth - 296))}px`;
+  menu.style.maxHeight = `${window.innerHeight - top - 8}px`;
+}
+
+function fillMenu(column: number, button: HTMLButtonElement) {
+  const { rows, ids, sources } = current!;
+  const id = ids[column]!;
+  const { label } = sources[column]!;
+  const picked = filters.get(id) ?? new Set<string | null>();
+  const changed = () => {
+    if (picked.size) filters.set(id, picked);
+    else filters.delete(id);
+    labelFilterButton(button, label, id);
+    apply();
+    placeMenu();
+  };
+
+  const find = element('input');
+  find.type = 'search';
+  find.placeholder = 'Search values';
+  find.ariaLabel = `Search values in ${label}`;
+  find.autofocus = true;
+
+  const list = element('div', '', 'values');
+  const options = columnValues(rows.filter(searched), column, pickedByColumn()).map(({ value, count }) => {
+    const text = value ?? 'Not set';
+    const { label: line, input } = choice('checkbox', text, '', picked.has(value), String(count));
+    const words = element('span', text, 'value');
+    words.title = text;
+    input.after(words);
+    input.addEventListener('change', () => {
+      if (input.checked) picked.add(value);
+      else picked.delete(value);
+      changed();
+    });
+    list.append(line);
+    return { line, input, text: text.toLowerCase() };
+  });
+  find.addEventListener('input', () => {
+    const wanted = find.value.trim().toLowerCase();
+    for (const option of options) option.line.hidden = !option.text.includes(wanted);
+  });
+
+  const clear = element('button', 'Clear this filter');
+  clear.type = 'button';
+  clear.addEventListener('click', () => {
+    for (const option of options) option.input.checked = false;
+    picked.clear();
+    changed();
+  });
+
+  menu.ariaLabel = `Filter ${label}`;
+  menu.replaceChildren(element('strong', label), find, list, clear);
+}
+
+function filterButton(column: number, label: string, id: string) {
+  const button = element('button', '', 'filter');
+  button.type = 'button';
+  // Makes the browser open and close the menu, and stops a click here counting as a click outside it.
+  button.popoverTargetElement = menu;
+  labelFilterButton(button, label, id);
+  button.addEventListener('click', () => {
+    // Close another column's menu first, so this click opens rather than closes.
+    if (opener !== button && menu.matches(':popover-open')) menu.hidePopover();
+    opener = button;
+    fillMenu(column, button);
+    placeMenu();
+  });
+  return button;
+}
+
+function render(rows: ViewRow[], ids: string[]) {
+  if (menu.matches(':popover-open')) menu.hidePopover();
+  const sources = ids.map(describe);
   const columns = [{ label: 'Setting', version: '' }, ...sources];
   $('headings').replaceChildren(
-    ...columns.map(({ label, version }) => {
+    ...columns.map(({ label, version }, i) => {
       const th = element('th', label);
       th.scope = 'col';
       if (version) th.append(element('small', version));
+      if (i > 0) th.append(filterButton(i - 1, label, ids[i - 1]!));
       return th;
     }),
   );
@@ -160,7 +270,7 @@ function render(rows: ViewRow[], sources: { label: string; version: string }[]) 
   const table = document.querySelector('table')!;
   for (const body of table.querySelectorAll('tbody')) body.remove();
   const sorted = [...rows].sort((a, b) => a.category.localeCompare(b.category) || a.id.localeCompare(b.id));
-  current = { rows: sorted, sources, name: chosen('product') };
+  current = { rows: sorted, ids, sources, name: chosen('product') };
   exportButton.disabled = false;
   let body: HTMLTableSectionElement | null = null;
   let category = '';
@@ -177,7 +287,7 @@ function render(rows: ViewRow[], sources: { label: string; version: string }[]) 
       headingRow.append(heading);
     }
     const tr = body.insertRow();
-    tr.dataset.text = searchText(row);
+    drawn.set(tr, row);
     const setting = element('th');
     setting.scope = 'row';
     if (row.parent) setting.append(element('span', row.parent, 'parent'));
@@ -190,19 +300,18 @@ function render(rows: ViewRow[], sources: { label: string; version: string }[]) 
 }
 
 function apply() {
-  const text = search.value.trim().toLowerCase();
   let total = 0;
   for (const body of document.querySelectorAll('tbody')) {
     let visible = 0;
-    for (const row of body.querySelectorAll<HTMLTableRowElement>('tr[data-text]')) {
-      const match = (row.dataset.text ?? '').includes(text);
-      row.hidden = !match;
-      if (match) visible++;
+    for (const tr of body.querySelectorAll<HTMLTableRowElement>('tr:not(.category)')) {
+      tr.hidden = !showing(drawn.get(tr)!);
+      if (!tr.hidden) visible++;
     }
     body.hidden = visible === 0;
     total += visible;
   }
   $('shown').textContent = total === 1 ? '1 setting shown' : `${total} settings shown`;
+  clearButton.hidden = filters.size === 0;
 }
 
 $<HTMLInputElement>('import').addEventListener('change', async (event) => {
@@ -219,6 +328,8 @@ $<HTMLInputElement>('import').addEventListener('change', async (event) => {
       recommendations: readPolicies(files).recommendations,
     };
     hidden.delete(IMPORTED);
+    // The old policy's ticked values mean nothing for the new one.
+    filters.delete(IMPORTED);
     fillBaselines();
   } catch (error) {
     imported = null;
@@ -234,15 +345,14 @@ $<HTMLInputElement>('import').addEventListener('change', async (event) => {
 
 const resultNames = { same: 'Match', conflict: 'Conflict' } as Partial<Record<Status, string>>;
 
-/** Downloads the rows the search leaves showing, in the same columns as the table. */
+/** Downloads the rows the search and filters leave showing, in the same columns as the table. */
 exportButton.addEventListener('click', () => {
   if (!current) return;
-  const text = search.value.trim().toLowerCase();
   const heading = ['Category', 'Setting', 'Parent setting', 'Setting ID'];
   const rows = [
     [...heading, ...current.sources.map((s) => (s.version ? `${s.label} ${s.version}` : s.label)), 'Result'],
     ...current.rows
-      .filter((row) => searchText(row).includes(text))
+      .filter(showing)
       .map((row) => [
         row.category, row.name, row.parent ?? '', row.id,
         ...row.values.map((value) => value ?? 'Not set'),
@@ -258,6 +368,16 @@ exportButton.addEventListener('click', () => {
 
 for (const radio of document.querySelectorAll('input[name="os"]')) radio.addEventListener('change', () => fillProducts());
 search.addEventListener('input', apply);
+clearButton.addEventListener('click', () => {
+  filters.clear();
+  current!.ids.forEach((id, i) => {
+    const button = document.querySelectorAll<HTMLButtonElement>('button.filter')[i]!;
+    labelFilterButton(button, current!.sources[i]!.label, id);
+  });
+  apply();
+});
+window.addEventListener('scroll', placeMenu, { passive: true });
+window.addEventListener('resize', placeMenu);
 
 let wanted: Selection = {};
 
