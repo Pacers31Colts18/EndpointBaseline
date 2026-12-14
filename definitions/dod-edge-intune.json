@@ -1,0 +1,1736 @@
+{
+  "schemaVersion": 1,
+  "baseline": {
+    "id": "dod-edge-intune",
+    "name": "DoD Microsoft Edge STIG",
+    "version": "2.5",
+    "sourceUrl": null,
+    "license": null,
+    "retrieved": "2026-12-14"
+  },
+  "pack": "dod-edge-intune",
+  "policies": [
+    "W11_D_DoD_MicrosoftEdge*"
+  ],
+  "recommendations": [
+    {
+      "ref": "MicrosoftEdge.1",
+      "target": {
+        "type": "settingsCatalog",
+        "id": "device_vendor_msft_policy_config_update~policy~cat_google~cat_googleupdate~cat_applications~cat_microsoftedge_pol_updatepolicymicrosoftedge"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "device_vendor_msft_policy_config_update~policy~cat_google~cat_googleupdate~cat_applications~cat_microsoftedge_pol_updatepolicymicrosoftedge_1"
+      },
+      "test": {
+        "severity": null,
+        "name": "Update policy override",
+        "valueName": "Enabled",
+        "categoryPath": "Microsoft Edge Update > Applications > Microsoft Edge",
+        "platform": "windows10"
+      }
+    },
+    {
+      "ref": "MicrosoftEdge.2",
+      "target": {
+        "type": "settingsCatalog",
+        "id": "device_vendor_msft_policy_config_update~policy~cat_google~cat_googleupdate~cat_applications~cat_microsoftedge_pol_updatepolicymicrosoftedge"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "device_vendor_msft_policy_config_update~policy~cat_google~cat_googleupdate~cat_applications~cat_microsoftedge_pol_updatepolicymicrosoftedge_1"
+      },
+      "children": [
+        {
+          "id": "device_vendor_msft_policy_config_update~policy~cat_google~cat_googleupdate~cat_applications~cat_microsoftedge_pol_updatepolicymicrosoftedge_part_updatepolicy",
+          "rule": {
+            "op": "equals",
+            "value": "device_vendor_msft_policy_config_update~policy~cat_google~cat_googleupdate~cat_applications~cat_microsoftedge_pol_updatepolicymicrosoftedge_part_updatepolicy_1"
+          },
+          "name": "Policy (Device)",
+          "valueName": "Always allow updates (recommended)"
+        }
+      ],
+      "test": {
+        "severity": null,
+        "name": "Update policy override",
+        "valueName": "Enabled",
+        "categoryPath": "Microsoft Edge Update > Applications > Microsoft Edge",
+        "platform": "windows10",
+        "namedByChild": true
+      }
+    },
+    {
+      "ref": "MicrosoftEdge.3",
+      "target": {
+        "type": "settingsCatalog",
+        "id": "device_vendor_msft_policy_config_microsoft_edgeupdates.2~policy~microsoft_edge_downloadrestrictions"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "device_vendor_msft_policy_config_microsoft_edgeupdates.2~policy~microsoft_edge_downloadrestrictions_1"
+      },
+      "test": {
+        "severity": null,
+        "name": "Allow download restrictions",
+        "valueName": "Enabled",
+        "categoryPath": "Microsoft Edge",
+        "platform": "windows10"
+      }
+    },
+    {
+      "ref": "MicrosoftEdge.4",
+      "target": {
+        "type": "settingsCatalog",
+        "id": "device_vendor_msft_policy_config_microsoft_edgeupdates.2~policy~microsoft_edge_downloadrestrictions"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "device_vendor_msft_policy_config_microsoft_edgeupdates.2~policy~microsoft_edge_downloadrestrictions_1"
+      },
+      "children": [
+        {
+          "id": "device_vendor_msft_policy_config_microsoft_edgeupdates.2~policy~microsoft_edge_downloadrestrictions_downloadrestrictions",
+          "rule": {
+            "op": "onlyFrom",
+            "values": [
+              "device_vendor_msft_policy_config_microsoft_edgeupdates.2~policy~microsoft_edge_downloadrestrictions_downloadrestrictions_1",
+              "device_vendor_msft_policy_config_microsoft_edgeupdates.2~policy~microsoft_edge_downloadrestrictions_downloadrestrictions_2",
+              "device_vendor_msft_policy_config_microsoft_edgeupdates.2~policy~microsoft_edge_downloadrestrictions_downloadrestrictions_3"
+            ]
+          },
+          "name": "Download restrictions (Device)",
+          "valueName": "Block malicious downloads and dangerous file types, Block potentially dangerous or unwanted downloads and dangerous file types, or Block all downloads"
+        }
+      ],
+      "test": {
+        "severity": null,
+        "name": "Allow download restrictions",
+        "valueName": "Enabled",
+        "categoryPath": "Microsoft Edge",
+        "platform": "windows10",
+        "namedByChild": true
+      }
+    },
+    {
+      "ref": "MicrosoftEdge.5",
+      "target": {
+        "type": "settingsCatalog",
+        "id": "device_vendor_msft_policy_config_microsoft_edge~policy~microsoft_edge_importautofillformdata"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "device_vendor_msft_policy_config_microsoft_edge~policy~microsoft_edge_importautofillformdata_0"
+      },
+      "test": {
+        "severity": null,
+        "name": "Allow importing of autofill form data",
+        "valueName": "Disabled",
+        "categoryPath": "Microsoft Edge",
+        "platform": "windows10"
+      }
+    },
+    {
+      "ref": "MicrosoftEdge.6",
+      "target": {
+        "type": "settingsCatalog",
+        "id": "device_vendor_msft_policy_config_microsoft_edgev78diff~policy~microsoft_edge_importbrowsersettings"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "device_vendor_msft_policy_config_microsoft_edgev78diff~policy~microsoft_edge_importbrowsersettings_0"
+      },
+      "test": {
+        "severity": null,
+        "name": "Allow importing of browser settings",
+        "valueName": "Disabled",
+        "categoryPath": "Microsoft Edge",
+        "platform": "windows10"
+      }
+    },
+    {
+      "ref": "MicrosoftEdge.7",
+      "target": {
+        "type": "settingsCatalog",
+        "id": "device_vendor_msft_policy_config_microsoft_edge~policy~microsoft_edge_importhistory"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "device_vendor_msft_policy_config_microsoft_edge~policy~microsoft_edge_importhistory_0"
+      },
+      "test": {
+        "severity": null,
+        "name": "Allow importing of browsing history",
+        "valueName": "Disabled",
+        "categoryPath": "Microsoft Edge",
+        "platform": "windows10"
+      }
+    },
+    {
+      "ref": "MicrosoftEdge.8",
+      "target": {
+        "type": "settingsCatalog",
+        "id": "device_vendor_msft_policy_config_microsoft_edgev81diff~policy~microsoft_edge_importcookies"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "device_vendor_msft_policy_config_microsoft_edgev81diff~policy~microsoft_edge_importcookies_0"
+      },
+      "test": {
+        "severity": null,
+        "name": "Allow importing of Cookies",
+        "valueName": "Disabled",
+        "categoryPath": "Microsoft Edge",
+        "platform": "windows10"
+      }
+    },
+    {
+      "ref": "MicrosoftEdge.9",
+      "target": {
+        "type": "settingsCatalog",
+        "id": "device_vendor_msft_policy_config_microsoft_edgev81diff~policy~microsoft_edge_importextensions"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "device_vendor_msft_policy_config_microsoft_edgev81diff~policy~microsoft_edge_importextensions_0"
+      },
+      "test": {
+        "severity": null,
+        "name": "Allow importing of extensions",
+        "valueName": "Disabled",
+        "categoryPath": "Microsoft Edge",
+        "platform": "windows10"
+      }
+    },
+    {
+      "ref": "MicrosoftEdge.10",
+      "target": {
+        "type": "settingsCatalog",
+        "id": "device_vendor_msft_policy_config_microsoft_edge~policy~microsoft_edge_importhomepage"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "device_vendor_msft_policy_config_microsoft_edge~policy~microsoft_edge_importhomepage_0"
+      },
+      "test": {
+        "severity": null,
+        "name": "Allow importing of home page settings",
+        "valueName": "Disabled",
+        "categoryPath": "Microsoft Edge",
+        "platform": "windows10"
+      }
+    },
+    {
+      "ref": "MicrosoftEdge.11",
+      "target": {
+        "type": "settingsCatalog",
+        "id": "device_vendor_msft_policy_config_microsoft_edgev79diff~policy~microsoft_edge_importopentabs"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "device_vendor_msft_policy_config_microsoft_edgev79diff~policy~microsoft_edge_importopentabs_0"
+      },
+      "test": {
+        "severity": null,
+        "name": "Allow importing of open tabs",
+        "valueName": "Disabled",
+        "categoryPath": "Microsoft Edge",
+        "platform": "windows10"
+      }
+    },
+    {
+      "ref": "MicrosoftEdge.12",
+      "target": {
+        "type": "settingsCatalog",
+        "id": "device_vendor_msft_policy_config_microsoft_edge~policy~microsoft_edge_importpaymentinfo"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "device_vendor_msft_policy_config_microsoft_edge~policy~microsoft_edge_importpaymentinfo_0"
+      },
+      "test": {
+        "severity": null,
+        "name": "Allow importing of payment info",
+        "valueName": "Disabled",
+        "categoryPath": "Microsoft Edge",
+        "platform": "windows10"
+      }
+    },
+    {
+      "ref": "MicrosoftEdge.13",
+      "target": {
+        "type": "settingsCatalog",
+        "id": "device_vendor_msft_policy_config_microsoft_edge~policy~microsoft_edge_importsavedpasswords"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "device_vendor_msft_policy_config_microsoft_edge~policy~microsoft_edge_importsavedpasswords_0"
+      },
+      "test": {
+        "severity": null,
+        "name": "Allow importing of saved passwords",
+        "valueName": "Disabled",
+        "categoryPath": "Microsoft Edge",
+        "platform": "windows10"
+      }
+    },
+    {
+      "ref": "MicrosoftEdge.14",
+      "target": {
+        "type": "settingsCatalog",
+        "id": "device_vendor_msft_policy_config_microsoft_edge~policy~microsoft_edge_importsearchengine"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "device_vendor_msft_policy_config_microsoft_edge~policy~microsoft_edge_importsearchengine_0"
+      },
+      "test": {
+        "severity": null,
+        "name": "Allow importing of search engine settings",
+        "valueName": "Disabled",
+        "categoryPath": "Microsoft Edge",
+        "platform": "windows10"
+      }
+    },
+    {
+      "ref": "MicrosoftEdge.15",
+      "target": {
+        "type": "settingsCatalog",
+        "id": "device_vendor_msft_policy_config_microsoft_edgev81diff~policy~microsoft_edge_importshortcuts"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "device_vendor_msft_policy_config_microsoft_edgev81diff~policy~microsoft_edge_importshortcuts_0"
+      },
+      "test": {
+        "severity": null,
+        "name": "Allow importing of shortcuts",
+        "valueName": "Disabled",
+        "categoryPath": "Microsoft Edge",
+        "platform": "windows10"
+      }
+    },
+    {
+      "ref": "MicrosoftEdge.16",
+      "target": {
+        "type": "settingsCatalog",
+        "id": "device_vendor_msft_policy_config_microsoft_edgev78diff~policy~microsoft_edge_autoplayallowed"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "device_vendor_msft_policy_config_microsoft_edgev78diff~policy~microsoft_edge_autoplayallowed_0"
+      },
+      "test": {
+        "severity": null,
+        "name": "Allow media autoplay for websites",
+        "valueName": "Disabled",
+        "categoryPath": "Microsoft Edge",
+        "platform": "windows10"
+      }
+    },
+    {
+      "ref": "MicrosoftEdge.17",
+      "target": {
+        "type": "settingsCatalog",
+        "id": "device_vendor_msft_policy_config_microsoft_edgev93~policy~microsoft_edge_autoplayallowlist"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "device_vendor_msft_policy_config_microsoft_edgev93~policy~microsoft_edge_autoplayallowlist_1"
+      },
+      "test": {
+        "severity": null,
+        "name": "Allow media autoplay on specific sites",
+        "valueName": "Enabled",
+        "categoryPath": "Microsoft Edge",
+        "platform": "windows10"
+      }
+    },
+    {
+      "ref": "MicrosoftEdge.18",
+      "target": {
+        "type": "settingsCatalog",
+        "id": "device_vendor_msft_policy_config_microsoft_edgev93~policy~microsoft_edge_autoplayallowlist"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "device_vendor_msft_policy_config_microsoft_edgev93~policy~microsoft_edge_autoplayallowlist_1"
+      },
+      "children": [
+        {
+          "id": "device_vendor_msft_policy_config_microsoft_edgev93~policy~microsoft_edge_autoplayallowlist_autoplayallowlistdesc",
+          "rule": {
+            "op": "onlyFrom",
+            "values": [
+              "[*.]gov",
+              "[*.]mil"
+            ]
+          },
+          "name": "Allow media autoplay on specific sites (Device)",
+          "valueName": "[*.]gov, [*.]mil"
+        }
+      ],
+      "test": {
+        "severity": null,
+        "name": "Allow media autoplay on specific sites",
+        "valueName": "Enabled",
+        "categoryPath": "Microsoft Edge",
+        "platform": "windows10",
+        "namedByChild": true
+      }
+    },
+    {
+      "ref": "MicrosoftEdge.19",
+      "target": {
+        "type": "settingsCatalog",
+        "id": "device_vendor_msft_policy_config_microsoft_edgev80diff~policy~microsoft_edge_personalizationreportingenabled"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "device_vendor_msft_policy_config_microsoft_edgev80diff~policy~microsoft_edge_personalizationreportingenabled_0"
+      },
+      "test": {
+        "severity": null,
+        "name": "Allow personalization of ads, search and news by sending browsing history to Microsoft",
+        "valueName": "Disabled",
+        "categoryPath": "Microsoft Edge",
+        "platform": "windows10"
+      }
+    },
+    {
+      "ref": "MicrosoftEdge.20",
+      "target": {
+        "type": "settingsCatalog",
+        "id": "device_vendor_msft_policy_config_microsoft_edge~policy~microsoft_edge_quicallowed"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "device_vendor_msft_policy_config_microsoft_edge~policy~microsoft_edge_quicallowed_0"
+      },
+      "test": {
+        "severity": null,
+        "name": "Allow QUIC protocol",
+        "valueName": "Disabled",
+        "categoryPath": "Microsoft Edge",
+        "platform": "windows10"
+      }
+    },
+    {
+      "ref": "MicrosoftEdge.21",
+      "target": {
+        "type": "settingsCatalog",
+        "id": "device_vendor_msft_policy_config_microsoft_edge~policy~microsoft_edge_userfeedbackallowed"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "device_vendor_msft_policy_config_microsoft_edge~policy~microsoft_edge_userfeedbackallowed_0"
+      },
+      "test": {
+        "severity": null,
+        "name": "Allow user feedback",
+        "valueName": "Disabled",
+        "categoryPath": "Microsoft Edge",
+        "platform": "windows10"
+      }
+    },
+    {
+      "ref": "MicrosoftEdge.22",
+      "target": {
+        "type": "settingsCatalog",
+        "id": "device_vendor_msft_policy_config_microsoft_edgev80diff~policy~microsoft_edge_paymentmethodqueryenabled"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "device_vendor_msft_policy_config_microsoft_edgev80diff~policy~microsoft_edge_paymentmethodqueryenabled_0"
+      },
+      "test": {
+        "severity": null,
+        "name": "Allow websites to query for available payment methods",
+        "valueName": "Disabled",
+        "categoryPath": "Microsoft Edge",
+        "platform": "windows10"
+      }
+    },
+    {
+      "ref": "MicrosoftEdge.23",
+      "target": {
+        "type": "settingsCatalog",
+        "id": "device_vendor_msft_policy_config_microsoft_edge~policy~microsoft_edge_promptfordownloadlocation"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "device_vendor_msft_policy_config_microsoft_edge~policy~microsoft_edge_promptfordownloadlocation_1"
+      },
+      "test": {
+        "severity": null,
+        "name": "Ask where to save downloaded files",
+        "valueName": "Enabled",
+        "categoryPath": "Microsoft Edge",
+        "platform": "windows10"
+      }
+    },
+    {
+      "ref": "MicrosoftEdge.24",
+      "target": {
+        "type": "settingsCatalog",
+        "id": "device_vendor_msft_policy_config_microsoft_edgev78diff~policy~microsoft_edge_trackingprevention"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "device_vendor_msft_policy_config_microsoft_edgev78diff~policy~microsoft_edge_trackingprevention_1"
+      },
+      "test": {
+        "severity": null,
+        "name": "Block tracking of users' web-browsing activity",
+        "valueName": "Enabled",
+        "categoryPath": "Microsoft Edge",
+        "platform": "windows10"
+      }
+    },
+    {
+      "ref": "MicrosoftEdge.25",
+      "target": {
+        "type": "settingsCatalog",
+        "id": "device_vendor_msft_policy_config_microsoft_edgev78diff~policy~microsoft_edge_trackingprevention"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "device_vendor_msft_policy_config_microsoft_edgev78diff~policy~microsoft_edge_trackingprevention_1"
+      },
+      "children": [
+        {
+          "id": "device_vendor_msft_policy_config_microsoft_edgev78diff~policy~microsoft_edge_trackingprevention_trackingprevention",
+          "rule": {
+            "op": "onlyFrom",
+            "values": [
+              "device_vendor_msft_policy_config_microsoft_edgev78diff~policy~microsoft_edge_trackingprevention_trackingprevention_2",
+              "device_vendor_msft_policy_config_microsoft_edgev78diff~policy~microsoft_edge_trackingprevention_trackingprevention_3"
+            ]
+          },
+          "name": "Block tracking of users' web-browsing activity (Device)",
+          "valueName": "Balanced or Strict"
+        }
+      ],
+      "test": {
+        "severity": null,
+        "name": "Block tracking of users' web-browsing activity",
+        "valueName": "Enabled",
+        "categoryPath": "Microsoft Edge",
+        "platform": "windows10",
+        "namedByChild": true
+      }
+    },
+    {
+      "ref": "Cast.1",
+      "target": {
+        "type": "settingsCatalog",
+        "id": "device_vendor_msft_policy_config_microsoft_edge~policy~microsoft_edge~googlecast_enablemediarouter"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "device_vendor_msft_policy_config_microsoft_edge~policy~microsoft_edge~googlecast_enablemediarouter_0"
+      },
+      "test": {
+        "severity": null,
+        "name": "Enable Google Cast",
+        "valueName": "Disabled",
+        "categoryPath": "Microsoft Edge > Cast",
+        "platform": "windows10"
+      }
+    },
+    {
+      "ref": "MicrosoftEdge.26",
+      "target": {
+        "type": "settingsCatalog",
+        "id": "device_vendor_msft_policy_config_microsoft_edgev115~policy~microsoft_edge_composeinlineenabled"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "device_vendor_msft_policy_config_microsoft_edgev115~policy~microsoft_edge_composeinlineenabled_0"
+      },
+      "test": {
+        "severity": null,
+        "name": "Compose is enabled for writing on the web",
+        "valueName": "Disabled",
+        "categoryPath": "Microsoft Edge",
+        "platform": "windows10"
+      }
+    },
+    {
+      "ref": "MicrosoftEdge.27",
+      "target": {
+        "type": "settingsCatalog",
+        "id": "device_vendor_msft_policy_config_microsoft_edge~policy~microsoft_edge_inprivatemodeavailability"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "device_vendor_msft_policy_config_microsoft_edge~policy~microsoft_edge_inprivatemodeavailability_1"
+      },
+      "test": {
+        "severity": null,
+        "name": "Configure InPrivate mode availability",
+        "valueName": "Enabled",
+        "categoryPath": "Microsoft Edge",
+        "platform": "windows10"
+      }
+    },
+    {
+      "ref": "MicrosoftEdge.28",
+      "target": {
+        "type": "settingsCatalog",
+        "id": "device_vendor_msft_policy_config_microsoft_edge~policy~microsoft_edge_inprivatemodeavailability"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "device_vendor_msft_policy_config_microsoft_edge~policy~microsoft_edge_inprivatemodeavailability_1"
+      },
+      "children": [
+        {
+          "id": "device_vendor_msft_policy_config_microsoft_edge~policy~microsoft_edge_inprivatemodeavailability_inprivatemodeavailability",
+          "rule": {
+            "op": "equals",
+            "value": "device_vendor_msft_policy_config_microsoft_edge~policy~microsoft_edge_inprivatemodeavailability_inprivatemodeavailability_1"
+          },
+          "name": "Configure InPrivate mode availability (Device)",
+          "valueName": "InPrivate mode disabled"
+        }
+      ],
+      "test": {
+        "severity": null,
+        "name": "Configure InPrivate mode availability",
+        "valueName": "Enabled",
+        "categoryPath": "Microsoft Edge",
+        "platform": "windows10",
+        "namedByChild": true
+      }
+    },
+    {
+      "ref": "MicrosoftEdge.29",
+      "target": {
+        "type": "settingsCatalog",
+        "id": "device_vendor_msft_policy_config_microsoft_edgev87~policy~microsoft_edge_configurefriendlyurlformat"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "device_vendor_msft_policy_config_microsoft_edgev87~policy~microsoft_edge_configurefriendlyurlformat_1"
+      },
+      "test": {
+        "severity": null,
+        "name": "Configure the default paste format of URLs copied from Microsoft Edge, and determine if additional formats will be available to users",
+        "valueName": "Enabled",
+        "categoryPath": "Microsoft Edge",
+        "platform": "windows10"
+      }
+    },
+    {
+      "ref": "MicrosoftEdge.30",
+      "target": {
+        "type": "settingsCatalog",
+        "id": "device_vendor_msft_policy_config_microsoft_edgev87~policy~microsoft_edge_configurefriendlyurlformat"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "device_vendor_msft_policy_config_microsoft_edgev87~policy~microsoft_edge_configurefriendlyurlformat_1"
+      },
+      "children": [
+        {
+          "id": "device_vendor_msft_policy_config_microsoft_edgev87~policy~microsoft_edge_configurefriendlyurlformat_configurefriendlyurlformat",
+          "rule": {
+            "op": "equals",
+            "value": "device_vendor_msft_policy_config_microsoft_edgev87~policy~microsoft_edge_configurefriendlyurlformat_configurefriendlyurlformat_1"
+          },
+          "name": "Configure the default paste format of URLs copied from Microsoft Edge, and determine if additional formats will be available to users (Device)",
+          "valueName": "The plain URL without any extra information, such as the page's title. This is the recommended option when this policy is configured. For more information, see the description."
+        }
+      ],
+      "test": {
+        "severity": null,
+        "name": "Configure the default paste format of URLs copied from Microsoft Edge, and determine if additional formats will be available to users",
+        "valueName": "Enabled",
+        "categoryPath": "Microsoft Edge",
+        "platform": "windows10",
+        "namedByChild": true
+      }
+    },
+    {
+      "ref": "MicrosoftEdge.31",
+      "target": {
+        "type": "settingsCatalog",
+        "id": "device_vendor_msft_policy_config_microsoft_edgev83diff~policy~microsoft_edge_configureshare"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "device_vendor_msft_policy_config_microsoft_edgev83diff~policy~microsoft_edge_configureshare_1"
+      },
+      "test": {
+        "severity": null,
+        "name": "Configure the Share experience",
+        "valueName": "Enabled",
+        "categoryPath": "Microsoft Edge",
+        "platform": "windows10"
+      }
+    },
+    {
+      "ref": "MicrosoftEdge.32",
+      "target": {
+        "type": "settingsCatalog",
+        "id": "device_vendor_msft_policy_config_microsoft_edgev83diff~policy~microsoft_edge_configureshare"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "device_vendor_msft_policy_config_microsoft_edgev83diff~policy~microsoft_edge_configureshare_1"
+      },
+      "children": [
+        {
+          "id": "device_vendor_msft_policy_config_microsoft_edgev83diff~policy~microsoft_edge_configureshare_configureshare",
+          "rule": {
+            "op": "equals",
+            "value": "device_vendor_msft_policy_config_microsoft_edgev83diff~policy~microsoft_edge_configureshare_configureshare_1"
+          },
+          "name": "Configure the Share experience (Device)",
+          "valueName": "Don't allow using the Share experience"
+        }
+      ],
+      "test": {
+        "severity": null,
+        "name": "Configure the Share experience",
+        "valueName": "Enabled",
+        "categoryPath": "Microsoft Edge",
+        "platform": "windows10",
+        "namedByChild": true
+      }
+    },
+    {
+      "ref": "Content.1",
+      "target": {
+        "type": "settingsCatalog",
+        "id": "device_vendor_msft_policy_config_microsoft_edge~policy~microsoft_edge~contentsettings_popupsallowedforurls"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "device_vendor_msft_policy_config_microsoft_edge~policy~microsoft_edge~contentsettings_popupsallowedforurls_1"
+      },
+      "test": {
+        "severity": null,
+        "name": "Allow pop-up windows on specific sites",
+        "valueName": "Enabled",
+        "categoryPath": "Microsoft Edge > Content settings",
+        "platform": "windows10"
+      }
+    },
+    {
+      "ref": "Content.2",
+      "target": {
+        "type": "settingsCatalog",
+        "id": "device_vendor_msft_policy_config_microsoft_edge~policy~microsoft_edge~contentsettings_popupsallowedforurls"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "device_vendor_msft_policy_config_microsoft_edge~policy~microsoft_edge~contentsettings_popupsallowedforurls_1"
+      },
+      "children": [
+        {
+          "id": "device_vendor_msft_policy_config_microsoft_edge~policy~microsoft_edge~contentsettings_popupsallowedforurls_popupsallowedforurlsdesc",
+          "rule": {
+            "op": "onlyFrom",
+            "values": [
+              "[*.]mil",
+              "[*.]gov"
+            ]
+          },
+          "name": "Allow pop-up windows on specific sites (Device)",
+          "valueName": "[*.]mil, [*.]gov"
+        }
+      ],
+      "test": {
+        "severity": null,
+        "name": "Allow pop-up windows on specific sites",
+        "valueName": "Enabled",
+        "categoryPath": "Microsoft Edge > Content settings",
+        "platform": "windows10",
+        "namedByChild": true
+      }
+    },
+    {
+      "ref": "Content.3",
+      "target": {
+        "type": "settingsCatalog",
+        "id": "device_vendor_msft_policy_config_microsoft_edge~policy~microsoft_edge~contentsettings_defaultcookiessetting"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "device_vendor_msft_policy_config_microsoft_edge~policy~microsoft_edge~contentsettings_defaultcookiessetting_1"
+      },
+      "test": {
+        "severity": null,
+        "name": "Configure cookies",
+        "valueName": "Enabled",
+        "categoryPath": "Microsoft Edge > Content settings",
+        "platform": "windows10"
+      }
+    },
+    {
+      "ref": "Content.4",
+      "target": {
+        "type": "settingsCatalog",
+        "id": "device_vendor_msft_policy_config_microsoft_edge~policy~microsoft_edge~contentsettings_defaultcookiessetting"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "device_vendor_msft_policy_config_microsoft_edge~policy~microsoft_edge~contentsettings_defaultcookiessetting_1"
+      },
+      "children": [
+        {
+          "id": "device_vendor_msft_policy_config_microsoft_edge~policy~microsoft_edge~contentsettings_defaultcookiessetting_defaultcookiessetting",
+          "rule": {
+            "op": "equals",
+            "value": "device_vendor_msft_policy_config_microsoft_edge~policy~microsoft_edge~contentsettings_defaultcookiessetting_defaultcookiessetting_4"
+          },
+          "name": "Configure cookies (Device)",
+          "valueName": "Keep cookies for the duration of the session"
+        }
+      ],
+      "test": {
+        "severity": null,
+        "name": "Configure cookies",
+        "valueName": "Enabled",
+        "categoryPath": "Microsoft Edge > Content settings",
+        "platform": "windows10",
+        "namedByChild": true
+      }
+    },
+    {
+      "ref": "Content.5",
+      "target": {
+        "type": "settingsCatalog",
+        "id": "device_vendor_msft_policy_config_microsoft_edge~policy~microsoft_edge~contentsettings_defaultwebbluetoothguardsetting"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "device_vendor_msft_policy_config_microsoft_edge~policy~microsoft_edge~contentsettings_defaultwebbluetoothguardsetting_1"
+      },
+      "test": {
+        "severity": null,
+        "name": "Control use of the Web Bluetooth API",
+        "valueName": "Enabled",
+        "categoryPath": "Microsoft Edge > Content settings",
+        "platform": "windows10"
+      }
+    },
+    {
+      "ref": "Content.6",
+      "target": {
+        "type": "settingsCatalog",
+        "id": "device_vendor_msft_policy_config_microsoft_edge~policy~microsoft_edge~contentsettings_defaultwebbluetoothguardsetting"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "device_vendor_msft_policy_config_microsoft_edge~policy~microsoft_edge~contentsettings_defaultwebbluetoothguardsetting_1"
+      },
+      "children": [
+        {
+          "id": "device_vendor_msft_policy_config_microsoft_edge~policy~microsoft_edge~contentsettings_defaultwebbluetoothguardsetting_defaultwebbluetoothguardsetting",
+          "rule": {
+            "op": "equals",
+            "value": "device_vendor_msft_policy_config_microsoft_edge~policy~microsoft_edge~contentsettings_defaultwebbluetoothguardsetting_defaultwebbluetoothguardsetting_2"
+          },
+          "name": "Control use of the Web Bluetooth API (Device)",
+          "valueName": "Do not allow any site to request access to Bluetooth devices via the Web Bluetooth API"
+        }
+      ],
+      "test": {
+        "severity": null,
+        "name": "Control use of the Web Bluetooth API",
+        "valueName": "Enabled",
+        "categoryPath": "Microsoft Edge > Content settings",
+        "platform": "windows10",
+        "namedByChild": true
+      }
+    },
+    {
+      "ref": "Content.7",
+      "target": {
+        "type": "settingsCatalog",
+        "id": "device_vendor_msft_policy_config_microsoft_edge~policy~microsoft_edge~contentsettings_defaultwebusbguardsetting"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "device_vendor_msft_policy_config_microsoft_edge~policy~microsoft_edge~contentsettings_defaultwebusbguardsetting_1"
+      },
+      "test": {
+        "severity": null,
+        "name": "Control use of the WebUSB API",
+        "valueName": "Enabled",
+        "categoryPath": "Microsoft Edge > Content settings",
+        "platform": "windows10"
+      }
+    },
+    {
+      "ref": "Content.8",
+      "target": {
+        "type": "settingsCatalog",
+        "id": "device_vendor_msft_policy_config_microsoft_edge~policy~microsoft_edge~contentsettings_defaultwebusbguardsetting"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "device_vendor_msft_policy_config_microsoft_edge~policy~microsoft_edge~contentsettings_defaultwebusbguardsetting_1"
+      },
+      "children": [
+        {
+          "id": "device_vendor_msft_policy_config_microsoft_edge~policy~microsoft_edge~contentsettings_defaultwebusbguardsetting_defaultwebusbguardsetting",
+          "rule": {
+            "op": "equals",
+            "value": "device_vendor_msft_policy_config_microsoft_edge~policy~microsoft_edge~contentsettings_defaultwebusbguardsetting_defaultwebusbguardsetting_2"
+          },
+          "name": "Control use of the WebUSB API (Device)",
+          "valueName": "Do not allow any site to request access to USB devices via the WebUSB API"
+        }
+      ],
+      "test": {
+        "severity": null,
+        "name": "Control use of the WebUSB API",
+        "valueName": "Enabled",
+        "categoryPath": "Microsoft Edge > Content settings",
+        "platform": "windows10",
+        "namedByChild": true
+      }
+    },
+    {
+      "ref": "Content.9",
+      "target": {
+        "type": "settingsCatalog",
+        "id": "device_vendor_msft_policy_config_microsoft_edge~policy~microsoft_edge~contentsettings_defaultgeolocationsetting"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "device_vendor_msft_policy_config_microsoft_edge~policy~microsoft_edge~contentsettings_defaultgeolocationsetting_1"
+      },
+      "test": {
+        "severity": null,
+        "name": "Default geolocation setting",
+        "valueName": "Enabled",
+        "categoryPath": "Microsoft Edge > Content settings",
+        "platform": "windows10"
+      }
+    },
+    {
+      "ref": "Content.10",
+      "target": {
+        "type": "settingsCatalog",
+        "id": "device_vendor_msft_policy_config_microsoft_edge~policy~microsoft_edge~contentsettings_defaultgeolocationsetting"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "device_vendor_msft_policy_config_microsoft_edge~policy~microsoft_edge~contentsettings_defaultgeolocationsetting_1"
+      },
+      "children": [
+        {
+          "id": "device_vendor_msft_policy_config_microsoft_edge~policy~microsoft_edge~contentsettings_defaultgeolocationsetting_defaultgeolocationsetting",
+          "rule": {
+            "op": "equals",
+            "value": "device_vendor_msft_policy_config_microsoft_edge~policy~microsoft_edge~contentsettings_defaultgeolocationsetting_defaultgeolocationsetting_2"
+          },
+          "name": "Default geolocation setting (Device)",
+          "valueName": "Don't allow any site to track users' physical location"
+        }
+      ],
+      "test": {
+        "severity": null,
+        "name": "Default geolocation setting",
+        "valueName": "Enabled",
+        "categoryPath": "Microsoft Edge > Content settings",
+        "platform": "windows10",
+        "namedByChild": true
+      }
+    },
+    {
+      "ref": "Content.11",
+      "target": {
+        "type": "settingsCatalog",
+        "id": "device_vendor_msft_policy_config_microsoft_edge~policy~microsoft_edge~contentsettings_defaultpopupssetting"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "device_vendor_msft_policy_config_microsoft_edge~policy~microsoft_edge~contentsettings_defaultpopupssetting_1"
+      },
+      "test": {
+        "severity": null,
+        "name": "Default pop-up window setting",
+        "valueName": "Enabled",
+        "categoryPath": "Microsoft Edge > Content settings",
+        "platform": "windows10"
+      }
+    },
+    {
+      "ref": "Content.12",
+      "target": {
+        "type": "settingsCatalog",
+        "id": "device_vendor_msft_policy_config_microsoft_edge~policy~microsoft_edge~contentsettings_defaultpopupssetting"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "device_vendor_msft_policy_config_microsoft_edge~policy~microsoft_edge~contentsettings_defaultpopupssetting_1"
+      },
+      "children": [
+        {
+          "id": "device_vendor_msft_policy_config_microsoft_edge~policy~microsoft_edge~contentsettings_defaultpopupssetting_defaultpopupssetting",
+          "rule": {
+            "op": "equals",
+            "value": "device_vendor_msft_policy_config_microsoft_edge~policy~microsoft_edge~contentsettings_defaultpopupssetting_defaultpopupssetting_2"
+          },
+          "name": "Default pop-up window setting (Device)",
+          "valueName": "Do not allow any site to show popups"
+        }
+      ],
+      "test": {
+        "severity": null,
+        "name": "Default pop-up window setting",
+        "valueName": "Enabled",
+        "categoryPath": "Microsoft Edge > Content settings",
+        "platform": "windows10",
+        "namedByChild": true
+      }
+    },
+    {
+      "ref": "MicrosoftEdge.33",
+      "target": {
+        "type": "settingsCatalog",
+        "id": "device_vendor_msft_policy_config_microsoft_edge~policy~microsoft_edge_backgroundmodeenabled"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "device_vendor_msft_policy_config_microsoft_edge~policy~microsoft_edge_backgroundmodeenabled_0"
+      },
+      "test": {
+        "severity": null,
+        "name": "Continue running background apps after Microsoft Edge closes",
+        "valueName": "Disabled",
+        "categoryPath": "Microsoft Edge",
+        "platform": "windows10"
+      }
+    },
+    {
+      "ref": "MicrosoftEdge.34",
+      "target": {
+        "type": "settingsCatalog",
+        "id": "device_vendor_msft_policy_config_microsoft_edge~policy~microsoft_edge_developertoolsavailability"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "device_vendor_msft_policy_config_microsoft_edge~policy~microsoft_edge_developertoolsavailability_1"
+      },
+      "test": {
+        "severity": null,
+        "name": "Control where developer tools can be used",
+        "valueName": "Enabled",
+        "categoryPath": "Microsoft Edge",
+        "platform": "windows10"
+      }
+    },
+    {
+      "ref": "MicrosoftEdge.35",
+      "target": {
+        "type": "settingsCatalog",
+        "id": "device_vendor_msft_policy_config_microsoft_edge~policy~microsoft_edge_developertoolsavailability"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "device_vendor_msft_policy_config_microsoft_edge~policy~microsoft_edge_developertoolsavailability_1"
+      },
+      "children": [
+        {
+          "id": "device_vendor_msft_policy_config_microsoft_edge~policy~microsoft_edge_developertoolsavailability_developertoolsavailability",
+          "rule": {
+            "op": "equals",
+            "value": "device_vendor_msft_policy_config_microsoft_edge~policy~microsoft_edge_developertoolsavailability_developertoolsavailability_2"
+          },
+          "name": "Control where developer tools can be used (Device)",
+          "valueName": "Don't allow using the developer tools"
+        }
+      ],
+      "test": {
+        "severity": null,
+        "name": "Control where developer tools can be used",
+        "valueName": "Enabled",
+        "categoryPath": "Microsoft Edge",
+        "platform": "windows10",
+        "namedByChild": true
+      }
+    },
+    {
+      "ref": "MicrosoftEdge.36",
+      "target": {
+        "type": "settingsCatalog",
+        "id": "device_vendor_msft_policy_config_microsoft_edge~policy~microsoft_edge_syncdisabled"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "device_vendor_msft_policy_config_microsoft_edge~policy~microsoft_edge_syncdisabled_1"
+      },
+      "test": {
+        "severity": null,
+        "name": "Disable synchronization of data using Microsoft sync services",
+        "valueName": "Enabled",
+        "categoryPath": "Microsoft Edge",
+        "platform": "windows10"
+      }
+    },
+    {
+      "ref": "MicrosoftEdge.37",
+      "target": {
+        "type": "settingsCatalog",
+        "id": "device_vendor_msft_policy_config_microsoft_edge~policy~microsoft_edge_autofilladdressenabled"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "device_vendor_msft_policy_config_microsoft_edge~policy~microsoft_edge_autofilladdressenabled_0"
+      },
+      "test": {
+        "severity": null,
+        "name": "Enable AutoFill for addresses",
+        "valueName": "Disabled",
+        "categoryPath": "Microsoft Edge",
+        "platform": "windows10"
+      }
+    },
+    {
+      "ref": "MicrosoftEdge.38",
+      "target": {
+        "type": "settingsCatalog",
+        "id": "device_vendor_msft_policy_config_microsoft_edge~policy~microsoft_edge_autofillcreditcardenabled"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "device_vendor_msft_policy_config_microsoft_edge~policy~microsoft_edge_autofillcreditcardenabled_0"
+      },
+      "test": {
+        "severity": null,
+        "name": "Enable AutoFill for payment instruments",
+        "valueName": "Disabled",
+        "categoryPath": "Microsoft Edge",
+        "platform": "windows10"
+      }
+    },
+    {
+      "ref": "MicrosoftEdge.39",
+      "target": {
+        "type": "settingsCatalog",
+        "id": "device_vendor_msft_policy_config_microsoft_edge~policy~microsoft_edge_allowdeletingbrowserhistory"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "device_vendor_msft_policy_config_microsoft_edge~policy~microsoft_edge_allowdeletingbrowserhistory_0"
+      },
+      "test": {
+        "severity": null,
+        "name": "Enable deleting browser and download history",
+        "valueName": "Disabled",
+        "categoryPath": "Microsoft Edge",
+        "platform": "windows10"
+      }
+    },
+    {
+      "ref": "MicrosoftEdge.40",
+      "target": {
+        "type": "settingsCatalog",
+        "id": "device_vendor_msft_policy_config_microsoft_edge~policy~microsoft_edge_browserguestmodeenabled"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "device_vendor_msft_policy_config_microsoft_edge~policy~microsoft_edge_browserguestmodeenabled_0"
+      },
+      "test": {
+        "severity": null,
+        "name": "Enable guest mode",
+        "valueName": "Disabled",
+        "categoryPath": "Microsoft Edge",
+        "platform": "windows10"
+      }
+    },
+    {
+      "ref": "MicrosoftEdge.41",
+      "target": {
+        "type": "settingsCatalog",
+        "id": "device_vendor_msft_policy_config_microsoft_edge~policy~microsoft_edge_networkpredictionoptions"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "device_vendor_msft_policy_config_microsoft_edge~policy~microsoft_edge_networkpredictionoptions_1"
+      },
+      "test": {
+        "severity": null,
+        "name": "Enable network prediction",
+        "valueName": "Enabled",
+        "categoryPath": "Microsoft Edge",
+        "platform": "windows10"
+      }
+    },
+    {
+      "ref": "MicrosoftEdge.42",
+      "target": {
+        "type": "settingsCatalog",
+        "id": "device_vendor_msft_policy_config_microsoft_edge~policy~microsoft_edge_networkpredictionoptions"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "device_vendor_msft_policy_config_microsoft_edge~policy~microsoft_edge_networkpredictionoptions_1"
+      },
+      "children": [
+        {
+          "id": "device_vendor_msft_policy_config_microsoft_edge~policy~microsoft_edge_networkpredictionoptions_networkpredictionoptions",
+          "rule": {
+            "op": "equals",
+            "value": "device_vendor_msft_policy_config_microsoft_edge~policy~microsoft_edge_networkpredictionoptions_networkpredictionoptions_2"
+          },
+          "name": "Enable network prediction (Device)",
+          "valueName": "Don't predict network actions on any network connection"
+        }
+      ],
+      "test": {
+        "severity": null,
+        "name": "Enable network prediction",
+        "valueName": "Enabled",
+        "categoryPath": "Microsoft Edge",
+        "platform": "windows10",
+        "namedByChild": true
+      }
+    },
+    {
+      "ref": "MicrosoftEdge.43",
+      "target": {
+        "type": "settingsCatalog",
+        "id": "device_vendor_msft_policy_config_microsoft_edge~policy~microsoft_edge_enableonlinerevocationchecks"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "device_vendor_msft_policy_config_microsoft_edge~policy~microsoft_edge_enableonlinerevocationchecks_1"
+      },
+      "test": {
+        "severity": null,
+        "name": "Enable online OCSP/CRL checks",
+        "valueName": "Enabled",
+        "categoryPath": "Microsoft Edge",
+        "platform": "windows10"
+      }
+    },
+    {
+      "ref": "MicrosoftEdge.44",
+      "target": {
+        "type": "settingsCatalog",
+        "id": "device_vendor_msft_policy_config_microsoft_edge~policy~microsoft_edge_searchsuggestenabled"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "device_vendor_msft_policy_config_microsoft_edge~policy~microsoft_edge_searchsuggestenabled_0"
+      },
+      "test": {
+        "severity": null,
+        "name": "Enable search suggestions",
+        "valueName": "Disabled",
+        "categoryPath": "Microsoft Edge",
+        "platform": "windows10"
+      }
+    },
+    {
+      "ref": "MicrosoftEdge.45",
+      "target": {
+        "type": "settingsCatalog",
+        "id": "device_vendor_msft_policy_config_microsoft_edge~policy~microsoft_edge_siteperprocess"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "device_vendor_msft_policy_config_microsoft_edge~policy~microsoft_edge_siteperprocess_1"
+      },
+      "test": {
+        "severity": null,
+        "name": "Enable site isolation for every site",
+        "valueName": "Enabled",
+        "categoryPath": "Microsoft Edge",
+        "platform": "windows10"
+      }
+    },
+    {
+      "ref": "MicrosoftEdge.46",
+      "target": {
+        "type": "settingsCatalog",
+        "id": "device_vendor_msft_policy_config_microsoft_edge~policy~microsoft_edge_isolateorigins"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "device_vendor_msft_policy_config_microsoft_edge~policy~microsoft_edge_isolateorigins_1"
+      },
+      "test": {
+        "severity": null,
+        "name": "Enable site isolation for specific origins",
+        "valueName": "Enabled",
+        "categoryPath": "Microsoft Edge",
+        "platform": "windows10"
+      }
+    },
+    {
+      "ref": "MicrosoftEdge.47",
+      "target": {
+        "type": "settingsCatalog",
+        "id": "device_vendor_msft_policy_config_microsoft_edge~policy~microsoft_edge_isolateorigins"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "device_vendor_msft_policy_config_microsoft_edge~policy~microsoft_edge_isolateorigins_1"
+      },
+      "children": [
+        {
+          "id": "device_vendor_msft_policy_config_microsoft_edge~policy~microsoft_edge_isolateorigins_isolateorigins",
+          "rule": {
+            "op": "exists"
+          },
+          "name": "Enable site isolation for specific origins (Device)"
+        }
+      ],
+      "test": {
+        "severity": null,
+        "name": "Enable site isolation for specific origins",
+        "valueName": "Enabled",
+        "categoryPath": "Microsoft Edge",
+        "platform": "windows10",
+        "namedByChild": true
+      }
+    },
+    {
+      "ref": "MicrosoftEdge.48",
+      "target": {
+        "type": "settingsCatalog",
+        "id": "device_vendor_msft_policy_config_microsoft_edgev78diff~policy~microsoft_edge_edgecollectionsenabled"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "device_vendor_msft_policy_config_microsoft_edgev78diff~policy~microsoft_edge_edgecollectionsenabled_0"
+      },
+      "test": {
+        "severity": null,
+        "name": "Enable the Collections feature",
+        "valueName": "Disabled",
+        "categoryPath": "Microsoft Edge",
+        "platform": "windows10"
+      }
+    },
+    {
+      "ref": "Extensions.1",
+      "target": {
+        "type": "settingsCatalog",
+        "id": "device_vendor_msft_policy_config_microsoft_edge~policy~microsoft_edge~extensions_extensioninstallblocklist"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "device_vendor_msft_policy_config_microsoft_edge~policy~microsoft_edge~extensions_extensioninstallblocklist_1"
+      },
+      "test": {
+        "severity": null,
+        "name": "Control which extensions cannot be installed",
+        "valueName": "Enabled",
+        "categoryPath": "Microsoft Edge > Extensions",
+        "platform": "windows10"
+      }
+    },
+    {
+      "ref": "Extensions.2",
+      "target": {
+        "type": "settingsCatalog",
+        "id": "device_vendor_msft_policy_config_microsoft_edge~policy~microsoft_edge~extensions_extensioninstallblocklist"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "device_vendor_msft_policy_config_microsoft_edge~policy~microsoft_edge~extensions_extensioninstallblocklist_1"
+      },
+      "children": [
+        {
+          "id": "device_vendor_msft_policy_config_microsoft_edge~policy~microsoft_edge~extensions_extensioninstallblocklist_extensioninstallblocklistdesc",
+          "rule": {
+            "op": "equals",
+            "value": "*"
+          },
+          "name": "Extension IDs the user should be prevented from installing (or * for all) (Device)",
+          "valueName": "*"
+        }
+      ],
+      "test": {
+        "severity": null,
+        "name": "Control which extensions cannot be installed",
+        "valueName": "Enabled",
+        "categoryPath": "Microsoft Edge > Extensions",
+        "platform": "windows10",
+        "namedByChild": true
+      }
+    },
+    {
+      "ref": "HTTPAuthentication.1",
+      "target": {
+        "type": "settingsCatalog",
+        "id": "device_vendor_msft_policy_config_microsoft_edge~policy~microsoft_edge~httpauthentication_authschemes"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "device_vendor_msft_policy_config_microsoft_edge~policy~microsoft_edge~httpauthentication_authschemes_1"
+      },
+      "test": {
+        "severity": null,
+        "name": "Supported authentication schemes",
+        "valueName": "Enabled",
+        "categoryPath": "Microsoft Edge > HTTP authentication",
+        "platform": "windows10"
+      }
+    },
+    {
+      "ref": "HTTPAuthentication.2",
+      "target": {
+        "type": "settingsCatalog",
+        "id": "device_vendor_msft_policy_config_microsoft_edge~policy~microsoft_edge~httpauthentication_authschemes"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "device_vendor_msft_policy_config_microsoft_edge~policy~microsoft_edge~httpauthentication_authschemes_1"
+      },
+      "children": [
+        {
+          "id": "device_vendor_msft_policy_config_microsoft_edge~policy~microsoft_edge~httpauthentication_authschemes_authschemes",
+          "rule": {
+            "op": "equals",
+            "value": "ntlm,negotiate"
+          },
+          "name": "Supported authentication schemes (Device)",
+          "valueName": "ntlm,negotiate"
+        }
+      ],
+      "test": {
+        "severity": null,
+        "name": "Supported authentication schemes",
+        "valueName": "Enabled",
+        "categoryPath": "Microsoft Edge > HTTP authentication",
+        "platform": "windows10",
+        "namedByChild": true
+      }
+    },
+    {
+      "ref": "MicrosoftEdge.49",
+      "target": {
+        "type": "settingsCatalog",
+        "id": "device_vendor_msft_policy_config_microsoft_edge~policy~microsoft_edge_managedsearchengines"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "device_vendor_msft_policy_config_microsoft_edge~policy~microsoft_edge_managedsearchengines_1"
+      },
+      "test": {
+        "severity": null,
+        "name": "Manage Search Engines",
+        "valueName": "Enabled",
+        "categoryPath": "Microsoft Edge",
+        "platform": "windows10"
+      }
+    },
+    {
+      "ref": "MicrosoftEdge.50",
+      "target": {
+        "type": "settingsCatalog",
+        "id": "device_vendor_msft_policy_config_microsoft_edge~policy~microsoft_edge_managedsearchengines"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "device_vendor_msft_policy_config_microsoft_edge~policy~microsoft_edge_managedsearchengines_1"
+      },
+      "children": [
+        {
+          "id": "device_vendor_msft_policy_config_microsoft_edge~policy~microsoft_edge_managedsearchengines_managedsearchengines",
+          "rule": {
+            "op": "equals",
+            "value": "[{\"allow_search_engine_discovery\": false},{\"is_default\": true,\"name\": \"Microsoft Bing\",\"keyword\": \"bing\",\"search_url\": \"https://www.bing.com/search?q={searchTerms}\"},{\"name\": \"Google\",\"keyword\": \"google\",\"search_url\": \"https://www.google.com/search?q={searchTerms}\"}]"
+          },
+          "name": "Manage Search Engines (Device)",
+          "valueName": "[{\"allow_search_engine_discovery\": false},{\"is_default\": true,\"name\": \"Microsoft Bing\",\"keyword\": \"bing\",\"search_url\": \"https://www.bing.com/search?q={searchTerms}\"},{\"name\": \"Google\",\"keyword\": \"google\",\"search_url\": \"https://www.google.com/search?q={searchTerms}\"}]"
+        }
+      ],
+      "test": {
+        "severity": null,
+        "name": "Manage Search Engines",
+        "valueName": "Enabled",
+        "categoryPath": "Microsoft Edge",
+        "platform": "windows10",
+        "namedByChild": true
+      }
+    },
+    {
+      "ref": "MicrosoftEdge.51",
+      "target": {
+        "type": "settingsCatalog",
+        "id": "device_vendor_msft_policy_config_microsoft_edge~policy~microsoft_edge_relaunchnotification"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "device_vendor_msft_policy_config_microsoft_edge~policy~microsoft_edge_relaunchnotification_1"
+      },
+      "test": {
+        "severity": null,
+        "name": "Notify a user that a browser restart is recommended or required for pending updates",
+        "valueName": "Enabled",
+        "categoryPath": "Microsoft Edge",
+        "platform": "windows10"
+      }
+    },
+    {
+      "ref": "MicrosoftEdge.52",
+      "target": {
+        "type": "settingsCatalog",
+        "id": "device_vendor_msft_policy_config_microsoft_edge~policy~microsoft_edge_relaunchnotification"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "device_vendor_msft_policy_config_microsoft_edge~policy~microsoft_edge_relaunchnotification_1"
+      },
+      "children": [
+        {
+          "id": "device_vendor_msft_policy_config_microsoft_edge~policy~microsoft_edge_relaunchnotification_relaunchnotification",
+          "rule": {
+            "op": "equals",
+            "value": "device_vendor_msft_policy_config_microsoft_edge~policy~microsoft_edge_relaunchnotification_relaunchnotification_2"
+          },
+          "name": "Notify a user that a browser restart is recommended or required for pending updates (Device)",
+          "valueName": "Required - Show a recurring prompt to the user indicating that a restart is required"
+        }
+      ],
+      "test": {
+        "severity": null,
+        "name": "Notify a user that a browser restart is recommended or required for pending updates",
+        "valueName": "Enabled",
+        "categoryPath": "Microsoft Edge",
+        "platform": "windows10",
+        "namedByChild": true
+      }
+    },
+    {
+      "ref": "PasswordManagerAndProtection.1",
+      "target": {
+        "type": "settingsCatalog",
+        "id": "device_vendor_msft_policy_config_microsoft_edge~policy~microsoft_edge~passwordmanager_passwordmanagerenabled"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "device_vendor_msft_policy_config_microsoft_edge~policy~microsoft_edge~passwordmanager_passwordmanagerenabled_0"
+      },
+      "test": {
+        "severity": null,
+        "name": "Enable saving passwords to the password manager",
+        "valueName": "Disabled",
+        "categoryPath": "Microsoft Edge > Password manager and protection",
+        "platform": "windows10"
+      }
+    },
+    {
+      "ref": "ProxyServer.1",
+      "target": {
+        "type": "settingsCatalog",
+        "id": "device_vendor_msft_policy_config_microsoft_edge~policy~microsoft_edge~proxy_proxysettings"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "device_vendor_msft_policy_config_microsoft_edge~policy~microsoft_edge~proxy_proxysettings_1"
+      },
+      "test": {
+        "severity": null,
+        "name": "Proxy settings",
+        "valueName": "Enabled",
+        "categoryPath": "Microsoft Edge > Proxy server",
+        "platform": "windows10"
+      }
+    },
+    {
+      "ref": "ProxyServer.2",
+      "target": {
+        "type": "settingsCatalog",
+        "id": "device_vendor_msft_policy_config_microsoft_edge~policy~microsoft_edge~proxy_proxysettings"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "device_vendor_msft_policy_config_microsoft_edge~policy~microsoft_edge~proxy_proxysettings_1"
+      },
+      "children": [
+        {
+          "id": "device_vendor_msft_policy_config_microsoft_edge~policy~microsoft_edge~proxy_proxysettings_proxysettings",
+          "rule": {
+            "op": "exists"
+          },
+          "name": "Proxy settings (Device)"
+        }
+      ],
+      "test": {
+        "severity": null,
+        "name": "Proxy settings",
+        "valueName": "Enabled",
+        "categoryPath": "Microsoft Edge > Proxy server",
+        "platform": "windows10",
+        "namedByChild": true
+      }
+    },
+    {
+      "ref": "MicrosoftEdge.53",
+      "target": {
+        "type": "settingsCatalog",
+        "id": "device_vendor_msft_policy_config_microsoft_edgev99~policy~microsoft_edge_hubssidebarenabled"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "device_vendor_msft_policy_config_microsoft_edgev99~policy~microsoft_edge_hubssidebarenabled_0"
+      },
+      "test": {
+        "severity": null,
+        "name": "Show Hubs Sidebar",
+        "valueName": "Disabled",
+        "categoryPath": "Microsoft Edge",
+        "platform": "windows10"
+      }
+    },
+    {
+      "ref": "SmartScreen.1",
+      "target": {
+        "type": "settingsCatalog",
+        "id": "device_vendor_msft_policy_config_microsoft_edge~policy~microsoft_edge~smartscreen_smartscreenenabled"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "device_vendor_msft_policy_config_microsoft_edge~policy~microsoft_edge~smartscreen_smartscreenenabled_1"
+      },
+      "test": {
+        "severity": null,
+        "name": "Configure Microsoft Defender SmartScreen",
+        "valueName": "Enabled",
+        "categoryPath": "Microsoft Edge > SmartScreen settings",
+        "platform": "windows10"
+      }
+    },
+    {
+      "ref": "SmartScreen.2",
+      "target": {
+        "type": "settingsCatalog",
+        "id": "device_vendor_msft_policy_config_microsoft_edgev80diff~policy~microsoft_edge~smartscreen_smartscreenpuaenabled"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "device_vendor_msft_policy_config_microsoft_edgev80diff~policy~microsoft_edge~smartscreen_smartscreenpuaenabled_1"
+      },
+      "test": {
+        "severity": null,
+        "name": "Configure Microsoft Defender SmartScreen to block potentially unwanted apps",
+        "valueName": "Enabled",
+        "categoryPath": "Microsoft Edge > SmartScreen settings",
+        "platform": "windows10"
+      }
+    },
+    {
+      "ref": "SmartScreen.3",
+      "target": {
+        "type": "settingsCatalog",
+        "id": "device_vendor_msft_policy_config_microsoft_edge~policy~microsoft_edge~smartscreen_preventsmartscreenpromptoverride"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "device_vendor_msft_policy_config_microsoft_edge~policy~microsoft_edge~smartscreen_preventsmartscreenpromptoverride_1"
+      },
+      "test": {
+        "severity": null,
+        "name": "Prevent bypassing Microsoft Defender SmartScreen prompts for sites",
+        "valueName": "Enabled",
+        "categoryPath": "Microsoft Edge > SmartScreen settings",
+        "platform": "windows10"
+      }
+    },
+    {
+      "ref": "SmartScreen.4",
+      "target": {
+        "type": "settingsCatalog",
+        "id": "device_vendor_msft_policy_config_microsoft_edge~policy~microsoft_edge~smartscreen_preventsmartscreenpromptoverrideforfiles"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "device_vendor_msft_policy_config_microsoft_edge~policy~microsoft_edge~smartscreen_preventsmartscreenpromptoverrideforfiles_1"
+      },
+      "test": {
+        "severity": null,
+        "name": "Prevent bypassing of Microsoft Defender SmartScreen warnings about downloads",
+        "valueName": "Enabled",
+        "categoryPath": "Microsoft Edge > SmartScreen settings",
+        "platform": "windows10"
+      }
+    },
+    {
+      "ref": "MicrosoftEdge.54",
+      "target": {
+        "type": "settingsCatalog",
+        "id": "device_vendor_msft_policy_config_microsoft_edgev105~policy~microsoft_edge_microsofteditorproofingenabled"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "device_vendor_msft_policy_config_microsoft_edgev105~policy~microsoft_edge_microsofteditorproofingenabled_0"
+      },
+      "test": {
+        "severity": null,
+        "name": "Spell checking provided by Microsoft Editor",
+        "valueName": "Disabled",
+        "categoryPath": "Microsoft Edge",
+        "platform": "windows10"
+      }
+    },
+    {
+      "ref": "MicrosoftEdge.55",
+      "target": {
+        "type": "settingsCatalog",
+        "id": "device_vendor_msft_policy_config_microsoft_edgev80diff~policy~microsoft_edge_alternateerrorpagesenabled"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "device_vendor_msft_policy_config_microsoft_edgev80diff~policy~microsoft_edge_alternateerrorpagesenabled_0"
+      },
+      "test": {
+        "severity": null,
+        "name": "Suggest similar pages when a webpage can’t be found",
+        "valueName": "Disabled",
+        "categoryPath": "Microsoft Edge",
+        "platform": "windows10"
+      }
+    },
+    {
+      "ref": "MicrosoftEdge.56",
+      "target": {
+        "type": "settingsCatalog",
+        "id": "device_vendor_msft_policy_config_microsoft_edge~policy~microsoft_edge_builtindnsclientenabled"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "device_vendor_msft_policy_config_microsoft_edge~policy~microsoft_edge_builtindnsclientenabled_0"
+      },
+      "test": {
+        "severity": null,
+        "name": "Use built-in DNS client",
+        "valueName": "Disabled",
+        "categoryPath": "Microsoft Edge",
+        "platform": "windows10"
+      }
+    },
+    {
+      "ref": "MicrosoftEdge.57",
+      "target": {
+        "type": "settingsCatalog",
+        "id": "device_vendor_msft_policy_config_microsoft_edgev95~policy~microsoft_edge_visualsearchenabled"
+      },
+      "rule": {
+        "op": "equals",
+        "value": "device_vendor_msft_policy_config_microsoft_edgev95~policy~microsoft_edge_visualsearchenabled_0"
+      },
+      "test": {
+        "severity": null,
+        "name": "Visual search enabled",
+        "valueName": "Disabled",
+        "categoryPath": "Microsoft Edge",
+        "platform": "windows10"
+      }
+    }
+  ]
+}

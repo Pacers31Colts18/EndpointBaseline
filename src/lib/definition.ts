@@ -40,6 +40,8 @@ function toRule(raw: unknown, where: string): Rule {
     case 'matches':
       // Only shown, never run here, and the pack side is .NET: `(?-i)` is valid there and not in JavaScript.
       return { op, value: text(raw.value, `${where}: matches value`) };
+    case 'exists':
+      return { op };
     default:
       throw new Error(`${where}: the rule '${String(op)}' is not one the site can compare yet.`);
   }

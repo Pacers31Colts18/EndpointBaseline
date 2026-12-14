@@ -25,7 +25,9 @@ export type Rule =
   /** All of these must be configured. Extras are fine. */
   | { op: 'includes'; values: string[] }
   /** The value must match this regular expression. Compared with other rules, it always needs a person to read it. */
-  | { op: 'matches'; value: string };
+  | { op: 'matches'; value: string }
+  /** Configured, with any value. Compared with other rules, it always needs a person to read it. */
+  | { op: 'exists' };
 
 /** A name/value list such as Hardened UNC Paths: one rule for the names, one for every entry's value. */
 export interface EntriesRule {

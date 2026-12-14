@@ -38,6 +38,8 @@ export function describeRule(rule: Rule | EntriesRule, setting: NamedSetting | u
       return rule.values.map(label).join(', ') || 'Empty list';
     case 'matches':
       return `Matches ${rule.value}`;
+    case 'exists':
+      return 'Any value';
   }
 }
 
