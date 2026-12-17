@@ -30,5 +30,7 @@
   { "id": "dod-defender-stig", "os": "windows", "product": "Windows", "label": "DoD Microsoft Defender Antivirus STIG", "version": "2.10",
     "definition": "dod-defender-stig.json" },
   { "id": "dod-edge-stig", "os": "windows", "product": "Windows", "label": "DoD Microsoft Edge STIG", "version": "2.5",
-    "definition": "dod-edge-intune.json" }
+    "definition": "dod-edge-intune.json" },
+  { "id": "msft-m365-baseline", "os": "windows", "product": "Windows", "label": "Microsoft 365 Apps for Enterprise Security Baseline", "version": "2512",
+    "definition": "msft-m365-baseline.json" }
 ]
